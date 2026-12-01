@@ -1,0 +1,18 @@
+/* Gara a Round – funzionamento senza internet. VERSIONE cambia a ogni pubblicazione. */
+const VERSIONE='gara-round-1.20-eeba0f34';
+const FILE=["./", "fonts/fonts.css", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "lib/jspdf.plugin.autotable.min.js", "lib/jspdf.umd.min.js", "manifest.webmanifest", "seed.js", "web.js"];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(FILE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSIONE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET')return;
+  const u=new URL(r.url);if(u.origin!==location.origin)return;
+  e.respondWith(caches.open(VERSIONE).then(c=>c.match(r,{ignoreSearch:true}).then(m=>{
+    if(m)return m;
+    if(r.mode==='navigate')return c.match('./').then(x=>x||fetch(r));
+    return fetch(r);
+  })).catch(()=>fetch(r)));
+});
