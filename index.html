@@ -21,7 +21,6 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 #inst div{flex:1;font-size:15px;line-height:1.35}#inst b{display:block;font:700 18px "Barlow Condensed",sans-serif}
 #inst span svg{width:18px;height:18px;vertical-align:-3px}#inst .ib{width:44px;height:44px}
 </style>
-<script src="seed.js"></script>
 <script src="web.js"></script>
 <script src="lib/jspdf.umd.min.js" defer></script>
 <script src="lib/jspdf.plugin.autotable.min.js" defer></script>
@@ -635,6 +634,8 @@ try{if(__l)S=strip(JSON.parse(__l))}catch(e){}
 try{if(window.__SEED&&!localStorage.getItem(KEY)&&!localStorage.getItem(AKEY)){
   S=strip(window.__SEED.corrente);arch={};for(const [id,g] of Object.entries(window.__SEED.archivio||{}))arch[id]=Object.assign(strip(g),{vincitore:g.vincitore||'',giocati:g.giocati||0,savedAt:g.savedAt||''});
   localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(AKEY,JSON.stringify(arch))}}catch(e){}
+// primo avvio senza dati: nessuna gara in corso, l'app parte dalla pagina principale pronta per una nuova gara
+if(!__l&&!window.__SEED)S={...def(),chiusa:true,nome:''};
 const oggi=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 const fdata=d=>d?new Date(d+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}):'senza data';
 let tt=null;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
@@ -1356,8 +1357,9 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='1.20',APP_DATA='2026-11-30';
+const APP_VER='1.21',APP_DATA='2026-12-01';
 const LOG=[
+  ['1.21','Versione per iPhone (web app) e app pronta per i soci: al primo avvio parte vuota, senza la gara di esempio.'],
   ['1.20','Spareggio corretto: a pari penalità totali passa avanti chi ha più piazzamenti migliori nei turni (1, poi 1,5, poi 2…); solo dopo contano i pesci totali.'],
   ['1.19','Logo della società nel PDF di riepilogo e diritti riservati a fondo pagina.'],
   ['1.18','Dopo aver salvato un PDF o un backup compare una finestra dell\u2019app (Apri, Condividi) al posto di quella bianca di Android; finestre di conferma con lo stesso stile dei menù; nuova voce Suggerimenti nel menù.'],
