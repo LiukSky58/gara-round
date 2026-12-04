@@ -1,5 +1,5 @@
 /* Gara a Round – funzionamento senza internet. VERSIONE cambia a ogni pubblicazione. */
-const VERSIONE='gara-round-1.21-578ac244';
+const VERSIONE='gara-round-1.22-3a55d642';
 const FILE=["./", "fonts/fonts.css", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "lib/jspdf.plugin.autotable.min.js", "lib/jspdf.umd.min.js", "manifest.webmanifest", "web.js"];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(FILE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));

@@ -568,10 +568,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p class="note">Vince chi somma meno penalità. A parità di penalità passa avanti chi ha più piazzamenti migliori nei turni: più primi posti (1), poi più 1,5, poi più 2 e così via; solo se anche questi sono uguali conta chi ha più pesci in totale. Nelle gare a coppia o box, il totale di un concorrente con i pescatori è la somma delle loro catture.</p>
       </div>
     </div>
-    <div class="card">
-      <h3>Novità delle versioni</h3>
-      <ol class="log" id="iLog"></ol>
-    </div>
   </section>
 </main>
 
@@ -1357,30 +1353,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='1.21',APP_DATA='2026-12-01';
-const LOG=[
-  ['1.21','Versione per iPhone (web app) e app pronta per i soci: al primo avvio parte vuota, senza la gara di esempio.'],
-  ['1.20','Spareggio corretto: a pari penalità totali passa avanti chi ha più piazzamenti migliori nei turni (1, poi 1,5, poi 2…); solo dopo contano i pesci totali.'],
-  ['1.19','Logo della società nel PDF di riepilogo e diritti riservati a fondo pagina.'],
-  ['1.18','Dopo aver salvato un PDF o un backup compare una finestra dell\u2019app (Apri, Condividi) al posto di quella bianca di Android; finestre di conferma con lo stesso stile dei menù; nuova voce Suggerimenti nel menù.'],
-  ['1.17','I turni si compilano in ordine: non si passa a un turno se quelli prima non sono completi. Anche "Nuova gara" controlla pesci mancanti e numeri sospetti prima di archiviare la gara in corso.'],
-  ['1.16','Avviso "Mancano dei pesci" (Segna 0 o Correggi) e classifica solo sui turni completi; numeri sospetti evidenziati e controllati prima di archiviare; nomi in maiuscolo e senza doppioni; zeri iniziali tolti; copia classifica nell\u2019app Android; PDF con tabelle mai spezzate; menù con sezione Gara in corso.'],
-  ['1.15','Toccando la freccia di un concorrente con i pescatori la tendina dei nomi si chiude e resta chiusa.'],
-  ['1.14','La schermata della gara si adatta da sola all\u2019altezza di ogni telefono; nomi più leggibili sugli schermi stretti; due colonne su Fold, tablet e in orizzontale.'],
-  ['1.13','Le gare in archivio si aprono in una scheda di sola lettura; con "Modifica" si correggono e si salvano solo dopo la conferma. Tolta la fascia arancione.'],
-  ['1.12','"Salva e chiudi gara" diventa un pulsante in fondo alla schermata della gara, con finestra di conferma; tolti "Salva in archivio" e "Chiudi gara" dal menù.'],
-  ['1.11','PDF: intestazione con il numero di turni; nel dettaglio turni i pesci sono in grande e il piazzamento è piccolo in arancione.'],
-  ['1.10','Pagina principale con gara in corso, ultime gare e statistiche. Comando "Chiudi gara": la gara va in archivio e l\u2019app resta pronta per la prossima.'],
-  ['1.09','Schermata Info con versione, dati dell’app e novità.'],
-  ['1.08','I pescatori compaiono solo per i concorrenti a cui dai i nomi; gli altri hanno la sola casella del totale. Pulsante "+ Segna i pescatori" nelle impostazioni.'],
-  ['1.07','Turni solo pari da 8 a 20. Menù a tendina e calendario con la grafica dell’app.'],
-  ['1.06','Schermata Nuova gara compatta, con il pulsante per iniziare sempre in vista.'],
-  ['1.05','Gare a coppia e box: catture di ogni pescatore, tabella e miglior pescatore nel riepilogo e nel PDF.'],
-  ['1.04','Tema scuro antracite e interruttore della modalità scura nel menù.'],
-  ['1.03','Schermate separate con menù laterale; inserimento e classifica insieme in un solo schermo.'],
-  ['1.02','Primo tema scuro (AMOLED).'],
-  ['1.01','Compatibile con Android 15: non più bloccata da Play Protect.'],
-  ['1.00','Prima versione: classifica a round, archivio delle gare, PDF di riepilogo e backup.']];
+const APP_VER='1.22',APP_DATA='2026-12-04';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -1389,14 +1362,13 @@ function renderInfo(){
     ['Aggiornata il',fdata(APP_DATA)],
     ['Dove gira',app?'App Android (Android 5 o successivi)':web?'Web app per iPhone e browser'+(window.__installata&&window.__installata()?' · installata':''):'Pagina online su claude.ai'],
     ['Salvataggio',$('sync').textContent],
-    ['Gara in corso',live?(live.nome||'Gara')+' · '+quanti(live):'–'],
+    ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
     ['Gare in archivio',String(n)],
     ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
     ['Permessi',app?'Nessuno: salva PDF e backup nella cartella Download':web?'Nessuno: PDF e backup si salvano con Condividi':'Nessuno'],
   ];
   if(app)righe.splice(2,0,['Codice app','it.toppesca.gararound']);
   $('iDati').innerHTML=righe.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-  $('iLog').innerHTML=LOG.map(([v,t],i)=>`<li class="${v===APP_VER?'cur':''}"><b>${v}</b>${i===0?' <span class="tag">attuale</span>':''}<p>${esc(t)}</p></li>`).join('');
 }
 
 // ---- Finestra "file salvato" (app Android): Apri / Condividi con la grafica dell'app ----
