@@ -452,6 +452,15 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 /* finestre e menù: la pagina sotto resta ferma */
 html.lock,html.lock body{overflow:hidden}
 .shc,.drawer,#ov .card{overscroll-behavior:contain}
+/* tutorial */
+.tut summary span{font-size:17px}
+.tut .tsteps{margin:0 0 10px;padding:0;list-style:none;counter-reset:n}
+.tut .tsteps li{position:relative;padding:2px 0 8px 40px;font-size:16px;color:var(--mute);counter-increment:n;min-height:34px}
+.tut .tsteps li b{color:var(--ink)}
+.tut .tsteps li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--lm);color:#111;border:2px solid #111;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.tfigs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:4px 0 14px}
+.tfig{margin:0;flex:1 1 220px;max-width:300px}
+.tfig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.12);background:var(--soft)}
 /* calendario */
 .btn[hidden],.lab[hidden]{display:none}
 .hcal .arow{margin-top:8px}.hcal .hgname{font-size:24px}
@@ -495,6 +504,7 @@ td.t{font-weight:700}
 .rg summary::-webkit-details-marker{display:none}.rg summary i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--k)}.rg summary span{flex:1}
 .rg summary svg{width:20px;height:20px;color:var(--mute);transform:rotate(90deg);transition:transform .15s}.rg[open] summary svg{transform:rotate(-90deg)}
 .rg p{font-size:16px;color:var(--mute);margin:0 0 10px}.rg p b{color:var(--ink)}.infos .card>.rg:last-child{margin-bottom:-6px}
+.card>.tut:first-child{border-top:0;margin-top:-6px}
 /* iPhone (web app a tutto schermo): spazio per la tacca in alto e la barretta in basso. Altrove vale 0. */
 .bar{padding-top:calc(4px + env(safe-area-inset-top,0px))}
 .dhead{padding-top:calc(18px + env(safe-area-inset-top,0px))}
@@ -517,6 +527,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-pesce" viewBox="0 0 24 24"><path d="M2.5 12c3-5 9.5-6.5 13.5-3l5-3.5v13l-5-3.5c-4 3.5-10.5 2-13.5-3z"/><circle cx="7.5" cy="11" r=".8"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -551,6 +562,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem run" data-go="gara"><svg class="i"><use href="#i-gara"/></svg>Turni e classifica</button>
     <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
     <div class="dsep run"></div>
+    <button class="ditem" data-go="tutorial"><svg class="i"><use href="#i-libro"/></svg>Tutorial</button>
     <button class="ditem" data-go="info"><svg class="i"><use href="#i-info"/></svg>Info</button>
     <div class="dsep"></div>
     <button class="ditem" id="dTema" role="switch" aria-checked="false"><svg class="i"><use href="#i-moon"/></svg>Modalità scura<span class="sw" aria-hidden="true"></span></button>
@@ -653,7 +665,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     </div>
     <div class="card">
       <h3>Backup</h3>
-      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso e tutto l'archivio. Tienilo da parte per non perdere niente e per spostare le gare tra l'app sul telefono e la pagina online.</p>
+      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso, tutto l'archivio e il calendario. Tienilo da parte per non perdere niente e per spostare le gare su un altro telefono, anche tra Android e iPhone.</p>
       <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
     </div>
@@ -719,6 +731,64 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="card"><h3>Dettaglio turni</h3><div class="scroll"><table id="kTab"></table></div><p class="note">In ogni cella: pesci in alto, piazzamento nel turno sotto.</p></div>
     <div class="card" id="kPescCard" hidden><h3>Catture per pescatore</h3><p class="lead" id="kPescLead"></p><div class="scroll"><table id="kPesc"></table></div></div>
     <div><button class="btn" data-go="archivio"><svg class="i"><use href="#i-prev"/></svg>Torna all'archivio</button></div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section class="screen stack infos" id="v-tutorial" hidden aria-labelledby="hTu">
+    <div class="card infohead">
+      <img class="logo" alt="" width="76" height="76">
+      <div><h2 id="hTu">Tutorial</h2><b class="ver">Come si usa Gara a Round</b><p>Una sezione per ogni cosa da fare. Nelle immagini i numeri indicano i passi spiegati sopra.</p></div>
+    </div>
+    <div class="card">
+      <details class="rg tut"><summary><span>1 · La pagina principale</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>È la prima pagina che vedi. Quando non c’è una gara in corso ti propone la <b>prossima gara a round</b> del calendario.</p>
+        <ol class="tsteps"><li><b>Menù</b>: apre tutte le pagine dell’app.</li><li><b>Prepara la gara</b>: apre Nuova gara già compilata con nome, data e tipo della prossima gara.</li><li><b>Nuova gara</b>: per scegliere un’altra gara del calendario o farne una fuori calendario.</li></ol>
+        <p>Più in basso trovi le ultime gare chiuse e le statistiche. Se il backup è da fare compare anche un promemoria.</p>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li><b>Pescatori</b>: trote e medie dei pescatori, stagione per stagione.</li><li><b>Calendario</b>: le gare a round dell’anno.</li><li>La sezione <b>Gara in corso</b> compare solo quando una gara è aperta: porta ai turni e al riepilogo.</li></ol>
+        <p>In fondo trovi la <b>modalità scura</b> e i <b>Suggerimenti</b>, per scrivere alla società.</p>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Si fa una volta a inizio anno, con il PDF o l’Excel del calendario delle gare.</p>
+        <ol class="tsteps"><li><b>Carica il calendario</b> e scegli il file dal telefono.</li><li>L’app tiene da sola le gare a round, cioè quelle box e a coppie (il box colpo no). Tocca una gara per toglierla o rimetterla.</li><li><b>Salva il calendario</b>.</li><li>Nella pagina Calendario trovi le prossime gare con <b>Prepara</b>, e sotto quelle fatte o passate.</li></ol>
+        <p>Se esce un calendario aggiornato basta caricarlo di nuovo: l’app ti dice cosa è cambiato.</p>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/03.webp" alt="Gare trovate nel calendario" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/04.webp" alt="Pagina Calendario" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>4 · Iniziare una gara</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Tocca <b>Nuova gara</b>: se hai caricato il calendario si apre l’elenco delle gare della stagione.</p>
+        <ol class="tsteps"><li>La <b>prossima gara</b> è evidenziata: toccala per sceglierla.</li><li>Le gare <b>già fatte</b> hanno la spunta e si aprono dall’archivio.</li><li><b>Gara fuori calendario</b>, per una gara non prevista.</li><li>Nella pagina Nuova gara <b>nome, data e tipo</b> sono già compilati.</li><li>Controlla il <b>numero di turni</b>.</li><li>Scrivi i <b>concorrenti</b>.</li><li>Solo per i concorrenti di cui vuoi contare le catture di ognuno, scrivi i <b>nomi dei pescatori</b>.</li></ol>
+        <p>Poi tocca <b>Inizia la gara</b>, in fondo alla pagina.</p>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/05.webp" alt="Quale gara?" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/06.webp" alt="Nuova gara" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>5 · Segnare i pesci</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Nella pagina della gara a sinistra segni i pesci del turno, a destra vedi la classifica che si aggiorna da sola.</p>
+        <ol class="tsteps"><li>I <b>turni</b>: il pallino indica quelli completi. I turni si compilano in ordine.</li><li>Scrivi il numero di pesci o usa <b>−</b> e <b>+</b>. A destra compare la penalità del turno.</li><li>Per chi ha i pescatori tocca il nome: si apre la tendina e segni le catture di ognuno, il totale si somma da solo.</li><li>La <b>classifica</b>, con le penalità totali.</li><li>La freccia passa al <b>turno successivo</b>.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/07.webp" alt="Turni e classifica" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>6 · Pesci mancanti e numeri strani</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Ogni concorrente deve avere un numero in ogni turno, anche 0. Se passi al turno dopo e manca qualcosa, l’app te lo dice.</p>
+        <ol class="tsteps"><li><b>Segna 0</b>: mette 0 nelle caselle vuote e va avanti.</li><li><b>Correggi</b>: resti nel turno per scrivere il numero giusto.</li></ol>
+        <p>Un numero molto diverso dagli altri viene colorato in giallo e prima di archiviare la gara l’app ti chiede di controllarlo.</p>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/08.webp" alt="Mancano dei pesci" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>7 · Chiudere la gara e il PDF</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Salva e chiudi gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>Scarica PDF riepilogo</b> crea il PDF con il logo, anche per le gare in archivio.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/09.webp" alt="Salva e chiudi gara" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/10.webp" alt="Riepilogo e PDF" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/11.webp" alt="PDF di riepilogo" loading="lazy" width="640" height="361"></figure></div></details>
+      <details class="rg tut"><summary><span>8 · Archivio e backup</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Tutte le gare chiuse restano nell’<b>Archivio gare</b>.</p>
+        <ol class="tsteps"><li>Tocca una gara per aprirla.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio e calendario. Fallo ogni tanto e tienilo da parte.</li><li><b>Importa backup</b>: rimette le gare da un backup, per esempio su un telefono nuovo.</li><li>Una gara aperta dall’archivio è in sola lettura: con <b>Modifica</b> puoi correggerla, e alla fine ti chiede se salvare.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/12.webp" alt="Archivio gare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/13.webp" alt="Gara in archivio" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>9 · Pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>La classifica dei pescatori con il nome, gara dopo gara, per trote catturate.</p>
+        <ol class="tsteps"><li>Scegli l’<b>anno</b> oppure <b>Sempre</b>.</li><li>Scegli <b>Box</b> o <b>Coppie</b>: restano sempre separati.</li><li>Tocca un nome per vedere media, turno migliore, piazzamenti e tutte le sue gare.</li></ol>
+        <p>Il pescatore si riconosce dal nome: scrivilo sempre allo stesso modo.</p>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/14.webp" alt="Pescatori" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>10 · Cambiare la gara in corso</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Dal menù, <b>Impostazioni</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
+        <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>11 · Tema scuro, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e le regole per calcolare i punti.</p>
+        <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
+    </div>
   </section>
 
   <!-- INFO (come nell'app Iscrizioni Gare) -->
@@ -955,7 +1025,7 @@ async function flushAll(){
 }
 
 // ---- Schermate e menù ----
-const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','calendario','impostazioni','info','scheda'];
+const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','calendario','impostazioni','tutorial','info','scheda'];
 function go(name){
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
@@ -1735,7 +1805,7 @@ enhance();
 ['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.15',APP_DATA='2026-12-25';
+const APP_VER='2.20',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;

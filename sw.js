@@ -1,6 +1,6 @@
 /* Gara a Round – funzionamento senza internet. VERSIONE cambia a ogni pubblicazione. */
-const VERSIONE='gara-round-2.15-03529442';
-const FILE=["./", "fonts/fonts.css", "fonts/pdf-font.js", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "lib/cal.js", "lib/fflate.js", "lib/jspdf.plugin.autotable.min.js", "lib/jspdf.umd.min.js", "lib/pdf.js", "lib/pdf.worker.js", "manifest.webmanifest", "web.js"];
+const VERSIONE='gara-round-2.20-fcd964ef';
+const FILE=["./", "fonts/fonts.css", "fonts/pdf-font.js", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "lib/cal.js", "lib/fflate.js", "lib/jspdf.plugin.autotable.min.js", "lib/jspdf.umd.min.js", "lib/pdf.js", "lib/pdf.worker.js", "manifest.webmanifest", "tutorial/01.webp", "tutorial/02.webp", "tutorial/03.webp", "tutorial/04.webp", "tutorial/05.webp", "tutorial/06.webp", "tutorial/07.webp", "tutorial/08.webp", "tutorial/09.webp", "tutorial/10.webp", "tutorial/11.webp", "tutorial/12.webp", "tutorial/13.webp", "tutorial/14.webp", "tutorial/15.webp", "web.js"];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(FILE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
