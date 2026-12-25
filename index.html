@@ -41,6 +41,7 @@ try{new MutationObserver(function(m){for(var i=0;i<m.length;i++)if(m[i].attribut
 </script>
 <link href="fonts/fonts.css" rel="stylesheet">
 <script src="fonts/pdf-font.js" defer></script>
+<script src="lib/cal.js" defer></script>
 <style>
 /* VOICE: tabellone da campo gara, diretto, numeri grandi, zero fronzoli
    IDEA: il cartellino del giudice di settore che si somma da solo
@@ -444,6 +445,24 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .chiudi .btn{background:var(--bk);color:#fff;border:0;border-bottom:4px solid var(--lm);min-height:54px;font-size:17px}
 .chiudi .btn svg{color:var(--lm)}
 :root[data-skin=dark] .chiudi .btn{background:#0b0b0b}
+/* calendario */
+.btn[hidden],.lab[hidden]{display:none}
+.hcal .arow{margin-top:8px}.hcal .hgname{font-size:24px}
+.canni{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.canni:empty{display:none}
+.arch.cal li{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.cst{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.cst.fatta{color:var(--floatink)}.cst.corso{color:var(--ink)}.cst.saltata{color:var(--mute);font-weight:400;text-transform:none;letter-spacing:0}
+.cst i{font-style:normal;display:inline-block;padding:1px 7px;margin-bottom:1px;text-transform:uppercase;font-weight:700;border-radius:5px;background:var(--bk);color:var(--lm);margin-right:6px;letter-spacing:.04em}
+:root[data-skin=dark] .cst i{background:#0b0b0b}
+.arch.cal li.passata .dbox{opacity:.55}
+.opt.rv{min-height:64px;gap:12px;justify-content:flex-start;padding:6px 10px}
+.opt.rv .dbox{width:46px;min-height:48px}.opt.rv .dbox b{font-size:20px}
+.opt.rv .rvt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.opt.rv .rvt b{font-weight:700}.opt.rv .rvt small{color:var(--mute);font-size:14px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt.rv[aria-pressed=false] .dbox,.opt.rv[aria-pressed=false] .rvt b{opacity:.45}
+.rvdiff{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:15px}.rvdiff b{font-weight:700}
+.rvwarn{margin:0 0 10px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--red);background:var(--soft);font-size:15px}
+.shacts{position:sticky;bottom:-20px;background:var(--card);padding:10px 0 4px;margin-top:8px}
+.shacts .btn{width:100%}
 /* tabelle del riepilogo */
 th{font-weight:700;background:var(--bk);color:#fff;border-bottom:3px solid var(--lm)}
 th:first-child{background:var(--bk)}
@@ -502,6 +521,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="dsep"></div>
     <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
     <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
+    <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario<span class="badge" id="dCal"></span></button>
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
     <div class="dsep run"></div>
     <div class="dtit run" id="dTit">Gara in corso</div>
@@ -531,6 +551,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <img class="logo" alt="" width="56" height="56">
       <div><h2>Gara a Round</h2><div class="note" style="margin:2px 0 0">Classifica in tempo reale · ASD Top Pesca</div></div>
     </div>
+    <div class="card hcal" id="hCal" hidden></div>
     <div class="card" id="hGara"></div>
     <div class="cols">
       <div class="card"><div class="chead"><h3 style="margin:0">Ultime gare</h3><button class="btn sm" data-go="archivio">Archivio</button></div><ul class="arch" id="hUltime"></ul></div>
@@ -612,6 +633,19 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
     </div>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section class="screen stack" id="v-calendario" hidden aria-labelledby="hC">
+    <div class="card">
+      <h2 id="hC" style="margin-bottom:6px">Calendario</h2>
+      <div class="canni" id="calAnni"></div>
+      <p class="note" id="calNota" style="margin-top:0"></p>
+      <div class="acts"><label class="btn pri lab" for="calFile" id="calCarica">Carica il calendario</label><input type="file" id="calFile" accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><button type="button" class="btn" id="calScegli" hidden>Scegli le gare</button></div>
+      <p class="msg" id="calMsg" aria-live="polite"></p>
+    </div>
+    <div class="card" id="calCardP" hidden><h3>Prossime gare a round</h3><ul class="arch cal" id="calListP"></ul></div>
+    <div class="card" id="calCardA" hidden><h3>Gare fatte e passate</h3><ul class="arch cal" id="calListA"></ul></div>
   </section>
 
   <!-- IMPOSTAZIONI -->
@@ -700,7 +734,7 @@ const strip=d=>{const o=def();d=d||{};
     membri:Array.isArray(c.membri)?c.membri.filter(m=>m&&typeof m.id==='string').map(m=>({id:m.id,nome:String(m.nome??'').toUpperCase()})):[]}));
   const nums=src=>{const out={};for(const [t,row] of Object.entries(src||{})){if(!/^\d+$/.test(t)||!row||typeof row!=='object')continue;const r={};for(const [id,v] of Object.entries(row)){const n=Number(v);if(v!==null&&v!==''&&Number.isFinite(n)&&n>=0)r[id]=Math.floor(n)}out[t]=r}return out};
   o.pesci=nums(d.pesci);o.catture=nums(d.catture);adatta(o);
-  if(d.archId)o.archId=String(d.archId);if(d.chiusa===true)o.chiusa=true;return o};
+  if(d.archId)o.archId=String(d.archId);if(d.chiusa===true)o.chiusa=true;if(typeof d.calId==='string'&&d.calId)o.calId=d.calId.slice(0,80);return o};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('it-IT');
@@ -872,7 +906,7 @@ async function flushAll(){
 }
 
 // ---- Schermate e menù ----
-const SCREENS=['home','gara','nuova','riepilogo','archivio','impostazioni','info','scheda'];
+const SCREENS=['home','gara','nuova','riepilogo','archivio','calendario','impostazioni','info','scheda'];
 function go(name){
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
@@ -889,6 +923,7 @@ function go(name){
   if(name==='home')renderHome();
   if(name==='gara')requestAnimationFrame(fitGara);
   if(name==='scheda')renderScheda();
+  if(name==='calendario')renderCal();
   renderHead();
   try{if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name)}catch(e){}
   window.scrollTo({top:0});
@@ -1032,6 +1067,7 @@ function renderHead(){
 function conGara(st,fn){const keep=S;S=st;try{return fn()}finally{S=keep}}
 function renderHome(){
   const live=view?liveS:S;
+  renderHomeCal(live);
   if(!live||live.chiusa){
     $('hGara').innerHTML=`<div class="hlab">Nessuna gara in corso</div><p class="note" style="margin:4px 0 0">L'app è pronta: quando sei al campo gara inizia una nuova gara.</p>
       <div class="acts"><button class="btn pri" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button></div>`;
@@ -1159,7 +1195,8 @@ function renderNuova(){
   $('nTurni').innerHTML=turniOpts(nv.turni);
   $('nConc').innerHTML=nv.conc.map((c,i)=>`<div class="cblock"><div class="conc"><input class="f" data-ni="${i}" value="${esc(c.nome)}" placeholder="Concorrente ${i+1}" aria-label="Concorrente ${i+1}"><button type="button" class="btn" data-nrm="${i}" aria-label="Togli concorrente ${i+1}" ${nv.conc.length<=2?'disabled':''}>×</button></div>`
     +(c.membri.length?'<div class="mgrid">'+c.membri.map((m,k)=>`<input class="f mi" data-nmi="${i}:${k}" value="${esc(m)}" placeholder="Pescatore ${k+1}" aria-label="Pescatore ${k+1} di ${esc(c.nome||'concorrente '+(i+1))}">`).join('')+'</div>':'')+'</div>').join('');
-  $('nNota').textContent=!live.chiusa&&hasData(live)?`"${live.nome||'Gara in corso'}" verrà salvata in archivio.`:'Potrai cambiare tutto anche dopo, dalle impostazioni.';
+  const dc=nv.calId&&calTutte().find(g=>g.id===nv.calId);
+  $('nNota').textContent=(dc?'Dal calendario: '+[dc.l,dc.o?'org. '+dc.o:''].filter(Boolean).join(' · ')+'. ':'')+(!live.chiusa&&hasData(live)?`"${live.nome||'Gara in corso'}" verrà salvata in archivio.`:'Potrai cambiare tutto anche dopo, dalle impostazioni.');
   $('nPescNota').hidden=!NM[nv.tipo];
   $('nMsg').textContent='';syncSel();
 }
@@ -1181,7 +1218,7 @@ $('nVia').onclick=async()=>{
   if(!S.chiusa&&hasData(S)){
     if(!(await verificaGara()))return;
     if(!(await archivia(true)))return}
-  S={...def(),tipo:nv.tipo,nome:nv.nome.trim()||('GARA DEL '+fdata(nv.data).toUpperCase()),data:nv.data,turni:nv.turni,
+  S={...def(),tipo:nv.tipo,nome:nv.nome.trim()||('GARA DEL '+fdata(nv.data).toUpperCase()),data:nv.data,turni:nv.turni,...(nv.calId?{calId:nv.calId}:{}),
     conc:sq.map((c,i)=>({id:'c'+(i+1),nome:c.nome,membri:(NM[nv.tipo]&&c.membri.some(Boolean)?c.membri:[]).map((m,k)=>({id:`c${i+1}m${k+1}`,nome:m}))}))};
   adatta(S);cur=0;exp=undefined;nv=null;save();all();renderArch();go('gara');
   toast(`"${S.nome}" è pronta: si parte!`);
@@ -1269,9 +1306,9 @@ $('bkExp').onclick=async()=>{
   const m=$('bkMsg');m.textContent='';await flushAll();
   try{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
-    const b={app:'gara-round',versione:1,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch)};
+    const b={app:'gara-round',versione:1,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS)};
     const fn=`backup-gare-${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});
-    const na=Object.keys(arch).length;m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso e ':''}${na===1?'1 gara':na+' gare'} in archivio.`;fileSalvato(fn,res&&res.where,false);
+    const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);
   }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
 };
 $('bkImp').onchange=async e=>{
@@ -1284,16 +1321,119 @@ $('bkImp').onchange=async e=>{
   const c=b.corrente;
   if(c&&Array.isArray(c.conc)&&hasData(c)){const id=okId(c.archId)?c.archId:newId();if(!add[id])add[id]=Object.assign({},c,{savedAt:b.esportato||''})}
   const ids=Object.keys(add),nuove=ids.filter(id=>!arch[id]),agg=ids.filter(id=>arch[id]&&String(add[id].savedAt||'')>String(arch[id].savedAt||'')),fare=[...nuove,...agg];
-  if(!ids.length){m.textContent='Nel backup non ci sono gare.';return}
-  if(!fare.length){m.textContent='Tutte le gare del backup sono già in archivio.';return}
+  const calB=b.calendario&&typeof b.calendario==='object'?b.calendario:{},calN=Object.keys(calB).filter(a=>/^20\d\d$/.test(a)&&!CALS[a]&&calB[a]&&Array.isArray(calB[a].gare)).sort();
+  if(!ids.length&&!calN.length){m.textContent='Nel backup non ci sono gare.';return}
+  if(!fare.length&&!calN.length){m.textContent='Tutte le gare del backup sono già in archivio.';return}
   const nn=nuove.length,na=agg.length,parti=[];if(nn)parti.push(nn===1?'1 gara nuova':nn+' gare nuove');if(na)parti.push(na===1?'1 gara più aggiornata di quella che hai':na+' gare più aggiornate di quelle che hai');
-  ask(`Nel backup ho trovato ${parti.join(' e ')}. Le metto in archivio? La gara in corso non viene toccata.`,async()=>{
+  if(calN.length)parti.push('il calendario '+calN.join(' e '));
+  ask(`Nel backup ho trovato ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. ${fare.length?'Le metto in archivio?':'Lo aggiungo?'} La gara in corso non viene toccata.`,async()=>{
+    calN.forEach(a=>{CALS[a]=pulisciCal(calB[a],a)});if(calN.length){saveCal();renderHome()}
+    if(!fare.length){m.textContent=`Fatto: calendario ${calN.join(' e ')} aggiunto.`;return}
     let ok=0;
     for(const id of fare){const g=add[id],full=withMeta(Object.assign(strip(g),{archId:id}));if(g.savedAt)full.savedAt=String(g.savedAt);
       try{if(db)await db.collection('archivio').doc(id).set(full);arch[id]=full;ok++}catch(x){}}
     saveArchLocal();renderArch();
     m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
 };
+
+// ---- Calendario delle gare a round ----
+// A inizio anno si carica il calendario (PDF o Excel, lo legge cal.js, lo stesso dell'app Iscrizioni):
+// restano le gare con "box" o "coppie" nel nome, tranne il box colpo, e la prossima viene proposta in Pagina principale.
+const CKEY='gara-round-calendario-v1';
+let CALS={};try{CALS=JSON.parse(localStorage.getItem(CKEY)||'{}')||{}}catch(e){CALS={}}
+if(!CALS||typeof CALS!=='object'||Array.isArray(CALS))CALS={};
+let calAnno=null,rev=null;
+function saveCal(){try{localStorage.setItem(CKEY,JSON.stringify(CALS))}catch(e){}}
+const PIc=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const aRound=e=>{const p=PIc((e.src||'')+' '+(e.t||''));return/\b(BOX|COPPI[AE])\b/.test(p)&&!/\bCOLPO\b/.test(p)};
+const tipoRound=e=>/\bCOPPI[AE]\b/.test(PIc((e.src||'')+' '+(e.t||'')))?'coppia':'box';
+const nomeRound=e=>(e.g==='BOX'||e.g==='COPPIE')&&e.num?`${e.num}ª PROVA ${e.g}`:PIc(e.t||e.src).replace(/\s+/g,' ').trim();
+const chiaveR=e=>(e.g==='BOX'||e.g==='COPPIE')&&e.num?e.g+' '+e.num:PIc(e.t||e.src).replace(/[^A-Z0-9]+/g,' ').trim();
+function pulisciCal(c,a){const t=v=>String(v??'').slice(0,160);return{file:t(c.file),caricato:/^\d{4}-\d\d-\d\d$/.test(c.caricato)?c.caricato:oggi(),
+  gare:(c.gare||[]).filter(g=>g&&/^\d{4}-\d\d-\d\d$/.test(g.d)&&typeof g.id==='string').map(g=>({id:t(g.id),d:g.d,nome:PIc(g.nome).slice(0,80),tipo:g.tipo==='coppia'?'coppia':'box',l:t(g.l),o:t(g.o),n:t(g.n),on:g.on!==false}))}}
+Object.keys(CALS).forEach(a=>{if(/^20\d\d$/.test(a)&&CALS[a])CALS[a]=pulisciCal(CALS[a],a);else delete CALS[a]});
+function calTutte(){return Object.keys(CALS).sort().flatMap(a=>CALS[a].gare.filter(g=>g.on))}
+const fdataL=d=>new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+const giorniA=d=>Math.round((new Date(d+'T12:00')-new Date(oggi()+'T12:00'))/864e5);
+// a che punto è una gara del calendario: in corso, fatta (in archivio), da fare o non giocata
+function statoCal(g){const live=view?liveS:S,legata=x=>x&&(x.calId?x.calId===g.id:x.data===g.d&&x.tipo===g.tipo);
+  if(live&&!live.chiusa&&legata(live))return{k:'corso'};
+  const id=Object.keys(arch).find(k=>legata(arch[k]));if(id)return{k:'fatta',id,v:arch[id].vincitore||''};
+  return{k:g.d>=oggi()?'futura':'saltata'}}
+function prossima(){return calTutte().filter(g=>g.d>=oggi()&&statoCal(g).k==='futura').sort((a,b)=>a.d.localeCompare(b.d))[0]||null}
+const quando=d=>{const n=giorniA(d);return n===0?'Oggi':n===1?'Domani':n<0?'':n<7?fdataL(d).replace(/^./,c=>c.toUpperCase()):'Tra '+n+' giorni'};
+function calRiassunto(){const a=Object.keys(CALS).sort();if(!a.length)return'Non caricato';return a.map(x=>{const n=CALS[x].gare.filter(g=>g.on).length;return`${x}: ${n} ${n===1?'gara':'gare'} a round`}).join(' · ')}
+function renderHomeCal(live){const el=$('hCal');
+  if(live&&!live.chiusa){el.hidden=true;return}
+  const p=prossima(),anno=String(new Date().getFullYear());
+  if(!p){if(Object.keys(CALS).some(a=>a>=anno)){el.hidden=true;return}
+    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario</div><p class="note" style="margin:4px 0 0">Carica il calendario dell'anno: l'app riconosce le gare a round e te le propone qui, una alla volta.</p>
+      <div class="acts"><button class="btn" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Carica il calendario</button></div>`;return}
+  el.hidden=false;
+  el.innerHTML=`<div class="hlab">Prossima gara a round</div><div class="arow">${dbox(p.d)}<div><div class="hgname">${esc(p.nome)}</div>
+    <div class="hgmeta">${esc([quando(p.d)+(giorniA(p.d)>=7?' · '+fdataL(p.d):''),p.l,p.o?'org. '+p.o:''].filter(Boolean).join(' · '))}</div></div></div>
+    <div class="acts"><button class="btn pri" data-prep="${esc(p.id)}">Prepara la gara</button><button class="btn" data-go="calendario">Calendario</button></div>`}
+// "Prepara la gara": Nuova gara già compilata con nome, data e tipo; i concorrenti restano quelli dell'ultima gara
+function prepara(id){const g=calTutte().find(x=>x.id===id);if(!g)return;const live=view?liveS:S;
+  if(!nv)nv={nome:'',data:oggi(),turni:live.turni,tipo:'box',conc:live.conc.map(c=>({nome:c.nome,membri:(c.membri||[]).map(m=>m.nome)}))};
+  Object.assign(nv,{nome:g.nome,data:g.d,tipo:g.tipo,calId:g.id});nvAdatta();go('nuova')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-prep]');if(b){prepara(b.dataset.prep);return}
+  const a=e.target.closest('[data-capri]');if(a){apri(a.dataset.capri);return}
+  const y=e.target.closest('[data-canno]');if(y){calAnno=y.dataset.canno;renderCal()}});
+function rigaCal(g){const st=statoCal(g),T=g.tipo==='coppia'?'Coppie':'Box';
+  const lab=st.k==='fatta'?`<span class="cst fatta"><i>${T}</i>Fatta${st.v?' · 1° '+esc(st.v):''}</span>`:st.k==='corso'?`<span class="cst corso"><i>${T}</i>In corso</span>`
+    :st.k==='futura'?`<span class="cst"><i>${T}</i>${esc(quando(g.d))}</span>`:`<span class="cst saltata"><i>${T}</i>Non giocata</span>`;
+  const btn=st.k==='fatta'?`<button type="button" class="btn sm" data-capri="${esc(st.id)}">Apri</button>`:st.k==='corso'?`<button type="button" class="btn sm" data-go="gara">Continua</button>`
+    :`<button type="button" class="btn sm${st.k==='futura'?' pri':''}" data-prep="${esc(g.id)}">Prepara</button>`;
+  return`<li class="${g.d<oggi()?'passata':''}"><div class="arow">${dbox(g.d)}<div><div class="an">${esc(g.nome)}</div><div class="ad">${esc([fdata(g.d),g.l,g.o?'org. '+g.o:''].filter(Boolean).join(' · '))}</div>${lab}</div></div><div>${btn}</div></li>`}
+function renderCal(){const anni=Object.keys(CALS).sort(),qa=String(new Date().getFullYear());
+  if(!calAnno||!CALS[calAnno])calAnno=anni.includes(qa)?qa:(anni.find(a=>a>qa)||anni[anni.length-1]||null);
+  $('calAnni').innerHTML=anni.length>1?anni.map(a=>`<button type="button" class="btn sm${a===calAnno?' pri':''}" data-canno="${a}" aria-pressed="${a===calAnno}">${a}</button>`).join(''):'';
+  const C=calAnno?CALS[calAnno]:null,L=C?C.gare.filter(g=>g.on).sort((a,b)=>a.d.localeCompare(b.d)):[];
+  $('hC').textContent=C?'Calendario '+calAnno:'Calendario';
+  $('calNota').textContent=C?`${L.length} ${L.length===1?'gara':'gare'} a round${C.file?' da «'+C.file+'»':''}, caricato il ${fdata(C.caricato)}. Ogni anno carica il calendario nuovo: quelli vecchi restano qui.`
+    :'A inizio anno carica qui il calendario delle gare, in PDF o in Excel. L\u2019app riconosce da sola le gare a round, cioè quelle box e a coppie (il box colpo no), e te le propone una alla volta in Pagina principale.';
+  $('calCarica').textContent=C?'Carica un altro calendario':'Carica il calendario';$('calScegli').hidden=!C;
+  const P=L.filter(g=>{const k=statoCal(g).k;return k==='corso'||k==='futura'}),A=L.filter(g=>!P.includes(g)).reverse();
+  $('calCardP').hidden=!C;$('calListP').innerHTML=P.length?P.map(rigaCal).join(''):'<li><div class="ad">Nessuna gara a round ancora da fare.</div></li>';
+  $('calCardA').hidden=!A.length;$('calListA').innerHTML=A.map(rigaCal).join('')}
+// lettura del file
+const script=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(Error('Manca '+src));document.head.appendChild(t)});
+let PDFL=null;async function libPdf(){if(!PDFL){await script('lib/pdf.worker.js');await script('lib/pdf.js');PDFL=window.pdfjsLib}return PDFL}
+function apriXlsx(buf){const u8=new Uint8Array(buf);
+ const z=fflate.unzipSync(u8,{filter:f=>/^xl\/(workbook\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^/]+\.xml)$/.test(f.name)&&f.originalSize<4e7});
+ const X=n=>z[n]?new DOMParser().parseFromString(new TextDecoder().decode(z[n]),'text/xml'):null,T=(e,t)=>e?[...e.getElementsByTagNameNS('*',t)]:[],testo=e=>T(e,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const wb=X('xl/workbook.xml');if(!wb)throw Error('Non è un file Excel .xlsx');const ss=T(X('xl/sharedStrings.xml'),'si').map(testo),rel={};T(X('xl/_rels/workbook.xml.rels'),'Relationship').forEach(e=>rel[e.getAttribute('Id')]=e.getAttribute('Target').replace(/^\/?(xl\/)?/,'xl/'));
+ const fogli=[];for(const sh of T(wb,'sheet')){const f=X(rel[sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||sh.getAttribute('r:id')]);if(!f)continue;
+  fogli.push(T(f,'row').map(r=>{const o={};let k=-1;T(r,'c').forEach(c=>{const ref=c.getAttribute('r');if(ref){k=0;for(const ch of ref.replace(/\d/g,''))k=k*26+ch.charCodeAt(0)-64;k--}else k++;const t=c.getAttribute('t'),v=T(c,'v')[0],g=t==='inlineStr'?testo(c):v?v.textContent:'';o[k]=t==='e'?'':t==='s'?ss[+g]||'':t==='str'||t==='inlineStr'?g:g===''?'':+g});return o}))}
+ return fogli}
+async function leggiCal(f){const b=await f.arrayBuffer(),u=new Uint8Array(b),h=String.fromCharCode(...u.slice(0,5)),d=new Date(),annoDef=d.getFullYear()+(d.getMonth()>=10?1:0);
+  if(typeof CAL==='undefined')await script('lib/cal.js');
+  if(h==='%PDF-'){const P=await CAL.pagine(await libPdf(),b);if(!P.some(p=>p.length))throw Error('Il PDF è una foto o una scansione: non contiene testo da leggere.');return CAL.chiudi(CAL.daPagine(P),f.name,annoDef)}
+  if(u[0]===80&&u[1]===75){if(!window.fflate)await script('lib/fflate.js');return CAL.chiudi(CAL.daFogli(apriXlsx(b)),f.name,annoDef)}
+  throw Error('Serve il calendario in PDF o in Excel (.xlsx).')}
+$('calFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const m=$('calMsg');m.textContent='Leggo il calendario…';
+  let r;try{r=await leggiCal(f)}catch(x){m.textContent='Non sono riuscito a leggere il calendario. '+(x&&/^(Non |Il PDF|Serve)/.test(x.message||'')?x.message.replace(/([^.])$/,'$1.'):'Il file non sembra un calendario: riprova con il PDF o l\u2019Excel del calendario.');return}
+  m.textContent='';const a=String(r.anno),visti=new Set();
+  const gare=r.gare.filter(aRound).map(e=>{let id=a+':'+chiaveR(e);if(visti.has(id))id+=' '+e.d;visti.add(id);return{id,d:e.d,nome:nomeRound(e),tipo:tipoRound(e),l:e.l||'',o:e.o||'',n:e.n||'',on:true}});
+  if(!gare.length){m.textContent=`Ho letto ${r.gare.length} gare nel calendario ${a}, ma nessuna è box o a coppie.`;return}
+  const prima=CALS[a];if(prima)gare.forEach(g=>{const v=prima.gare.find(x=>x.id===g.id);if(v&&!v.on)g.on=false});
+  apriRev({a,gare,file:f.name,tot:r.gare.length,prima,giusto:r.giusto})};
+function apriRev(R){rev=R;const{a,gare,prima}=R;let diff='',warn='';
+  if(R.giusto&&String(R.giusto)!==a)warn=`<div class="rvwarn">Le date del calendario non tornano con il ${a}${R.giusto>0?': sembra del '+R.giusto:''}. Controlla di aver scelto il file giusto.</div>`;
+  if(prima&&R.file){const nu=gare.filter(g=>!prima.gare.some(x=>x.id===g.id)),to=prima.gare.filter(x=>!gare.some(g=>g.id===x.id)),sp=gare.filter(g=>{const x=prima.gare.find(y=>y.id===g.id);return x&&x.d!==g.d});
+    const r=[];if(sp.length)r.push('<b>Spostate:</b> '+sp.map(g=>`${esc(g.nome)} dal ${fdata(prima.gare.find(y=>y.id===g.id).d)} al ${fdata(g.d)}`).join('; '));
+    if(nu.length)r.push('<b>Nuove:</b> '+nu.map(g=>esc(g.nome)+' ('+fdata(g.d)+')').join('; '));if(to.length)r.push('<b>Tolte:</b> '+to.map(g=>esc(g.nome)).join('; '));
+    diff=`<div class="rvdiff">${r.length?'Rispetto al calendario '+a+' che avevi: '+r.join('<br>'):'Il calendario '+a+' è uguale a quello che avevi già.'}</div>`}
+  const intro=R.file?`Nel calendario ${a} ho trovato ${R.tot} gare: ${gare.length} sono a round. Tocca una gara per toglierla o rimetterla.`:`Tocca una gara per toglierla o rimetterla tra quelle che l\u2019app ti propone.`;
+  openSheet(R.file?'Gare a round del '+a:'Scegli le gare del '+a,`<p class="note" style="margin:0 0 10px">${intro}</p>${warn}${diff}<div class="opts">${gare.map((g,i)=>`<button type="button" class="opt rv" data-rv="${i}" aria-pressed="${g.on}">${dbox(g.d)}<span class="rvt"><b>${esc(g.nome)}</b><small>${esc([fdata(g.d),g.l].filter(Boolean).join(' · '))}</small></span><svg class="i ck"><use href="#i-check"/></svg></button>`).join('')}</div>
+    <div class="shacts"><button type="button" class="btn pri" data-rvok>${R.file?'Salva il calendario':'Salva'}</button></div>`,null)}
+$('calScegli').onclick=()=>{const C=CALS[calAnno];if(C)apriRev({a:calAnno,gare:clone(C.gare)})};
+$('shB').addEventListener('click',e=>{if(!rev)return;const b=e.target.closest('[data-rv]');
+  if(b){const g=rev.gare[+b.dataset.rv];g.on=!g.on;b.setAttribute('aria-pressed',g.on);return}
+  if(e.target.closest('[data-rvok]')){const R=rev,n=R.gare.filter(g=>g.on).length;rev=null;
+    CALS[R.a]=pulisciCal({file:R.file||(CALS[R.a]||{}).file,caricato:R.file?oggi():(CALS[R.a]||{}).caricato,gare:R.gare},R.a);saveCal();closeSheet();calAnno=R.a;renderCal();renderHome();
+    toast(R.file?`Calendario ${R.a} salvato: ${n} ${n===1?'gara':'gare'} a round.`:'Fatto.')}});
 
 // ---- Finestra di conferma ----
 let okFn=null;
@@ -1446,7 +1586,7 @@ function openSheet(t,html,el){
   $('sheet').hidden=false;requestAnimationFrame(()=>$('sheet').classList.add('on'));
   setTimeout(()=>($('shB').querySelector('[aria-pressed=true],.on')||$('shX')).focus(),60);
 }
-function closeSheet(){$('sheet').classList.remove('on');$('sheet').hidden=true;shEl=null;try{shBack&&shBack.focus()}catch(e){}}
+function closeSheet(){rev=null;$('sheet').classList.remove('on');$('sheet').hidden=true;shEl=null;try{shBack&&shBack.focus()}catch(e){}}
 function choose(el,v){el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));syncSel();closeSheet()}
 const CHK='<svg class="i ck"><use href="#i-check"/></svg>';
 function openSel(el){
@@ -1476,7 +1616,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='2.03',APP_DATA='2026-12-25';
+const APP_VER='2.10',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -1487,6 +1627,7 @@ function renderInfo(){
     ['Salvataggio',$('sync').textContent],
     ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
     ['Gare in archivio',String(n)],
+    ['Calendario',calRiassunto()],
     ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
     ['Permessi',app?'Nessuno: salva PDF e backup nella cartella Download':web?'Nessuno: PDF e backup si salvano con Condividi':'Nessuno'],
   ];
