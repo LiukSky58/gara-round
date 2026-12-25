@@ -358,10 +358,10 @@ h1,h2,h3,.num{font-weight:700}
 .flag i:nth-child(1){background:#009246}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#ce2b37}
 img.logo{display:block;flex:none;object-fit:contain}
 .bar img.logo{width:40px;height:40px}
-@media(max-width:400px){.bar{gap:7px;padding-right:10px}.bar .flag{height:32px}.bar .flag i{width:4px}.bar img.logo{width:36px;height:36px}h1{font-size:19px;letter-spacing:.02em}.sub{font-size:13px}}
 .bar .flag{margin-left:2px}
 h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .sub{color:#d6d8d0;font-size:14px}
+@media(max-width:400px){.bar{gap:7px;padding-right:10px}.bar .flag{height:32px}.bar .flag i{width:4px}.bar img.logo{width:36px;height:36px}h1{font-size:19px;letter-spacing:.02em}.sub{font-size:13px}}
 .dhead{background:var(--head);border-bottom:4px solid var(--lm)}
 .dhead img.logo{width:46px;height:46px}
 .dapp{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
@@ -1007,6 +1007,13 @@ function renderClass(){
   }
   renderHead();
 }
+// titolo dell'intestazione: se non ci sta si rimpicciolisce (fino a 15px), solo dopo compaiono i puntini
+function fitTitolo(){const h=$('titolo');if(!h)return;h.style.fontSize='';h.style.letterSpacing='';
+  let fs=parseFloat(getComputedStyle(h).fontSize);if(h.scrollWidth<=h.clientWidth)return;
+  h.style.letterSpacing='0';while(h.scrollWidth>h.clientWidth&&fs>15){fs-=.5;h.style.fontSize=fs+'px'}}
+new MutationObserver(()=>fitTitolo()).observe($('titolo'),{childList:true,characterData:true,subtree:true});
+addEventListener('resize',()=>fitTitolo());
+document.fonts&&document.fonts.ready.then(()=>fitTitolo());
 function renderHead(){
   const live=view?liveS:S,idle=!!(live&&live.chiusa);
   document.body.classList.toggle('idle',idle&&!view);
@@ -1264,7 +1271,7 @@ $('bkExp').onclick=async()=>{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
     const b={app:'gara-round',versione:1,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch)};
     const fn=`backup-gare-${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});
-    m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: gara in corso e ${Object.keys(arch).length} gare in archivio.`;fileSalvato(fn,res&&res.where,false);
+    const na=Object.keys(arch).length;m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso e ':''}${na===1?'1 gara':na+' gare'} in archivio.`;fileSalvato(fn,res&&res.where,false);
   }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
 };
 $('bkImp').onchange=async e=>{
@@ -1285,7 +1292,7 @@ $('bkImp').onchange=async e=>{
     for(const id of fare){const g=add[id],full=withMeta(Object.assign(strip(g),{archId:id}));if(g.savedAt)full.savedAt=String(g.savedAt);
       try{if(db)await db.collection('archivio').doc(id).set(full);arch[id]=full;ok++}catch(x){}}
     saveArchLocal();renderArch();
-    m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio.`:`Importate ${ok} gare su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
+    m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
 };
 
 // ---- Finestra di conferma ----
@@ -1328,16 +1335,21 @@ function makePdf(jsPDF){
   doc.setFillColor(...deep);doc.rect(0,0,W,32,'F');doc.setFillColor(...flt);doc.rect(0,32,W,1.6,'F');
   bandiera(M,6,20,1.5);
   const LX=M+32;try{doc.addImage(LOGO,'PNG',M+7,6,20,20,'logo')}catch(e){}
-  doc.setTextColor(...flt);doc.setFont(F,'bold');doc.setFontSize(22);doc.text(clean(S.nome||'Gara a round'),LX,15);
-  doc.setTextColor(255,255,255);doc.setFont(F,'normal');doc.setFontSize(11);doc.text(sub,LX,22.5);
-  doc.setFontSize(9);doc.setTextColor(214,216,208);doc.text('ASD TOP PESCA · MARANELLO',LX,28);doc.setTextColor(255,255,255);doc.setFontSize(11);
-  if(r[0]&&giocati()){doc.setFont(F,'bold');doc.text(clean(`In testa: ${r[0].nome}`),W-M,25,{align:'right'})}
+  // testo che si rimpicciolisce fino a stare nello spazio; se non basta si accorcia con i puntini
+  const adatta=(t,max,da,a)=>{let fs=da;doc.setFontSize(fs);while(doc.getTextWidth(t)>max&&fs>a){fs-=.5;doc.setFontSize(fs)}
+    if(doc.getTextWidth(t)>max){while(t.length>1&&doc.getTextWidth(t+'…')>max)t=t.slice(0,-1);t=t.trimEnd()+'…'}return t};
+  const titoloG=clean(S.nome||'Gara a round');
+  doc.setTextColor(...flt);doc.setFont(F,'bold');doc.text(adatta(titoloG,W-M-LX,22,14),LX,15);
+  doc.setTextColor(255,255,255);doc.setFont(F,'normal');doc.setFontSize(11);doc.text(sub,LX,22.5);const fineSub=LX+doc.getTextWidth(sub);
+  doc.setFontSize(9);doc.setTextColor(214,216,208);doc.text('ASD TOP PESCA · MARANELLO',LX,28);doc.setTextColor(255,255,255);
+  if(r[0]&&giocati()){doc.setFont(F,'bold');doc.text(adatta(clean(`In testa: ${r[0].nome}`),W-M-fineSub-6,11,8),W-M,25,{align:'right'})}
   const conTesta=new Set([1]);
   function testa(){const n=doc.internal.getCurrentPageInfo().pageNumber;if(conTesta.has(n))return;conTesta.add(n);
     doc.setFillColor(...deep);doc.rect(0,0,W,14,'F');doc.setFillColor(...flt);doc.rect(0,14,W,0.9,'F');
     bandiera(M,2,10,1);
     try{doc.addImage(LOGO,'PNG',M+4.5,2,10,10,'logo')}catch(e){}
-    doc.setTextColor(...flt);doc.setFont(F,'bold');doc.setFontSize(11.5);doc.text(clean(S.nome||'Gara a round'),M+17.5,9.3);
+    doc.setFont(F,'normal');doc.setFontSize(9.5);const ls=doc.getTextWidth(sub);
+    doc.setTextColor(...flt);doc.setFont(F,'bold');doc.text(adatta(titoloG,W-M-ls-6-(M+17.5),11.5,8),M+17.5,9.3);
     doc.setTextColor(255,255,255);doc.setFont(F,'normal');doc.setFontSize(9.5);doc.text(sub,W-M,9.3,{align:'right'})}
   // misura l'altezza di una tabella su un foglio di prova, per non spezzarla tra due pagine
   function altezza(spec){const prova=new jsPDF({unit:'mm',format:[W,2000]});carl(prova);prova.autoTable(Object.assign(spec(prova),{startY:0,margin:{left:M,right:M}}));return prova.lastAutoTable.finalY}
@@ -1464,7 +1476,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='2.00',APP_DATA='2026-12-25';
+const APP_VER='2.01',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
