@@ -786,25 +786,12 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>11 · Tema scuro, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e le regole per calcolare i punti.</p>
+        <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati e la data dell’ultimo backup. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
-    </div>
-  </section>
-
-  <!-- INFO (come nell'app Iscrizioni Gare) -->
-  <section class="screen stack infos" id="v-info" hidden aria-labelledby="hI">
-    <div class="card infohead">
-      <img class="logo" alt="" width="76" height="76">
-      <div><h2 id="hI">Gara a Round</h2><b class="ver" id="iVer"></b><p>Classifica in tempo reale delle gare di pesca a round · ASD Top Pesca</p></div>
-    </div>
-    <div class="card">
-      <h2>App e dati</h2>
-      <dl class="kv" id="iDati"></dl>
-      <button type="button" class="btn" id="iBk" hidden>Salva un backup</button>
     </div>
     <div class="card">
       <h2>Come si calcolano i punti</h2>
-      <p class="note" style="margin:0 0 4px">Vince chi somma meno penalità. Tocca per leggere le regole.</p>
+      <p class="note" style="margin:0 0 4px">Vince chi somma meno penalità. Le regole che l’app usa per la classifica: tocca per leggerle.</p>
       <details class="rg"><summary><span>Ogni turno</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Ogni turno è una gara a sé. La <b>penalità</b> del turno è il piazzamento per numero di pesci: 1 a chi ne prende di più, 2 al secondo e così via.</p>
         <p>A pari pesci ci si divide la <b>media dei posti</b>: due primi a pari merito prendono 1,5 ciascuno, tre terzi prendono 4 ciascuno.</p></details>
@@ -821,6 +808,19 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg"><summary><span>Calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal calendario dell’anno l’app tiene le <b>gare a round</b>: tutte quelle con box o coppie nel nome, tranne il box colpo.</p>
         <p>Una gara del calendario risulta <b>fatta</b> quando la chiudi e finisce in archivio. Risultano fatte anche le gare create a mano, se hanno la stessa data e lo stesso tipo.</p></details>
+    </div>
+  </section>
+
+  <!-- INFO (come nell'app Iscrizioni Gare) -->
+  <section class="screen stack infos" id="v-info" hidden aria-labelledby="hI">
+    <div class="card infohead">
+      <img class="logo" alt="" width="76" height="76">
+      <div><h2 id="hI">Gara a Round</h2><b class="ver" id="iVer"></b><p>Classifica in tempo reale delle gare di pesca a round · ASD Top Pesca</p></div>
+    </div>
+    <div class="card">
+      <h2>App e dati</h2>
+      <dl class="kv" id="iDati"></dl>
+      <button type="button" class="btn" id="iBk" hidden>Salva un backup</button>
     </div>
   </section>
 </main>
@@ -1805,7 +1805,7 @@ enhance();
 ['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.20',APP_DATA='2026-12-25';
+const APP_VER='2.21',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
