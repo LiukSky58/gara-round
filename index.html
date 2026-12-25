@@ -445,6 +445,10 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .chiudi .btn{background:var(--bk);color:#fff;border:0;border-bottom:4px solid var(--lm);min-height:54px;font-size:17px}
 .chiudi .btn svg{color:var(--lm)}
 :root[data-skin=dark] .chiudi .btn{background:#0b0b0b}
+/* pescatori */
+.classifica.pl li{cursor:pointer}.classifica.pl .tot small{font-size:12px}
+.pkv{margin:0 0 4px}.opt.rv .pt{flex:none;text-align:right;line-height:1.1}.opt.rv .pt b{display:block;font-size:22px;font-weight:700}.opt.rv .pt small{color:var(--mute);font-size:12px;font-weight:400}
+.hbk{border-left:5px solid var(--red)}.hbk .hlab{color:var(--red)}
 /* calendario */
 .btn[hidden],.lab[hidden]{display:none}
 .hcal .arow{margin-top:8px}.hcal .hgname{font-size:24px}
@@ -507,6 +511,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-pesce" viewBox="0 0 24 24"><path d="M2.5 12c3-5 9.5-6.5 13.5-3l5-3.5v13l-5-3.5c-4 3.5-10.5 2-13.5-3z"/><circle cx="7.5" cy="11" r=".8"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -533,6 +538,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="dsep"></div>
     <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
     <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
+    <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Pescatori</button>
     <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario<span class="badge" id="dCal"></span></button>
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
     <div class="dsep run"></div>
@@ -564,6 +570,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <div><h2>Gara a Round</h2><div class="note" style="margin:2px 0 0">Classifica in tempo reale · ASD Top Pesca</div></div>
     </div>
     <div class="card hcal" id="hCal" hidden></div>
+    <div class="card hbk" id="hBk" hidden></div>
     <div class="card" id="hGara"></div>
     <div class="cols">
       <div class="card"><div class="chead"><h3 style="margin:0">Ultime gare</h3><button class="btn sm" data-go="archivio">Archivio</button></div><ul class="arch" id="hUltime"></ul></div>
@@ -645,6 +652,16 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
     </div>
+  </section>
+
+  <!-- PESCATORI: la stagione di chi ha il nome nei box e nelle coppie -->
+  <section class="screen stack" id="v-pescatori" hidden aria-labelledby="hP">
+    <div class="card">
+      <h2 id="hP" style="margin-bottom:6px">Pescatori</h2>
+      <div class="canni" id="pAnni"></div>
+      <p class="note" id="pNota" style="margin-top:0"></p>
+    </div>
+    <div class="card" id="pCard" hidden><ol class="classifica pl" id="pList"></ol></div>
   </section>
 
   <!-- CALENDARIO -->
@@ -932,7 +949,7 @@ async function flushAll(){
 }
 
 // ---- Schermate e menù ----
-const SCREENS=['home','gara','nuova','riepilogo','archivio','calendario','impostazioni','info','scheda'];
+const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','calendario','impostazioni','info','scheda'];
 function go(name){
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
@@ -950,6 +967,7 @@ function go(name){
   if(name==='gara')requestAnimationFrame(fitGara);
   if(name==='scheda')renderScheda();
   if(name==='calendario')renderCal();
+  if(name==='pescatori')renderPesc();
   renderHead();
   try{if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name)}catch(e){}
   window.scrollTo({top:0});
@@ -1093,7 +1111,7 @@ function renderHead(){
 function conGara(st,fn){const keep=S;S=st;try{return fn()}finally{S=keep}}
 function renderHome(){
   const live=view?liveS:S;
-  renderHomeCal(live);
+  renderHomeCal(live);renderHomeBk();
   if(!live||live.chiusa){
     $('hGara').innerHTML=`<div class="hlab">Nessuna gara in corso</div><p class="note" style="margin:4px 0 0">L'app è pronta: quando sei al campo gara inizia una nuova gara.</p>
       <div class="acts"><button class="btn pri" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button></div>`;
@@ -1118,6 +1136,7 @@ function renderHome(){
   let h=`<div class="stat"><div class="srow"><span>Gare in archivio</span><b>${ids.length}</b></div></div>`;
   const tv=top(vit);if(tv.length)h+=`<div class="stat"><h4>Vittorie</h4>`+tv.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
   const tt=top(tro).filter(x=>x[1]>0);if(tt.length)h+=`<div class="stat"><h4>Pescatori con più trote</h4>`+tt.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
+  if(tt.length)h+=`<button type="button" class="btn sm" data-go="pescatori" style="margin-top:6px"><svg class="i"><use href="#i-pesce"/></svg>Tutti i pescatori</button>`;
   $('hStat').innerHTML=h;
 }
 $('hUltime').addEventListener('click',e=>{const li=e.target.closest('[data-open]');if(li)apri(li.dataset.open)});
@@ -1362,6 +1381,46 @@ $('bkImp').onchange=async e=>{
     m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
 };
 
+// ---- Pescatori: trote, turni e piazzamenti di chi ha il nome nei box e nelle coppie, gara per gara ----
+let pAnno=null;
+const fmt1=n=>(Math.round(n*10)/10).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+function annoG(g){return String(g.data||g.savedAt||'').slice(0,4)}
+function statPesc(anno){const P={};
+  for(const [id,g] of Object.entries(arch)){if(anno&&annoG(g)!==anno)continue;const st=strip(g);
+    conGara(st,()=>{const {r}=totali(),ok=Array.from({length:st.turni},(_,t)=>stato(t)==='done');
+      for(const c of st.conc){if(!c.membri.length)continue;const rc=r.find(x=>x.id===c.id);
+        c.membri.forEach(m=>{const k=norm(m.nome);if(!k)return;const v=ok.map((o,t)=>o?mval(t,m.id):null).filter(x=>x!==null);if(!v.length)return;
+          const q=P[k]||(P[k]={nome:k,gare:[]});q.gare.push({id,data:st.data,gara:st.nome||'Gara',team:c.nome,pos:rc?rc.pos:0,nc:st.conc.length,trote:v.reduce((a,b)=>a+b,0),turni:v.length,best:Math.max(...v)})})}})}
+  const L=Object.values(P).map(q=>{q.gare.sort((a,b)=>String(b.data).localeCompare(String(a.data)));q.trote=q.gare.reduce((a,x)=>a+x.trote,0);q.turni=q.gare.reduce((a,x)=>a+x.turni,0);
+    q.media=q.turni?q.trote/q.turni:0;q.best=q.gare.reduce((b,x)=>x.best>b.v?{v:x.best,g:x.gara}:b,{v:-1,g:''});q.pos=Math.min(...q.gare.map(x=>x.pos||99));q.vitt=q.gare.filter(x=>x.pos===1).length;return q});
+  L.sort((a,b)=>b.trote-a.trote||b.media-a.media||a.nome.localeCompare(b.nome));L.forEach((q,i)=>{q.n=i>0&&q.trote===L[i-1].trote&&q.media===L[i-1].media?L[i-1].n:i+1});return L}
+function renderPesc(){const anni=[...new Set(Object.values(arch).map(annoG).filter(a=>/^20\d\d$/.test(a)))].sort();
+  if(pAnno===null||(pAnno&&!anni.includes(pAnno)))pAnno=anni[anni.length-1]||'';
+  $('pAnni').innerHTML=anni.length?[...anni.map(a=>[a,a]),['','Sempre']].map(([v,t])=>`<button type="button" class="btn sm${v===pAnno?' pri':''}" data-panno="${v}" aria-pressed="${v===pAnno}">${t}</button>`).join(''):'';
+  const L=statPesc(pAnno),ng=new Set(L.flatMap(q=>q.gare.map(x=>x.id))).size;
+  $('hP').textContent=pAnno?'Pescatori '+pAnno:'Pescatori';
+  $('pNota').textContent=L.length?`${L.length} ${L.length===1?'pescatore':'pescatori'} in ${ng===1?'1 gara':ng+' gare'} dell\u2019archivio${pAnno?'':', in tutte le stagioni'}. Contano i pescatori con il nome nei box e nelle coppie e solo i turni completi. Tocca un nome per vedere le sue gare.`
+    :'Qui compaiono i pescatori con il nome nei box e nelle coppie, quando le loro gare sono in archivio: trote, turni, media e piazzamenti, stagione per stagione.';
+  $('pCard').hidden=!L.length;
+  $('pList').innerHTML=L.map(q=>`<li class="${q.n<=3?'p'+q.n:''}" data-pesc="${esc(q.nome)}"><span class="pos">${q.n}</span><div><div class="cn">${esc(q.nome)}</div>
+    <div class="cd">${q.gare.length===1?'1 gara':q.gare.length+' gare'} · ${q.turni} turni · ${fmt1(q.media)} a turno</div></div><div class="tot"><span class="num">${q.trote}</span><small>trote</small></div></li>`).join('')}
+document.addEventListener('click',e=>{const y=e.target.closest('[data-panno]');if(y){pAnno=y.dataset.panno;renderPesc();return}
+  const r=e.target.closest('#pList [data-pesc]');if(r)schedaPesc(r.dataset.pesc)});
+function schedaPesc(k){const q=statPesc(pAnno).find(x=>x.nome===k);if(!q)return;
+  const kv=[['Gare',q.gare.length],['Turni',q.turni],['Trote',q.trote],['Media a turno',fmt1(q.media)],['Turno migliore',q.best.v+' trote · '+q.best.g],
+    ['Miglior piazzamento',q.pos<99?q.pos+'°'+(q.vitt?' · '+(q.vitt===1?'1 vittoria':q.vitt+' vittorie'):''):'–']];
+  openSheet(q.nome+(pAnno?' · '+pAnno:''),`<dl class="kv pkv">${kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <h4 class="sgh">Gara per gara</h4><div class="opts">${q.gare.map(x=>`<button type="button" class="opt rv" data-capri="${esc(x.id)}">${dbox(x.data)}<span class="rvt"><b>${esc(x.gara)}</b><small>${esc(x.team)}${x.pos?' · '+x.pos+'° di '+x.nc:''} · ${x.turni} turni</small></span><span class="pt"><b>${x.trote}</b><small>${fmt1(x.trote/x.turni)} a turno</small></span></button>`).join('')}</div>
+    <p class="note">La posizione è quella della squadra nella classifica finale della gara. Tocca una gara per aprirla.</p>`,null)}
+// ---- Promemoria del backup in Pagina principale: dopo 30 giorni (o se non è mai stato fatto) ----
+function renderHomeBk(){const el=$('hBk');let ub=0,rim=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0;rim=+localStorage.getItem('gara-round-backup-dopo')||0}catch(e){}
+  const n=Object.keys(arch).length,gb=ub?Math.floor((Date.now()-ub)/864e5):-1;
+  if(!n||$('bkExp').hidden||(gb>=0&&gb<=30)||Date.now()<rim){el.hidden=true;return}
+  el.hidden=false;el.innerHTML=`<div class="hlab">Backup da fare</div><p class="note" style="margin:4px 0 0">${gb<0?'Non hai ancora fatto un backup':'L\u2019ultimo backup è di '+gb+' giorni fa'}: salvane uno con ${n===1?'la gara':'le '+n+' gare'} dell\u2019archivio${Object.keys(CALS).length?' e il calendario':''}, così non perdi niente se cambi o rompi il telefono.</p>
+    <div class="acts"><button type="button" class="btn pri" id="hBkSi"><svg class="i"><use href="#i-save"/></svg>Salva un backup</button><button type="button" class="btn" id="hBkNo">Più tardi</button></div>`;
+  $('hBkSi').onclick=async()=>{await $('bkExp').onclick();renderHomeBk();if($('sheet').hidden&&$('bkMsg').textContent)toast($('bkMsg').textContent)};
+  $('hBkNo').onclick=()=>{try{localStorage.setItem('gara-round-backup-dopo',String(Date.now()+7*864e5))}catch(e){}el.hidden=true;toast('Te lo ricordo tra una settimana.')}}
+
 // ---- Calendario delle gare a round ----
 // A inizio anno si carica il calendario (PDF o Excel, lo legge cal.js, lo stesso dell'app Iscrizioni):
 // restano le gare con "box" o "coppie" nel nome, tranne il box colpo, e la prossima viene proposta in Pagina principale.
@@ -1404,7 +1463,7 @@ function prepara(id){const g=calTutte().find(x=>x.id===id);if(!g)return;const li
   if(!nv)nv={nome:'',data:oggi(),turni:live.turni,tipo:'box',conc:live.conc.map(c=>({nome:c.nome,membri:(c.membri||[]).map(m=>m.nome)}))};
   Object.assign(nv,{nome:g.nome,data:g.d,tipo:g.tipo,calId:g.id});nvAdatta();go('nuova')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-prep]');if(b){prepara(b.dataset.prep);return}
-  const a=e.target.closest('[data-capri]');if(a){apri(a.dataset.capri);return}
+  const a=e.target.closest('[data-capri]');if(a){if(!$('sheet').hidden)closeSheet();apri(a.dataset.capri);return}
   const y=e.target.closest('[data-canno]');if(y){calAnno=y.dataset.canno;renderCal()}});
 function rigaCal(g){const st=statoCal(g),T=g.tipo==='coppia'?'Coppie':'Box';
   const lab=st.k==='fatta'?`<span class="cst fatta"><i>${T}</i>Fatta${st.v?' · 1° '+esc(st.v):''}</span>`:st.k==='corso'?`<span class="cst corso"><i>${T}</i>In corso</span>`
@@ -1654,7 +1713,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='2.12',APP_DATA='2026-12-25';
+const APP_VER='2.13',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
