@@ -449,6 +449,9 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .classifica.pl li{cursor:pointer}.classifica.pl .tot small{font-size:12px}
 .pkv{margin:0 0 4px}.opt.rv .pt{flex:none;text-align:right;line-height:1.1}.opt.rv .pt b{display:block;font-size:22px;font-weight:700}.opt.rv .pt small{color:var(--mute);font-size:12px;font-weight:400}
 .hbk{border-left:5px solid var(--red)}.hbk .hlab{color:var(--red)}
+/* finestre e menù: la pagina sotto resta ferma */
+html.lock,html.lock body{overflow:hidden}
+.shc,.drawer,#ov .card{overscroll-behavior:contain}
 /* calendario */
 .btn[hidden],.lab[hidden]{display:none}
 .hcal .arow{margin-top:8px}.hcal .hgname{font-size:24px}
@@ -468,7 +471,9 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .shacts{position:sticky;bottom:-20px;background:var(--card);padding:10px 0 4px;margin-top:8px}
 .shacts .btn{width:100%}
 .sgh{margin:12px 2px 6px;font-size:14px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
-.opt.sg .cst{margin:0}.opt.sg.on{box-shadow:inset 0 0 0 2px var(--floatink)}
+.opt.sg .rvt .cst{margin-top:3px}.opt.sg.on{box-shadow:inset 0 0 0 2px var(--floatink)}
+.opt.sg.fatta .dbox,.opt.sg.fatta .rvt b{opacity:.6}.opt.sg .i.ok{flex:none;color:var(--floatink);width:22px;height:22px}
+.opt.sg.saltata .rvt b{color:var(--mute)}
 /* tabelle del riepilogo */
 th{font-weight:700;background:var(--bk);color:#fff;border-bottom:3px solid var(--lm)}
 th:first-child{background:var(--bk)}
@@ -973,14 +978,16 @@ function go(name){
   try{if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name)}catch(e){}
   window.scrollTo({top:0});
 }
+// con una finestra o il menù aperti la pagina sotto non scorre
+function blocca(){const m=document.body.classList.contains('menu')&&innerWidth<1000;document.documentElement.classList.toggle('lock',m||!$('sheet').hidden||$('ov').classList.contains('on'))}
 function menu(open){
-  document.body.classList.toggle('menu',open);
+  document.body.classList.toggle('menu',open);blocca();
   $('menuBtn').setAttribute('aria-expanded',open);
   if(open)setTimeout(()=>document.querySelector('.ditem[aria-current]')?.focus(),50);
 }
 $('menuBtn').onclick=()=>menu(!document.body.classList.contains('menu'));
 $('scrim').onclick=()=>menu(false);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='nuova'&&!readOnly&&scegliGara())return;go(b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.closest('#sheet'))closeSheet();if(b.dataset.go==='nuova'&&!readOnly&&scegliGara())return;go(b.dataset.go)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==scr)go(h)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(!$('sheet').hidden)closeSheet();else if($('ov').classList.contains('on'))closeAsk();else menu(false);return}
@@ -1490,14 +1497,20 @@ function renderCal(){const anni=Object.keys(CALS).sort(),qa=String(new Date().ge
   $('calCardP').hidden=!C;$('calListP').innerHTML=P.length?P.map(rigaCal).join(''):'<li><div class="ad">Nessuna gara a round ancora da fare.</div></li>';
   $('calCardA').hidden=!A.length;$('calListA').innerHTML=A.map(rigaCal).join('')}
 // "Nuova gara": se c'è un calendario si sceglie prima la gara; si può sempre fare una gara fuori calendario
-function scegliGara(){const L=calTutte().map(g=>({g,st:statoCal(g)})).filter(x=>x.st.k==='futura'||x.st.k==='saltata');
-  if(!calTutte().length)return false;menu(false);
-  const F=L.filter(x=>x.st.k==='futura').sort((a,b)=>a.g.d.localeCompare(b.g.d)),P=L.filter(x=>x.st.k==='saltata').sort((a,b)=>b.g.d.localeCompare(a.g.d));
-  const riga=({g},i)=>`<button type="button" class="opt rv sg${i===0&&F.length?' on':''}" data-sg="${esc(g.id)}">${dbox(g.d)}<span class="rvt"><b>${esc(g.nome)}</b><small>${esc([g.d>=oggi()?quando(g.d):fdata(g.d),g.l].filter(Boolean).join(' · '))}</small></span><span class="cst"><i>${g.tipo==='coppia'?'Coppie':'Box'}</i></span></button>`;
-  openSheet('Quale gara?',`<p class="note" style="margin:0 0 10px">Scegli la gara del calendario: nome, data e tipo si compilano da soli.</p>
-    ${F.length?'<h4 class="sgh">Prossime</h4><div class="opts">'+F.map(riga).join('')+'</div>':'<p class="note">Nel calendario non ci sono altre gare a round da fare.</p>'}
-    ${P.length?'<h4 class="sgh">Passate e non giocate</h4><div class="opts">'+P.map(x=>riga(x,1)).join('')+'</div>':''}
-    <div class="shacts"><button type="button" class="btn" data-sgfuori><svg class="i"><use href="#i-plus"/></svg>Gara fuori calendario</button></div>`,null);
+function scegliGara(){if(!calTutte().length)return false;menu(false);
+  // le stagioni da mostrare: l'anno in corso e quelli dopo (se non ce ne sono, l'ultimo caricato)
+  const qa=String(new Date().getFullYear()),anni=Object.keys(CALS).sort();let vis=anni.filter(a=>a>=qa);if(!vis.length)vis=anni.slice(-1);
+  const pros=prossima(),T=g=>`<i>${g.tipo==='coppia'?'Coppie':'Box'}</i>`;
+  const riga=g=>{const st=statoCal(g),dove=[g.d>=oggi()?quando(g.d):fdata(g.d),g.l].filter(Boolean).join(' · ');
+    const lab=st.k==='fatta'?`<span class="cst fatta">${T(g)}Fatta${st.v?' · 1° '+esc(st.v):''}</span>`:st.k==='corso'?`<span class="cst corso">${T(g)}In corso</span>`
+      :st.k==='futura'?`<span class="cst">${T(g)}Da fare</span>`:`<span class="cst saltata">${T(g)}Non giocata</span>`;
+    const att=st.k==='fatta'?`data-capri="${esc(st.id)}"`:st.k==='corso'?'data-go="gara"':`data-sg="${esc(g.id)}"`;
+    return`<button type="button" class="opt rv sg ${st.k}${pros&&g.id===pros.id?' on':''}" ${att}>${dbox(g.d)}<span class="rvt"><b>${esc(g.nome)}</b><small>${esc(dove)}</small>${lab}</span>${st.k==='fatta'?'<svg class="i ok"><use href="#i-check"/></svg>':''}</button>`};
+  const blocchi=vis.map(a=>{const L=CALS[a].gare.filter(g=>g.on).sort((x,y)=>x.d.localeCompare(y.d));if(!L.length)return'';
+    const f=L.filter(g=>statoCal(g).k==='fatta').length;return`<h4 class="sgh">Stagione ${a} · ${f} di ${L.length} fatte</h4><div class="opts">${L.map(riga).join('')}</div>`}).join('');
+  openSheet('Quale gara?',`<p class="note" style="margin:0 0 6px">Scegli la gara da fare: nome, data e tipo si compilano da soli. Quelle già fatte sono segnate con la spunta e si aprono dall\u2019archivio.</p>
+    ${blocchi}<div class="shacts"><button type="button" class="btn" data-sgfuori><svg class="i"><use href="#i-plus"/></svg>Gara fuori calendario</button></div>`,null);
+  setTimeout(()=>{const o=$('shB').querySelector('.sg.on');if(o)o.scrollIntoView({block:'center'})},80);
   return true}
 $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){closeSheet();prepara(b.dataset.sg);return}
   if(e.target.closest('[data-sgfuori]')){closeSheet();if(nv&&nv.calId)Object.assign(nv,{calId:undefined,nome:'',data:oggi()});go('nuova')}});
@@ -1543,9 +1556,9 @@ $('shB').addEventListener('click',e=>{if(!rev)return;const b=e.target.closest('[
 let okFn=null;
 let noFn=null;
 function ask(m,fn,o){o=o||{};$('ovT').textContent=o.titolo||'Conferma';$('ovSi').textContent=o.ok||'Conferma';$('ovSi').classList.toggle('warn',!!o.warn);
-  $('ovNo').textContent=o.no||'Annulla';$('ovM').textContent=m;okFn=fn;noFn=o.onNo||null;$('ov').classList.add('on');$('ovNo').focus()}
+  $('ovNo').textContent=o.no||'Annulla';$('ovM').textContent=m;okFn=fn;noFn=o.onNo||null;$('ov').classList.add('on');blocca();$('ovNo').focus()}
 function askP(m,o){return new Promise(res=>ask(m,()=>res(true),Object.assign({},o,{onNo:()=>res(false)})))}
-function closeAsk(){$('ov').classList.remove('on');okFn=null;noFn=null}
+function closeAsk(){$('ov').classList.remove('on');blocca();okFn=null;noFn=null}
 $('ovNo').onclick=()=>{const f=noFn;closeAsk();f&&f()};
 $('ovX').onclick=closeAsk;$('ovSi').onclick=()=>{const f=okFn;closeAsk();f&&f()};
 
@@ -1687,10 +1700,10 @@ const titolo=el=>(document.querySelector(`label[for="${el.id}B"]`)?.textContent|
 let shEl=null,shBack=null,calY=0,calM=0;
 function openSheet(t,html,el){
   shEl=el;shBack=document.activeElement;$('shT').textContent=t;$('shB').innerHTML=html;
-  $('sheet').hidden=false;requestAnimationFrame(()=>$('sheet').classList.add('on'));
+  $('sheet').hidden=false;blocca();requestAnimationFrame(()=>$('sheet').classList.add('on'));
   setTimeout(()=>($('shB').querySelector('[aria-pressed=true],.on')||$('shX')).focus(),60);
 }
-function closeSheet(){rev=null;$('sheet').classList.remove('on');$('sheet').hidden=true;shEl=null;try{shBack&&shBack.focus()}catch(e){}}
+function closeSheet(){rev=null;$('sheet').classList.remove('on');$('sheet').hidden=true;blocca();shEl=null;try{shBack&&shBack.focus()}catch(e){}}
 function choose(el,v){el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));syncSel();closeSheet()}
 const CHK='<svg class="i ck"><use href="#i-check"/></svg>';
 function openSel(el){
@@ -1718,9 +1731,11 @@ $('shB').addEventListener('click',e=>{
 $('shX').onclick=closeSheet;
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
+// iPhone: niente trascinamento della pagina toccando lo sfondo scuro di finestre e menù
+['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.14',APP_DATA='2026-12-25';
+const APP_VER='2.15',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
