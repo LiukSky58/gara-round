@@ -476,6 +476,16 @@ td.t{font-weight:700}
 .kv dd{font-weight:700}
 .mail{font-weight:700}
 .shh h3,#ovT{font-weight:700}
+/* info (come nell'app Iscrizioni Gare) */
+.infos .card{padding:14px 16px}.infos h2{font-size:20px;margin:0 0 10px}
+.infohead{display:flex;align-items:center;gap:16px}.infohead img.logo{width:76px;height:76px}
+.infos .infohead h2{font-size:25px;line-height:1.1;margin:0}.infohead .ver{display:block;color:var(--floatink);font-size:17px;margin:3px 0 2px}.infohead p{margin:0;color:var(--mute);font-size:15px}
+.infos .kv{gap:9px 16px;font-size:16px}.infos .kv dd{overflow-wrap:anywhere}.kv .no{color:var(--red)}
+.infos .card>.btn{margin-top:14px}
+.rg{border-top:1px solid var(--line)}.rg summary{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;cursor:pointer;list-style:none}
+.rg summary::-webkit-details-marker{display:none}.rg summary i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--k)}.rg summary span{flex:1}
+.rg summary svg{width:20px;height:20px;color:var(--mute);transform:rotate(90deg);transition:transform .15s}.rg[open] summary svg{transform:rotate(-90deg)}
+.rg p{font-size:16px;color:var(--mute);margin:0 0 10px}.rg p b{color:var(--ink)}.infos .card>.rg:last-child{margin-bottom:-6px}
 /* iPhone (web app a tutto schermo): spazio per la tacca in alto e la barretta in basso. Altrove vale 0. */
 .bar{padding-top:calc(4px + env(safe-area-inset-top,0px))}
 .dhead{padding-top:calc(18px + env(safe-area-inset-top,0px))}
@@ -688,22 +698,36 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div><button class="btn" data-go="archivio"><svg class="i"><use href="#i-prev"/></svg>Torna all'archivio</button></div>
   </section>
 
-  <!-- INFO -->
-  <section class="screen stack" id="v-info" hidden aria-labelledby="hI">
+  <!-- INFO (come nell'app Iscrizioni Gare) -->
+  <section class="screen stack infos" id="v-info" hidden aria-labelledby="hI">
     <div class="card infohead">
-      <img class="logo" alt="" width="64" height="64">
-      <div><h2 id="hI">Gara a Round</h2><div class="ver" id="iVer"></div><div class="note" style="margin:2px 0 0">Classifica in tempo reale delle gare di pesca a round · ASD Top Pesca</div></div>
+      <img class="logo" alt="" width="76" height="76">
+      <div><h2 id="hI">Gara a Round</h2><b class="ver" id="iVer"></b><p>Classifica in tempo reale delle gare di pesca a round · ASD Top Pesca</p></div>
     </div>
-    <div class="cols">
-      <div class="card">
-        <h3>App e dati</h3>
-        <dl class="kv" id="iDati"></dl>
-      </div>
-      <div class="card">
-        <h3>Come si calcolano i punti</h3>
-        <p class="note" style="margin-top:0">Ogni turno è una gara a sé. La penalità del turno è il piazzamento per numero di pesci: 1 a chi ne prende di più, 2 al secondo e così via. A pari pesci si divide la media dei posti, per esempio due primi a pari merito prendono 1,5 ciascuno.</p>
-        <p class="note">Vince chi somma meno penalità. A parità di penalità passa avanti chi ha più piazzamenti migliori nei turni: più primi posti (1), poi più 1,5, poi più 2 e così via; solo se anche questi sono uguali conta chi ha più pesci in totale. Nelle gare a coppia o box, il totale di un concorrente con i pescatori è la somma delle loro catture.</p>
-      </div>
+    <div class="card">
+      <h2>App e dati</h2>
+      <dl class="kv" id="iDati"></dl>
+      <button type="button" class="btn" id="iBk" hidden>Salva un backup</button>
+    </div>
+    <div class="card">
+      <h2>Come si calcolano i punti</h2>
+      <p class="note" style="margin:0 0 4px">Vince chi somma meno penalità. Tocca per leggere le regole.</p>
+      <details class="rg"><summary><span>Ogni turno</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Ogni turno è una gara a sé. La <b>penalità</b> del turno è il piazzamento per numero di pesci: 1 a chi ne prende di più, 2 al secondo e così via.</p>
+        <p>A pari pesci ci si divide la <b>media dei posti</b>: due primi a pari merito prendono 1,5 ciascuno, tre terzi prendono 4 ciascuno.</p></details>
+      <details class="rg"><summary><span>Classifica e spareggio</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>In classifica si sommano le penalità di tutti i turni: <b>vince chi ne ha meno</b>.</p>
+        <p>A pari penalità passa avanti chi ha <b>più piazzamenti migliori</b> nei turni: più primi posti, poi più 1,5, poi più 2, 2,5 e così via fino al 4.</p>
+        <p>Se anche i piazzamenti sono uguali conta chi ha <b>più pesci</b> in totale. Se è uguale anche quello, i concorrenti restano a pari merito.</p></details>
+      <details class="rg"><summary><i style="--k:linear-gradient(135deg,#ff1a1a 50%,#ff6600 50%)"></i><span>Box e coppie</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Nel <b>box</b> ogni concorrente ha 4 pescatori in linea, nelle <b>coppie</b> 2.</p>
+        <p>Se scrivi i nomi dei pescatori, l’app conta le catture di ognuno e il totale del concorrente è la <b>somma delle loro catture</b>. Per gli altri concorrenti basta il totale.</p></details>
+      <details class="rg"><summary><span>Turni e pesci mancanti</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Contano solo i <b>turni completi</b>: ogni concorrente deve avere un numero di pesci, anche 0. Se ne manca uno l’app lo segnala e puoi segnare 0 o correggere.</p>
+        <p>I turni si compilano <b>in ordine</b>, senza saltarne. Un numero molto diverso dagli altri viene evidenziato e controllato prima di archiviare la gara.</p></details>
+      <details class="rg"><summary><span>Calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>Dal calendario dell’anno l’app tiene le <b>gare a round</b>: tutte quelle con box o coppie nel nome, tranne il box colpo.</p>
+        <p>Una gara del calendario risulta <b>fatta</b> quando la chiudi e finisce in archivio. Risultano fatte anche le gare create a mano, se hanno la stessa data e lo stesso tipo.</p></details>
     </div>
   </section>
 </main>
@@ -1309,7 +1333,7 @@ $('bkExp').onclick=async()=>{
   try{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
     const b={app:'gara-round',versione:1,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS)};
-    const fn=`backup-gare-${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});
+    const fn=`backup-gare-${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});try{localStorage.setItem('gara-round-ultimo-backup',String(Date.now()))}catch(x){}
     const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);
   }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
 };
@@ -1364,7 +1388,7 @@ function statoCal(g){const live=view?liveS:S,legata=x=>x&&(x.calId?x.calId===g.i
   return{k:g.d>=oggi()?'futura':'saltata'}}
 function prossima(){return calTutte().filter(g=>g.d>=oggi()&&statoCal(g).k==='futura').sort((a,b)=>a.d.localeCompare(b.d))[0]||null}
 const quando=d=>{const n=giorniA(d);return n===0?'Oggi':n===1?'Domani':n<0?'':n<7?fdataL(d).replace(/^./,c=>c.toUpperCase()):'Tra '+n+' giorni'};
-function calRiassunto(){const a=Object.keys(CALS).sort();if(!a.length)return'Non caricato';return a.map(x=>{const n=CALS[x].gare.filter(g=>g.on).length;return`${x}: ${n} ${n===1?'gara':'gare'} a round`}).join(' · ')}
+function calRiassunto(){const a=Object.keys(CALS).sort();if(!a.length)return'Non ancora caricato';return a.map(x=>{const L=CALS[x].gare.filter(g=>g.on),f=L.filter(g=>statoCal(g).k==='futura').length;return`${x}: ${L.length} ${L.length===1?'gara':'gare'} a round${f?', '+f+' da fare':''}`}).join(' · ')}
 function renderHomeCal(live){const el=$('hCal');
   if(live&&!live.chiusa){el.hidden=true;return}
   const p=prossima(),anno=String(new Date().getFullYear());
@@ -1630,7 +1654,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='2.11',APP_DATA='2026-12-25';
+const APP_VER='2.12',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -1638,17 +1662,24 @@ function renderInfo(){
     ['Versione',APP_VER],
     ['Aggiornata il',fdata(APP_DATA)],
     ['Dove gira',app?'App Android (Android 5 o successivi)':web?'Web app per iPhone e browser'+(window.__installata&&window.__installata()?' · installata':''):'Pagina online su claude.ai'],
-    ['Salvataggio',$('sync').textContent],
+    ['Salvataggio',app?'Dati salvati su questo telefono':$('sync').textContent],
     ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
     ['Gare in archivio',String(n)],
     ['Calendario',calRiassunto()],
     ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
     ['Permessi',app?'Nessuno: salva PDF e backup nella cartella Download':web?'Nessuno: PDF e backup si salvano con Condividi':'Nessuno'],
   ];
-  if(app)righe.splice(2,0,['Codice app','it.toppesca.gararound']);
-  $('iDati').innerHTML=righe.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  if(app)righe.splice(3,0,['Codice app','it.toppesca.gararound']);
+  // ultimo backup: in rosso se non è mai stato fatto o è vecchio di più di 30 giorni (e ci sono dati da salvare)
+  let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
+  const gb=ub?Math.floor((Date.now()-ub)/864e5):-1,dati=n>0||(live&&!live.chiusa&&hasData(live))||Object.keys(CALS).length>0,vec=dati&&(gb<0||gb>30);
+  righe.splice(righe.length-2,0,['Ultimo backup',gb<0?'Mai fatto':gb===0?'Oggi':gb===1?'Ieri':gb+' giorni fa',vec],
+    ['File salvati',app?'Download, cartella Gara a Round':web?'Dove scegli con Condividi':'Cartella Download']);
+  $('iDati').innerHTML=righe.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
+  $('iBk').hidden=$('bkExp').hidden;$('iBk').classList.toggle('pri',!!vec);
 }
 
+$('iBk').onclick=async()=>{await $('bkExp').onclick();if(scr==='info'){renderInfo();if($('sheet').hidden&&$('bkMsg').textContent)toast($('bkMsg').textContent)}};
 // ---- Finestra "file salvato" (app Android): Apri / Condividi con la grafica dell'app ----
 window.__toast=m=>toast(m);
 function fileSalvato(nome,dove,pdf){
