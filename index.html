@@ -452,7 +452,7 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 /* calendario */
 .btn[hidden],.lab[hidden]{display:none}
 .hcal .arow{margin-top:8px}.hcal .hgname{font-size:24px}
-.canni{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.canni:empty{display:none}
+.canni{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.canni:empty,.canni[hidden]{display:none}
 .arch.cal li{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .cst{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
 .cst.fatta{color:var(--floatink)}.cst.corso{color:var(--ink)}.cst.saltata{color:var(--mute);font-weight:400;text-transform:none;letter-spacing:0}
@@ -659,6 +659,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="card">
       <h2 id="hP" style="margin-bottom:6px">Pescatori</h2>
       <div class="canni" id="pAnni"></div>
+      <div class="canni" id="pTipi"></div>
       <p class="note" id="pNota" style="margin-top:0"></p>
     </div>
     <div class="card" id="pCard" hidden><ol class="classifica pl" id="pList"></ol></div>
@@ -1129,13 +1130,14 @@ function renderHome(){
   $('hUltime').innerHTML=ids.length?ids.slice(0,3).map(id=>{const g=arch[id];return `<li data-open="${esc(id)}"><div class="arow">${dbox(g.data)}<div><div class="an">${esc(g.nome||'Gara')}</div><div class="ad">${esc(fdata(g.data))}${g.vincitore?' · 1° '+esc(g.vincitore):''}</div></div></div></li>`}).join('')
     :'<li><div class="ad">Le gare chiuse compariranno qui.</div></li>';
   // statistiche dall'archivio: vittorie per concorrente e trote per pescatore
-  const vit={},tro={};
-  for(const id of ids){const g=arch[id];if(g.vincitore){const k=norm(g.vincitore);vit[k]=(vit[k]||0)+1}
-    for(const c of g.conc||[])(c.membri||[]).forEach((m,i)=>{const nm=norm(m.nome);if(!nm)return;let t=0;for(const row of Object.values(g.catture||{}))t+=Number(row?.[m.id])||0;tro[nm]=(tro[nm]||0)+t})}
+  const vit={},tro={box:{},coppia:{}};
+  for(const id of ids){const g=arch[id];if(g.vincitore){const k=norm(g.vincitore);vit[k]=(vit[k]||0)+1}const T=tro[g.tipo];if(!T)continue;
+    for(const c of g.conc||[])(c.membri||[]).forEach((m,i)=>{const nm=norm(m.nome);if(!nm)return;let t=0;for(const row of Object.values(g.catture||{}))t+=Number(row?.[m.id])||0;T[nm]=(T[nm]||0)+t})}
   const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);
   let h=`<div class="stat"><div class="srow"><span>Gare in archivio</span><b>${ids.length}</b></div></div>`;
   const tv=top(vit);if(tv.length)h+=`<div class="stat"><h4>Vittorie</h4>`+tv.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
-  const tt=top(tro).filter(x=>x[1]>0);if(tt.length)h+=`<div class="stat"><h4>Pescatori con più trote</h4>`+tt.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
+  let tt=[];for(const [k,t] of [['box','Trote nei box'],['coppia','Trote nelle coppie']]){const l=top(tro[k]).filter(x=>x[1]>0);tt=tt.concat(l);
+    if(l.length)h+=`<div class="stat"><h4>${t}</h4>`+l.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>'}
   if(tt.length)h+=`<button type="button" class="btn sm" data-go="pescatori" style="margin-top:6px"><svg class="i"><use href="#i-pesce"/></svg>Tutti i pescatori</button>`;
   $('hStat').innerHTML=h;
 }
@@ -1382,11 +1384,11 @@ $('bkImp').onchange=async e=>{
 };
 
 // ---- Pescatori: trote, turni e piazzamenti di chi ha il nome nei box e nelle coppie, gara per gara ----
-let pAnno=null;
+let pAnno=null,pTipo='box';
 const fmt1=n=>(Math.round(n*10)/10).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
 function annoG(g){return String(g.data||g.savedAt||'').slice(0,4)}
-function statPesc(anno){const P={};
-  for(const [id,g] of Object.entries(arch)){if(anno&&annoG(g)!==anno)continue;const st=strip(g);
+function statPesc(anno,tipo){const P={};
+  for(const [id,g] of Object.entries(arch)){if(anno&&annoG(g)!==anno)continue;const st=strip(g);if(st.tipo!==tipo)continue;
     conGara(st,()=>{const {r}=totali(),ok=Array.from({length:st.turni},(_,t)=>stato(t)==='done');
       for(const c of st.conc){if(!c.membri.length)continue;const rc=r.find(x=>x.id===c.id);
         c.membri.forEach(m=>{const k=norm(m.nome);if(!k)return;const v=ok.map((o,t)=>o?mval(t,m.id):null).filter(x=>x!==null);if(!v.length)return;
@@ -1397,19 +1399,24 @@ function statPesc(anno){const P={};
 function renderPesc(){const anni=[...new Set(Object.values(arch).map(annoG).filter(a=>/^20\d\d$/.test(a)))].sort();
   if(pAnno===null||(pAnno&&!anni.includes(pAnno)))pAnno=anni[anni.length-1]||'';
   $('pAnni').innerHTML=anni.length?[...anni.map(a=>[a,a]),['','Sempre']].map(([v,t])=>`<button type="button" class="btn sm${v===pAnno?' pri':''}" data-panno="${v}" aria-pressed="${v===pAnno}">${t}</button>`).join(''):'';
-  const L=statPesc(pAnno),ng=new Set(L.flatMap(q=>q.gare.map(x=>x.id))).size;
-  $('hP').textContent=pAnno?'Pescatori '+pAnno:'Pescatori';
-  $('pNota').textContent=L.length?`${L.length} ${L.length===1?'pescatore':'pescatori'} in ${ng===1?'1 gara':ng+' gare'} dell\u2019archivio${pAnno?'':', in tutte le stagioni'}. Contano i pescatori con il nome nei box e nelle coppie e solo i turni completi. Tocca un nome per vedere le sue gare.`
+  // box e coppie restano separati: se nel tipo scelto non c'è niente si passa all'altro
+  let L=statPesc(pAnno,pTipo);const altro=pTipo==='box'?'coppia':'box',La=statPesc(pAnno,altro);if(!L.length&&La.length){pTipo=altro;L=La}
+  const ng=new Set(L.flatMap(q=>q.gare.map(x=>x.id))).size,nb=pTipo==='box'?L:statPesc(pAnno,'box'),nc=pTipo==='coppia'?L:statPesc(pAnno,'coppia');
+  $('pTipi').innerHTML=[['box','Box'],['coppia','Coppie']].map(([v,t])=>`<button type="button" class="btn sm${v===pTipo?' pri':''}" data-ptipo="${v}" aria-pressed="${v===pTipo}"${(v==='box'?nb:nc).length?'':' disabled'}>${t}</button>`).join('');
+  $('pTipi').hidden=!anni.length;
+  $('hP').textContent=(pAnno?'Pescatori '+pAnno:'Pescatori')+(L.length?' · '+(pTipo==='box'?'Box':'Coppie'):'');
+  $('pNota').textContent=L.length?`${L.length} ${L.length===1?'pescatore':'pescatori'} in ${ng===1?'1 gara':ng+' gare'} ${pTipo==='box'?'box':'a coppie'} dell\u2019archivio${pAnno?'':', in tutte le stagioni'}. Box e coppie sono tenuti separati. Contano i pescatori con il nome e solo i turni completi. Tocca un nome per vedere le sue gare.`
     :'Qui compaiono i pescatori con il nome nei box e nelle coppie, quando le loro gare sono in archivio: trote, turni, media e piazzamenti, stagione per stagione.';
   $('pCard').hidden=!L.length;
   $('pList').innerHTML=L.map(q=>`<li class="${q.n<=3?'p'+q.n:''}" data-pesc="${esc(q.nome)}"><span class="pos">${q.n}</span><div><div class="cn">${esc(q.nome)}</div>
     <div class="cd">${q.gare.length===1?'1 gara':q.gare.length+' gare'} · ${q.turni} turni · ${fmt1(q.media)} a turno</div></div><div class="tot"><span class="num">${q.trote}</span><small>trote</small></div></li>`).join('')}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-panno]');if(y){pAnno=y.dataset.panno;renderPesc();return}
+  const tp=e.target.closest('[data-ptipo]');if(tp){pTipo=tp.dataset.ptipo;renderPesc();return}
   const r=e.target.closest('#pList [data-pesc]');if(r)schedaPesc(r.dataset.pesc)});
-function schedaPesc(k){const q=statPesc(pAnno).find(x=>x.nome===k);if(!q)return;
+function schedaPesc(k){const q=statPesc(pAnno,pTipo).find(x=>x.nome===k);if(!q)return;
   const kv=[['Gare',q.gare.length],['Turni',q.turni],['Trote',q.trote],['Media a turno',fmt1(q.media)],['Turno migliore',q.best.v+' trote · '+q.best.g],
     ['Miglior piazzamento',q.pos<99?q.pos+'°'+(q.vitt?' · '+(q.vitt===1?'1 vittoria':q.vitt+' vittorie'):''):'–']];
-  openSheet(q.nome+(pAnno?' · '+pAnno:''),`<dl class="kv pkv">${kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+  openSheet(q.nome+' · '+(pTipo==='box'?'Box':'Coppie')+(pAnno?' '+pAnno:''),`<dl class="kv pkv">${kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
     <h4 class="sgh">Gara per gara</h4><div class="opts">${q.gare.map(x=>`<button type="button" class="opt rv" data-capri="${esc(x.id)}">${dbox(x.data)}<span class="rvt"><b>${esc(x.gara)}</b><small>${esc(x.team)}${x.pos?' · '+x.pos+'° di '+x.nc:''} · ${x.turni} turni</small></span><span class="pt"><b>${x.trote}</b><small>${fmt1(x.trote/x.turni)} a turno</small></span></button>`).join('')}</div>
     <p class="note">La posizione è quella della squadra nella classifica finale della gara. Tocca una gara per aprirla.</p>`,null)}
 // ---- Promemoria del backup in Pagina principale: dopo 30 giorni (o se non è mai stato fatto) ----
@@ -1713,7 +1720,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='2.13',APP_DATA='2026-12-25';
+const APP_VER='2.14',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
