@@ -29,7 +29,7 @@
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
   // colore della barra del browser come la testata dell'app
-  function tinta(){var m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.getAttribute('data-skin')==='dark'?'#2a2b2f':'#0d4756'}
+  function tinta(){var m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.getAttribute('data-skin')==='dark'?'#0b0b0b':'#111111'}
   try{new MutationObserver(tinta).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})}catch(e){}
 
   document.addEventListener('DOMContentLoaded',function(){
