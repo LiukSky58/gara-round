@@ -463,6 +463,8 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .rvwarn{margin:0 0 10px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--red);background:var(--soft);font-size:15px}
 .shacts{position:sticky;bottom:-20px;background:var(--card);padding:10px 0 4px;margin-top:8px}
 .shacts .btn{width:100%}
+.sgh{margin:12px 2px 6px;font-size:14px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.opt.sg .cst{margin:0}.opt.sg.on{box-shadow:inset 0 0 0 2px var(--floatink)}
 /* tabelle del riepilogo */
 th{font-weight:700;background:var(--bk);color:#fff;border-bottom:3px solid var(--lm)}
 th:first-child{background:var(--bk)}
@@ -935,7 +937,7 @@ function menu(open){
 }
 $('menuBtn').onclick=()=>menu(!document.body.classList.contains('menu'));
 $('scrim').onclick=()=>menu(false);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='nuova'&&!readOnly&&scegliGara())return;go(b.dataset.go)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==scr)go(h)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(!$('sheet').hidden)closeSheet();else if($('ov').classList.contains('on'))closeAsk();else menu(false);return}
@@ -1397,6 +1399,18 @@ function renderCal(){const anni=Object.keys(CALS).sort(),qa=String(new Date().ge
   const P=L.filter(g=>{const k=statoCal(g).k;return k==='corso'||k==='futura'}),A=L.filter(g=>!P.includes(g)).reverse();
   $('calCardP').hidden=!C;$('calListP').innerHTML=P.length?P.map(rigaCal).join(''):'<li><div class="ad">Nessuna gara a round ancora da fare.</div></li>';
   $('calCardA').hidden=!A.length;$('calListA').innerHTML=A.map(rigaCal).join('')}
+// "Nuova gara": se c'è un calendario si sceglie prima la gara; si può sempre fare una gara fuori calendario
+function scegliGara(){const L=calTutte().map(g=>({g,st:statoCal(g)})).filter(x=>x.st.k==='futura'||x.st.k==='saltata');
+  if(!calTutte().length)return false;menu(false);
+  const F=L.filter(x=>x.st.k==='futura').sort((a,b)=>a.g.d.localeCompare(b.g.d)),P=L.filter(x=>x.st.k==='saltata').sort((a,b)=>b.g.d.localeCompare(a.g.d));
+  const riga=({g},i)=>`<button type="button" class="opt rv sg${i===0&&F.length?' on':''}" data-sg="${esc(g.id)}">${dbox(g.d)}<span class="rvt"><b>${esc(g.nome)}</b><small>${esc([g.d>=oggi()?quando(g.d):fdata(g.d),g.l].filter(Boolean).join(' · '))}</small></span><span class="cst"><i>${g.tipo==='coppia'?'Coppie':'Box'}</i></span></button>`;
+  openSheet('Quale gara?',`<p class="note" style="margin:0 0 10px">Scegli la gara del calendario: nome, data e tipo si compilano da soli.</p>
+    ${F.length?'<h4 class="sgh">Prossime</h4><div class="opts">'+F.map(riga).join('')+'</div>':'<p class="note">Nel calendario non ci sono altre gare a round da fare.</p>'}
+    ${P.length?'<h4 class="sgh">Passate e non giocate</h4><div class="opts">'+P.map(x=>riga(x,1)).join('')+'</div>':''}
+    <div class="shacts"><button type="button" class="btn" data-sgfuori><svg class="i"><use href="#i-plus"/></svg>Gara fuori calendario</button></div>`,null);
+  return true}
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){closeSheet();prepara(b.dataset.sg);return}
+  if(e.target.closest('[data-sgfuori]')){closeSheet();if(nv&&nv.calId)Object.assign(nv,{calId:undefined,nome:'',data:oggi()});go('nuova')}});
 // lettura del file
 const script=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(Error('Manca '+src));document.head.appendChild(t)});
 let PDFL=null;async function libPdf(){if(!PDFL){await script('lib/pdf.worker.js');await script('lib/pdf.js');PDFL=window.pdfjsLib}return PDFL}
@@ -1616,7 +1630,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 enhance();
 
 // ---- Info ----
-const APP_VER='2.10',APP_DATA='2026-12-25';
+const APP_VER='2.11',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
