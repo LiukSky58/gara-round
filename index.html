@@ -22,6 +22,8 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 #inst span svg{width:18px;height:18px;vertical-align:-3px}#inst .ib{width:44px;height:44px}
 </style>
 <script src="web.js"></script>
+<meta name="author" content="ASD Top Pesca">
+<meta name="copyright" content="© ASD Top Pesca">
 <script src="lib/jspdf.umd.min.js" defer></script>
 <script src="lib/jspdf.plugin.autotable.min.js" defer></script>
 <script>
@@ -770,7 +772,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Un numero molto diverso dagli altri viene colorato in giallo e prima di archiviare la gara l’app ti chiede di controllarlo.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/08.webp" alt="Mancano dei pesci" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>7 · Chiudere la gara e il PDF</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Salva e chiudi gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>Scarica PDF riepilogo</b> crea il PDF con il logo, anche per le gare in archivio.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio.</li></ol>
+        <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Salva e chiudi gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>Scarica PDF riepilogo</b> crea il PDF, anche per le gare in archivio: ha il logo della società in testa e in filigrana su ogni pagina, e in fondo il nome e l’email della società.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio: in fondo c’è la firma della società.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/09.webp" alt="Salva e chiudi gara" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/10.webp" alt="Riepilogo e PDF" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/11.webp" alt="PDF di riepilogo" loading="lazy" width="640" height="361"></figure></div></details>
       <details class="rg tut"><summary><span>8 · Archivio e backup</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tutte le gare chiuse restano nell’<b>Archivio gare</b>.</p>
@@ -786,7 +788,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>11 · Tema scuro, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati e la data dell’ultimo backup. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
+        <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e i dati della società. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
     </div>
     <div class="card">
@@ -821,6 +823,11 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <h2>App e dati</h2>
       <dl class="kv" id="iDati"></dl>
       <button type="button" class="btn" id="iBk" hidden>Salva un backup</button>
+    </div>
+    <div class="card">
+      <h2>Società</h2>
+      <dl class="kv" id="iSoc"></dl>
+      <p class="note" id="iCopy" style="margin:10px 0 0"></p>
     </div>
   </section>
 </main>
@@ -1430,8 +1437,8 @@ $('bkExp').onclick=async()=>{
   const m=$('bkMsg');m.textContent='';await flushAll();
   try{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
-    const b={app:'gara-round',versione:1,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS)};
-    const fn=`backup-gare-${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});try{localStorage.setItem('gara-round-ultimo-backup',String(Date.now()))}catch(x){}
+    const b={app:'gara-round',versione:1,societa:SOC.nome,creato_con:'Gara a Round '+APP_VER,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS)};
+    const fn=`TopPesca_backup-gare_${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});try{localStorage.setItem('gara-round-ultimo-backup',String(Date.now()))}catch(x){}
     const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);
   }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
 };
@@ -1637,6 +1644,7 @@ $('btnCopia').onclick=async()=>{
   const {r}=totali(),g=giocati();
   let txt=`${S.nome||'Gara a round'} – classifica dopo ${g} ${g===1?'turno':'turni'}\n`+r.map(x=>`${x.pos}° ${x.nome} – ${fmt(x.p)} penalità, ${x.f} pesci`).join('\n');
   if(conMembri()){const b=pescatori()[0];if(b&&b.tot>0)txt+=`\n\nMiglior pescatore: ${b.nome} (${b.team}) con ${b.tot} pesci`}
+  txt+=`\n\n${SOC.nome} · Gara a Round`;
   const ta=$('copia');ta.value=txt;
   try{if(window.AndroidBridge&&AndroidBridge.copy){if(AndroidBridge.copy(txt)!=='ok')throw 0}else await navigator.clipboard.writeText(txt);
     toast('Classifica copiata: incollala su WhatsApp o Facebook.');ta.style.display='none'}
@@ -1648,12 +1656,14 @@ document.querySelectorAll('img.logo').forEach(i=>{i.src=LOGO});
 // Carlito nel PDF (se il file del carattere è disponibile), altrimenti Helvetica
 function carl(doc){try{if(window.CARL_R&&window.CARL_B){doc.addFileToVFS('Carl-R.ttf',CARL_R);doc.addFont('Carl-R.ttf','carl','normal');
   doc.addFileToVFS('Carl-B.ttf',CARL_B);doc.addFont('Carl-B.ttf','carl','bold');return 'carl'}}catch(e){}return 'helvetica'}
+const SOC={nome:'ASD Top Pesca',email:'asd.top.pesca@gmail.com',sede:'Via Papa Giovanni XXIII 33/1 · 42020 Quattro Castella (RE)'};
 function makePdf(jsPDF){
   const {r,P}=totali(),land=S.turni>10;
   const doc=new jsPDF({orientation:land?'landscape':'portrait',unit:'mm',format:'a4'});
   const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=14,TOP=24,BOT=16;
   const deep=[17,17,17],ink=[25,26,23],mute=[98,101,90],flt=[200,230,0],oliva=[102,116,10],chiaro=[242,247,214],linea=[217,220,207];
   const F=carl(doc);
+  doc.setProperties({title:String(S.nome||'Gara a round'),subject:'Classifica gara a round · '+SOC.nome,author:SOC.nome,creator:'Gara a Round '+APP_VER+' · '+SOC.nome,keywords:'ASD Top Pesca, gara a round, pesca, classifica'});
   const clean=s=>String(s??'').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
   const d=S.data?new Date(S.data+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'';
   const sub=clean([d,quanti(S),`${S.turni} turni`].filter(Boolean).join('  ·  '));
@@ -1726,12 +1736,16 @@ function makePdf(jsPDF){
   if(y+reg.length*4>H-BOT){doc.addPage();testa();y=TOP}
   doc.setFont(F,'normal');doc.setFontSize(9);doc.setTextColor(...mute);doc.text(reg,M,y);
   const n=doc.getNumberOfPages(),ora=new Date().toLocaleString('it-IT',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(...linea);doc.setLineWidth(.2);doc.line(M,H-14,W-M,H-14);doc.setFont(F,'normal');doc.setFontSize(8.5);doc.setTextColor(...mute);
-    doc.text(`Gara a Round · generato il ${ora}`,M,H-9.5);doc.text(`Pagina ${i} di ${n}`,W-M,H-9.5,{align:'right'});
-    doc.setFontSize(8);doc.text(`© ${new Date().getFullYear()} ASD Top Pesca Maranello · Tutti i diritti riservati`,W/2,H-5.5,{align:'center'})}
+  // filigrana: logo grande e trasparente al centro di ogni pagina
+  const WM=Math.min(W,H)*0.62;let gs=null;try{gs=[new doc.GState({opacity:.06}),new doc.GState({opacity:1})]}catch(e){}
+  for(let i=1;i<=n;i++){doc.setPage(i);
+    if(gs){try{doc.setGState(gs[0]);doc.addImage(LOGO,'PNG',(W-WM)/2,TOP+(H-TOP-BOT-WM)/2,WM,WM,'logo');doc.setGState(gs[1])}catch(e){}}
+    doc.setDrawColor(...linea);doc.setLineWidth(.2);doc.line(M,H-14,W-M,H-14);doc.setFont(F,'normal');doc.setFontSize(8.5);doc.setTextColor(...mute);
+    doc.text(`Gara a Round ${APP_VER} · generato il ${ora}`,M,H-9.5);doc.text(`Pagina ${i} di ${n}`,W-M,H-9.5,{align:'right'});
+    doc.setFontSize(8);doc.text(`© ${new Date().getFullYear()} ASD Top Pesca Maranello · ${SOC.email} · Tutti i diritti riservati`,W/2,H-5.5,{align:'center'})}
   return doc.output('arraybuffer');
 }
-const pdfName=()=>((S.nome||'gara').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'gara')+(S.data?'_'+S.data:'')+'.pdf';
+const pdfName=()=>'TopPesca_'+((S.nome||'gara').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'gara')+(S.data?'_'+S.data:'')+'.pdf';
 $('btnPdf').onclick=()=>scaricaPdf(S,$('pdfMsg'));
 async function scaricaPdf(st,m){
   m.textContent='';
@@ -1805,7 +1819,7 @@ enhance();
 ['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.21',APP_DATA='2026-12-25';
+const APP_VER='2.22',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -1826,6 +1840,8 @@ function renderInfo(){
   const gb=ub?Math.floor((Date.now()-ub)/864e5):-1,dati=n>0||(live&&!live.chiusa&&hasData(live))||Object.keys(CALS).length>0,vec=dati&&(gb<0||gb>30);
   righe.splice(righe.length-2,0,['Ultimo backup',gb<0?'Mai fatto':gb===0?'Oggi':gb===1?'Ieri':gb+' giorni fa',vec],
     ['File salvati',app?'Download, cartella Gara a Round':web?'Dove scegli con Condividi':'Cartella Download']);
+  $('iSoc').innerHTML=[['Nome',SOC.nome],['Sede',SOC.sede],['Email',SOC.email]].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('iCopy').textContent=`App realizzata per l’${SOC.nome}. I PDF hanno il logo in testa e in filigrana; PDF, backup e classifica copiata riportano il nome della società. © ${new Date().getFullYear()} ${SOC.nome} · Tutti i diritti riservati.`;
   $('iDati').innerHTML=righe.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
   $('iBk').hidden=$('bkExp').hidden;$('iBk').classList.toggle('pri',!!vec);
 }
