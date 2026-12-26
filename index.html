@@ -111,10 +111,10 @@ h3{font-size:19px;margin:0 0 8px;font-weight:700}
 .thead{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:-4px -6px 6px}
 .thead h2{flex:1;text-align:center}
 .thead .ib{width:44px;height:44px;background:var(--soft);color:var(--ink)}
-.turni{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px;scrollbar-width:none}
+.turni{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;margin:0 -6px 4px;scrollbar-width:none}
 .turni::-webkit-scrollbar{display:none}
-.turni button{flex:none;min-width:40px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 17px Carl,sans-serif;cursor:pointer;position:relative}
-.turni button.done::after,.turni button.part::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%}
+.turni button{flex:1 1 0;min-width:28px;max-width:46px;padding:0;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 17px Carl,sans-serif;cursor:pointer;position:relative}
+.turni button.done::after,.turni button.part::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%}
 .turni button.done::after{background:var(--deep)}
 .turni button.part::after{border:1.5px solid var(--mute)}
 .turni button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
@@ -1820,7 +1820,7 @@ enhance();
 ['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.24',APP_DATA='2026-12-25';
+const APP_VER='2.24.01',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
