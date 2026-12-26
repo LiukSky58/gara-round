@@ -709,7 +709,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="card">
       <h2 id="hA" style="margin-bottom:6px">Anagrafica</h2>
       <p class="note" id="aNota" style="margin-top:0"></p>
-      <div class="acts"><label class="btn pri lab" for="aFile" id="aCarica">Carica da Excel</label><input type="file" id="aFile" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain" hidden><button type="button" class="btn" id="aAdd">Aggiungi un nome</button></div>
+      <div class="acts"><label class="btn pri lab" for="aFile" id="aCarica">Carica un file</label><input type="file" id="aFile" hidden><button type="button" class="btn" id="aAdd">Aggiungi un nome</button></div>
       <p class="msg" id="aMsg" aria-live="polite"></p>
     </div>
     <div class="card" id="aCard" hidden>
@@ -794,7 +794,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/03.webp" alt="Gare trovate nel calendario" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/04.webp" alt="Pagina Calendario" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>4 · L’anagrafica dei pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>È facoltativa: serve per scegliere i nomi dei pescatori da un elenco invece di scriverli, così sono sempre scritti uguali e le statistiche dei Pescatori tornano giuste. Senza anagrafica i nomi si scrivono a mano come sempre.</p>
-        <ol class="tsteps"><li><b>Carica da Excel</b>: va bene l’Excel dei soci, con la colonna «Cognome e nome» (oppure COGNOME e NOME). Se ricarichi un file puoi aggiungere solo i nomi nuovi o sostituire l’elenco.</li><li><b>Aggiungi un nome</b> a mano, uno alla volta, anche senza nessun file. Tocca un nome dell’elenco per correggerlo o toglierlo.</li><li><b>Cerca</b> un nome nell’elenco.</li></ol>
+        <ol class="tsteps"><li><b>Carica un file</b> con l’elenco dei soci: Excel, Word, PDF, LibreOffice, CSV o testo, la rubrica dei contatti, un backup di Gestione Gare o di Gara a Round. Va bene sia una colonna «Cognome e nome» (oppure COGNOME e NOME) sia un nome per riga. Prima di caricare l’app ti mostra quanti nomi ha trovato. Se ricarichi un file puoi aggiungere solo i nomi nuovi o sostituire l’elenco.</li><li><b>Aggiungi un nome</b> a mano, uno alla volta, anche senza nessun file. Tocca un nome dell’elenco per correggerlo o toglierlo.</li><li><b>Cerca</b> un nome nell’elenco.</li></ol>
         <p>Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni:</p>
         <ol class="tsteps"><li>Tocca la casella: si apre la <b>tendina</b> con i nomi.</li><li>Scrivi qualche lettera, del cognome o del nome: in cima trovi le <b>corrispondenze migliori</b>, anche con un errore di battitura. Tocca il nome, oppure premi Invio per il primo.</li><li>Un nome che non è nell’elenco resta in <b>arancione</b>: puoi tenerlo così o aggiungerlo all’anagrafica, dalla tendina o quando inizi la gara.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/16.webp" alt="Pagina Anagrafica" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/17.webp" alt="Tendina dei nomi" loading="lazy" width="640" height="1315"></figure></div></details>
@@ -1431,35 +1431,176 @@ document.addEventListener('keydown',e=>{if(!acEl||e.target!==acIn)return;const b
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acSel=(acSel+(e.key==='ArrowDown'?1:bs.length-1)+(acSel<0&&e.key==='ArrowDown'?0:0))%bs.length;if(acSel<0)acSel=0;bs.forEach((b,i)=>b.classList.toggle('on',i===acSel));bs[acSel].scrollIntoView({block:'nearest'})}
   else if(e.key==='Enter'&&acSel>=0){e.preventDefault();bs[acSel].click()}});
 
-// lettura dell'Excel (o di un CSV / testo): colonna "Cognome e nome", oppure COGNOME e NOME separate
-const RX_NC=/^(COGNOMEE?NOME|NOMEE?COGNOME|NOMINATIVO|SOCIO|SOCI|PESCATORE|PESCATORI|ATLETA|CONCORRENTE)$/;
-function nomiDaRighe(righe,libero){
-  for(let h=0;h<Math.min(righe.length,40);h++){const r=righe[h]||{};let full=-1,cog=-1,nom=-1;
+// ---- lettura dell'anagrafica da qualsiasi file con del testo: Excel (.xlsx, .xls), Word (.docx, .doc), LibreOffice (.ods, .odt),
+// PDF, CSV, testo, RTF, pagine web, rubrica (.vcf), JSON, backup di Gara a Round e di Gestione Gare. Il formato si riconosce dal contenuto.
+const RX_NC=/^(COGNOMEE?NOME|NOMEE?COGNOME|NOMINATIVOS?|NOMINATIVI|SOCIO|SOCI|PESCATORE|PESCATORI|ATLETA|ATLETI|CONCORRENTE|ISCRITTO|ISCRITTI|TESSERATO|TESSERATI)$/;
+const NO_NOME=/\b(ELENCO|ANAGRAFICA|SOCI|ASD|A S D|TOTALE|PAGINA|PAG|COGNOME|NOME|NOMINATIVO|TESSERA|SOCIETA|DATA|STAGIONE|FIPSAS|CAMPIONATO|CLASSIFICA|GARA|GARE|TELEFONO|INDIRIZZO|NOTE|FIRMA|SELETTIVA|SELETTIVE|PROVA|PROVE|TROFEO|MEMORIAL|LAGO|BOX|COPPIE|COPPIA|INDIVIDUALE|CALENDARIO|ISCRIZIONE|ISCRIZIONI|REGOLAMENTO|ORARIO|RITROVO|PREMIAZIONE|ORG|ORGANIZZA|ORGANIZZAZIONE|RISERVA|SETTORE|SETTORI|TURNO|TURNI|PROGRESSIVA|PENALITA|PUNTI|PUNTEGGIO|PESCI|CATTURE|TROTE|PIAZZAMENTO|POSIZIONE|TOTALI|SQUADRA|SQUADRE|CONCORRENTI)\b/;
+const NO_INT=/\b(PROGRESSIVA|PENALITA|TOTALE|TOTALI|PUNTI|PUNTEGGIO|CLASSIFICA|PAGINA|CATTURE|PESCI|TROTE)\b/;
+const pochi=out=>{const u=new Set(out.map(chiaveA));return u.size<2||(u.size<5&&[...u].every(n=>!n.includes(' ')))};
+const MESI=/\b(GENNAIO|FEBBRAIO|MARZO|APRILE|MAGGIO|GIUGNO|LUGLIO|AGOSTO|SETTEMBRE|OTTOBRE|NOVEMBRE|DICEMBRE)\b/;
+// un valore che può essere un nome: lettere, spazi, apostrofi; niente cifre; da 1 a 6 parole
+function pulisciN(v){if(/@|www\.|https?:|\.(it|com|net|org|eu)\b/i.test(String(v??'')))return '';let n=String(v??'').replace(/^\s*\d+\s*[.)\-–:°]*\s+/,'').replace(/\s*\([^)]*\)\s*$/,'');n=nomeA(n).replace(/^[-–•*·.\s]+|[-–•*·.,;:\s]+$/g,'');
+  const k=chiaveA(n);if(!k||/\d/.test(n)||!/[A-Z]{2}/.test(k)||k.split(' ').length>6||RX_NC.test(k.replace(/ /g,'')))return '';return n}
+// righe con le intestazioni: colonna "Cognome e nome" (o simili), oppure COGNOME e NOME separate
+function conIntest(righe){
+  for(let h=0;h<Math.min(righe.length,60);h++){const r=righe[h]||{};let full=-1,cog=-1,nom=-1;
     for(const [k,v] of Object.entries(r)){if(typeof v!=='string')continue;const t=piattoA(v).replace(/[^A-Z]/g,'');
       if(RX_NC.test(t)&&full<0)full=+k;else if(t==='COGNOME'&&cog<0)cog=+k;else if(t==='NOME'&&nom<0)nom=+k}
     if(full<0&&cog<0&&nom<0)continue;
     const out=[];for(const r2 of righe.slice(h+1)){const g=c=>c<0||r2[c]==null?'':String(r2[c]).trim();
-      const n=nomeA(full>=0?g(full):cog>=0?g(cog)+' '+g(nom):g(nom));if(n&&/[A-Z]/.test(piattoA(n))&&!/^\d/.test(n))out.push(n)}
-    return out}
-  // senza intestazioni (un nome per riga): solo per CSV e testo
-  if(libero)return righe.map(r=>nomeA(r[0]??'')).filter(n=>n&&/[A-Z]/.test(piattoA(n))&&n.split(' ').length<=5);
-  return []}
-async function leggiAnag(f){const b=await f.arrayBuffer(),u=new Uint8Array(b);
-  if(u[0]===80&&u[1]===75){if(!window.fflate)await script('lib/fflate.js');let fogli;try{fogli=apriXlsx(b)}catch(x){throw Error('Il file non sembra un Excel .xlsx valido.')}
-    for(const fo of fogli){const n=nomiDaRighe(fo,false);if(n.length)return n}return []}
-  if(u[0]===0xD0&&u[1]===0xCF)throw Error('Serve un Excel nel formato nuovo (.xlsx): aprilo e salvalo come .xlsx.');
-  if(u[0]===0x25&&u[1]===0x50)throw Error('Serve un Excel (.xlsx), non un PDF.');
-  let t=new TextDecoder('utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1252').decode(b);
-  const righe=t.split(/\r?\n/),sep=[';','\t',','].find(c=>(righe[0]||'').includes(c));
-  return nomiDaRighe(righe.map(l=>{const o={};(sep?l.split(sep):[l]).forEach((v,i)=>o[i]=v.replace(/^"|"$/g,'').trim());return o}),true)}
+      const n=pulisciN(full>=0?g(full):cog>=0?g(cog)+' '+g(nom):g(nom));if(n&&!NO_INT.test(chiaveA(n)))out.push(n)}
+    if(out.length&&!pochi(out))return out}
+  return null}
+// righe senza intestazioni: in ogni riga si prende la cella che sembra un nome
+function senzaIntest(righe){const out=[];
+  // un file con un mese in molte righe è un calendario, non un elenco di persone
+  const piene=righe.map(r=>chiaveA(Object.values(r).join(' '))).filter(Boolean);if(piene.length&&(piene.filter(t=>MESI.test(t)).length>=piene.length*.2||new Set(piene.join(' ').match(new RegExp(MESI.source,'g'))||[]).size>=3))return [];
+  for(const r of righe){const c=Object.keys(r).map(Number).sort((a,b)=>a-b).map(i=>({i,v:typeof r[i]==='string'?r[i].trim():''})).filter(x=>x.v);
+    const ok=c.map(x=>({i:x.i,n:pulisciN(x.v)})).filter(x=>x.n&&!NO_NOME.test(chiaveA(x.n))&&!MESI.test(chiaveA(x.n)));if(!ok.length)continue;
+    const a=ok[0],b=ok[1],una=x=>!x.n.includes(' ');
+    if(una(a)&&b&&b.i===a.i+1&&una(b))out.push(a.n+' '+b.n);           // COGNOME | NOME in due celle
+    else out.push((ok.find(x=>!una(x))||a).n)}
+  // pochi nomi di una sola parola: non è un elenco di persone
+  return !pochi(out)?out:[]}
+function daRighe(fogli){for(const f of fogli){const n=conIntest(f);if(n)return n}return senzaIntest(fogli.flat())}
+// testo semplice o CSV: si riconosce il separatore (tab, punto e virgola, barra o virgola)
+function righeTesto(t){const L=String(t).split(/\r\n|\r|\n/),pr=L.filter(l=>l.trim()).slice(0,30);
+  const sep=['\t',';','|',','].find(c=>pr.length&&pr.filter(l=>l.includes(c)).length>=Math.ceil(pr.length*.6));
+  return L.map(l=>{const o={};if(!sep){o[0]=l;return o}let cur='',q=false,k=0;
+    for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===sep&&!q){o[k++]=cur;cur=''}else cur+=ch}o[k]=cur;return o})}
+const XMLp=t=>new DOMParser().parseFromString(t,'text/xml'),TN=(e,t)=>e?[...e.getElementsByTagNameNS('*',t)]:[],dec8=u=>new TextDecoder('utf-8').decode(u);
+// Word .docx: tabelle e paragrafi, in ordine
+function righeDocx(xml){const d=XMLp(xml),out=[],body=TN(d,'body')[0];if(!body)return out;
+  const pt=p=>{let s='';for(const n of p.getElementsByTagNameNS('*','*')){if(n.localName==='t')s+=n.textContent;else if(n.localName==='tab')s+='\t';else if(n.localName==='br'||n.localName==='cr')s+='\n'}return s};
+  const giro=el=>{for(const c of el.children){if(c.localName==='tbl'){for(const tr of TN(c,'tr')){const o={};TN(tr,'tc').forEach((tc,i)=>o[i]=TN(tc,'p').map(pt).join(' ').trim());out.push(o)}}
+    else if(c.localName==='p')out.push(...righeTesto(pt(c)));else giro(c)}};
+  giro(body);return out}
+// LibreOffice .ods e .odt: tabelle e paragrafi
+function righeOdf(xml){const d=XMLp(xml),out=[],body=TN(d,'body')[0]||d.documentElement;
+  const giro=el=>{for(const c of el.children){const n=c.localName;
+    if(n==='table'){for(const tr of TN(c,'table-row')){const o={};let k=0,pieno=false;
+      for(const tc of tr.children){if(tc.localName!=='table-cell'&&tc.localName!=='covered-table-cell')continue;const rep=Math.min(+tc.getAttribute('table:number-columns-repeated')||1,64),t=TN(tc,'p').map(p=>p.textContent).join(' ').trim();
+        for(let i=0;i<rep;i++){if(t){o[k]=t;pieno=true}k++}}if(pieno)out.push(o)}}
+    else if(n==='p'||n==='h')out.push(...righeTesto(c.textContent));else giro(c)}};
+  giro(body);return out}
+// PDF: il testo riga per riga; le colonne si riconoscono dalla posizione sulla pagina (uguale in tutte le pagine)
+// e un nome andato a capo dentro la cella di una tabella viene riunito alla sua riga
+async function righePdf(buf){const L=await libPdf(),doc=await L.getDocument({data:new Uint8Array(buf)}).promise,tutte=[];
+  for(let n=1;n<=doc.numPages;n++){const tc=await (await doc.getPage(n)).getTextContent();
+    const it=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||10})),linee=[];
+    for(const i of it){const l=linee.find(l=>Math.abs(l.y-i.y)<=Math.max(2,i.h*.4));if(l)l.i.push(i);else linee.push({y:i.y,i:[i]})}
+    linee.sort((a,b)=>b.y-a.y);
+    for(const l of linee){l.i.sort((a,b)=>a.x-b.x);const c=[];let cur=null,fine=null;
+      for(const i of l.i){if(!cur||i.x-fine>i.h*1.1){cur={x:i.x,t:i.s,h:i.h};c.push(cur)}else{if(i.x-fine>i.h*.12&&!/\s$/.test(cur.t)&&!/^\s/.test(i.s))cur.t+=' ';cur.t+=i.s}fine=i.x+i.w}
+      tutte.push({pag:n,y:l.y,h:Math.max(...l.i.map(i=>i.h)),c:c.filter(x=>x.t.trim())})}}
+  // colonne: gli inizi delle celle raggruppati per posizione
+  const xs=[...new Set(tutte.flatMap(l=>l.c.map(c=>Math.round(c.x))))].sort((a,b)=>a-b),col=new Map();let k=-1,prev=-1e9;
+  for(const x of xs){if(x-prev>6)k++;col.set(x,k);prev=x}
+  const out=[];let P=null;
+  for(const l of tutte){const o={};for(const c of l.c)o[col.get(Math.round(c.x))]=(o[col.get(Math.round(c.x))]?o[col.get(Math.round(c.x))]+' ':'')+c.t.trim();
+    const ks=Object.keys(o);
+    // riga che continua quella sopra: stessa pagina, subito sotto, solo in colonne che la riga sopra ha già
+    if(P&&P.pag===l.pag&&P.y-l.y<l.h*1.9&&Object.keys(P.o).length>=2&&ks.length<Object.keys(P.o).length&&ks.every(x=>x in P.o)&&!(Math.min(...Object.keys(P.o).map(Number)) in o)){
+      for(const x of ks)P.o[x]+=' '+o[x];P.y=l.y;continue}
+    P={pag:l.pag,y:l.y,o};out.push(o)}
+  return out}
+// file di Office vecchi (.xls, .doc): contenitore "Compound File"
+function cfb(u8){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),ss=1<<dv.getUint16(30,true),mss=1<<dv.getUint16(32,true),
+  nFat=dv.getUint32(44,true),dirS=dv.getUint32(48,true),cut=dv.getUint32(56,true),mfS=dv.getUint32(60,true),nMf=dv.getUint32(64,true),difS=dv.getUint32(68,true),nDif=dv.getUint32(72,true);
+  const u32=o=>o+4<=u8.length?dv.getUint32(o,true):0xFFFFFFFE,difat=[];for(let i=0;i<109;i++)difat.push(u32(76+i*4));
+  for(let d=difS,n=0;n<nDif&&d<0xFFFFFFFA;n++){const o=(d+1)*ss;for(let i=0;i<ss/4-1;i++)difat.push(u32(o+i*4));d=u32(o+ss-4)}
+  const fat=[];for(let n=0;n<nFat;n++){const o=(difat[n]+1)*ss;for(let i=0;i<ss/4;i++)fat.push(u32(o+i*4))}
+  const catena=(s,tab)=>{const r=[];for(let g=0;s<0xFFFFFFFA&&g<1e6;g++){r.push(s);s=tab[s]??0xFFFFFFFE}return r};
+  const leggi=(s,len)=>{const r=new Uint8Array(len);let p=0;for(const c of catena(s,fat)){const n=Math.min(ss,len-p);if(n<=0)break;r.set(u8.subarray((c+1)*ss,(c+1)*ss+n),p);p+=n}return r};
+  const dd=leggi(dirS,catena(dirS,fat).length*ss),dirs=[];
+  for(let o=0;o+128<=dd.length;o+=128){const nl=dd[o+64]|dd[o+65]<<8,v=new DataView(dd.buffer,o,128);let nome='';for(let i=0;i<nl/2-1;i++)nome+=String.fromCharCode(dd[o+i*2]|dd[o+i*2+1]<<8);dirs.push({nome,tipo:dd[o+66],start:v.getUint32(116,true),size:v.getUint32(120,true)})}
+  const mfb=nMf?leggi(mfS,nMf*ss):new Uint8Array(0),mf=[];for(let o=0;o+4<=mfb.length;o+=4)mf.push(mfb[o]|mfb[o+1]<<8|mfb[o+2]<<16|(mfb[o+3]<<24>>>0));
+  const root=dirs[0],mini=root&&root.size?leggi(root.start,root.size):new Uint8Array(0);
+  return {stream(nome){const e=dirs.find(x=>x.tipo===2&&x.nome.toLowerCase()===nome.toLowerCase());if(!e)return null;
+    if(e.size<cut){const r=new Uint8Array(e.size);let p=0;for(const c of catena(e.start,mf)){const n=Math.min(mss,e.size-p);if(n<=0)break;r.set(mini.subarray(c*mss,c*mss+n),p);p+=n}return r}
+    return leggi(e.start,e.size)}}}
+const dec1252=b=>new TextDecoder('windows-1252').decode(b);
+// Excel vecchio (.xls, BIFF8): si leggono solo le celle con del testo
+function righeXls(w){const dv=new DataView(w.buffer,w.byteOffset,w.byteLength),rec=[];for(let p=0;p+4<=w.length;){const l=dv.getUint16(p+2,true);rec.push([dv.getUint16(p,true),p+4,l]);p+=4+l}
+  const str=(o,n,wide)=>wide?String.fromCharCode(...Array.from({length:n},(_,i)=>w[o+i*2]|w[o+i*2+1]<<8)):dec1252(w.subarray(o,o+n));
+  let sst=[];const fogli=[];let cur=null;
+  for(let r=0;r<rec.length;r++){const [t,o,l]=rec[r];
+    if(t===0x00FC){const parti=[[o,l]];for(let q=r+1;q<rec.length&&rec[q][0]===0x3C;q++)parti.push([rec[q][1],rec[q][2]]);
+      let pi=0,po=o,pe=o+l;const avanti=()=>{if(++pi>=parti.length)return false;po=parti[pi][0];pe=po+parti[pi][1];return true},b=()=>{if(po>=pe&&!avanti())throw 0;return w[po++]},u16=()=>b()|b()<<8,u32=()=>(u16()|u16()<<16)>>>0;
+      sst=[];try{u32();const n=u32();for(let s=0;s<n;s++){const cch=u16(),f=b();let rt=0,sz=0;if(f&8)rt=u16();if(f&4)sz=u32();let wide=f&1,x='';
+        for(let c=0;c<cch;c++){if(po>=pe){if(!avanti())break;wide=w[po++]&1}x+=wide?String.fromCharCode(w[po++]|w[po++]<<8):dec1252(w.subarray(po,++po))}
+        let sk=rt*4+sz;while(sk>0){if(po>=pe&&!avanti())break;const k=Math.min(sk,pe-po);po+=k;sk-=k}sst.push(x)}}catch(e){}}
+    else if(t===0x0809){cur=dv.getUint16(o+2,true)===0x10?{}:null;if(cur)fogli.push(cur)}
+    else if(cur&&t===0x00FD){const rw=dv.getUint16(o,true),cl=dv.getUint16(o+2,true);(cur[rw]=cur[rw]||{})[cl]=sst[dv.getUint32(o+6,true)]??''}
+    else if(cur&&(t===0x0204||t===0x00D6)){const rw=dv.getUint16(o,true),cl=dv.getUint16(o+2,true),n=dv.getUint16(o+6,true);(cur[rw]=cur[rw]||{})[cl]=str(o+9,n,w[o+8]&1)}}
+  return fogli.map(f=>Object.keys(f).map(Number).sort((a,b)=>a-b).map(k=>f[k]))}
+// Word vecchio (.doc): testo dalla tabella dei pezzi
+function testoDoc(c){const w=c.stream('WordDocument');if(!w||w.length<0x1AA)return null;const dv=new DataView(w.buffer,w.byteOffset,w.byteLength),tab=c.stream(dv.getUint16(0x0A,true)&0x0200?'1Table':'0Table');if(!tab)return null;
+  const t=new DataView(tab.buffer,tab.byteOffset,tab.byteLength),fc0=dv.getUint32(0x01A2,true),lcb=dv.getUint32(0x01A6,true);let p=fc0;
+  while(p<fc0+lcb&&tab[p]===1)p+=3+t.getUint16(p+1,true);if(tab[p]!==2)return null;const n=(t.getUint32(p+1,true)-4)/12;p+=5;let s='';
+  for(let i=0;i<n;i++){const a=t.getUint32(p+i*4,true),len=t.getUint32(p+(i+1)*4,true)-a;let fc=t.getUint32(p+(n+1)*4+i*8+2,true);
+    if(fc&0x40000000){fc=(fc&0x3FFFFFFF)/2;s+=dec1252(w.subarray(fc,fc+len))}else s+=String.fromCharCode(...Array.from({length:len},(_,k)=>w[fc+k*2]|w[fc+k*2+1]<<8))}
+  // campi: si tiene solo il risultato; celle delle tabelle → tab, fine riga → a capo
+  return s.replace(/\x13[^\x14\x15]*\x14?([^\x15]*)\x15/g,'$1').replace(/\x07\x07/g,'\r').replace(/\x07/g,'\t').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')}
+// RTF: si toglie la formattazione
+function testoRtf(t){let out='',i=0,skip=0,salta=0,uc=1;const st=[],dest=/^(fonttbl|colortbl|stylesheet|info|pict|header|footer|headerl|headerr|headerf|footerl|footerr|footerf|object|themedata|colorschememapping|latentstyles|datastore|xmlnstbl|listtable|listoverridetable|rsidtbl|generator|mmathPr|fldinst|filetbl|revtbl|listtext|pntext|pntxtb|pntxta)$/;
+  while(i<t.length){const c=t[i];
+    if(c==='{'){st.push([skip,uc]);i++;if(t[i]==='\\'&&t[i+1]==='*')skip=1;continue}
+    if(c==='}'){[skip,uc]=st.pop()||[0,1];i++;continue}
+    if(c==='\\'){const m=/^\\([a-zA-Z]+)(-?\d+)? ?|^\\'([0-9a-fA-F]{2})|^\\([^a-zA-Z])/.exec(t.slice(i,i+40));if(!m){i++;continue}i+=m[0].length;
+      if(m[1]){const x=m[1];if(dest.test(x)){skip=1;continue}if(skip)continue;
+        if(/^(par|line|row|sect|page)$/.test(x))out+='\n';else if(x==='tab'||x==='cell')out+='\t';else if(x==='u'){let n=+m[2];if(n<0)n+=65536;out+=String.fromCharCode(n);salta=uc}else if(x==='uc')uc=+m[2]||0}
+      else if(m[3]){if(salta){salta--;continue}if(!skip)out+=dec1252(new Uint8Array([parseInt(m[3],16)]))}
+      else if(m[4]&&!skip){if(m[4]==='~')out+=' ';else if('\\{}'.includes(m[4]))out+=m[4]}
+      continue}
+    i++;if(c==='\r'||c==='\n')continue;if(salta){salta--;continue}if(!skip)out+=c}
+  return out}
+function righeHtml(t){const d=new DOMParser().parseFromString(t,'text/html'),trs=[...d.querySelectorAll('tr')];
+  if(trs.length)return trs.map(tr=>{const o={};[...tr.children].forEach((c,i)=>o[i]=c.textContent.replace(/\s+/g,' ').trim());return o});
+  d.querySelectorAll('script,style').forEach(e=>e.remove());d.querySelectorAll('br,p,div,li,h1,h2,h3,h4,h5,h6').forEach(e=>e.after('\n'));return righeTesto(d.body?d.body.textContent:'')}
+function nomiVcf(t){const out=[];for(const c of t.split(/BEGIN:VCARD/i).slice(1)){const l=c.replace(/\r?\n[ \t]/g,''),n=/^N(?:;[^:\r\n]*)?:(.*)$/im.exec(l),fn=/^FN(?:;[^:\r\n]*)?:(.*)$/im.exec(l);
+  const p=n?n[1].split(';'):[],x=(p[0]||'').trim()+' '+(p[1]||'').trim();out.push(x.trim()?x:fn?fn[1]:'')}return out.map(x=>x.replace(/\\,/g,',').replace(/\\;/g,';'))}
+function nomiJson(j){
+  if(j&&j.tipo==='iscrizioni-top-pesca-cifrato')throw Error('Questo è un backup di Gestione Gare protetto da password: da Gestione Gare esporta l’anagrafica in Excel e carica quel file.');
+  const out=[];
+  if(j&&j.app==='gara-round'){   // backup di Gara a Round: i pescatori delle gare e la sua anagrafica
+    for(const g of [j.corrente,...Object.values(j.archivio||{})])for(const c of (g&&g.conc)||[])for(const m of c.membri||[])out.push(m&&m.nome);
+    if(j.anagrafica&&Array.isArray(j.anagrafica.nomi))out.push(...j.anagrafica.nomi);return out}
+  const giro=(x,d)=>{if(d>7||!x||typeof x!=='object')return;
+    if(Array.isArray(x)){for(const e of x){if(typeof e==='string')out.push(e);else if(e&&typeof e==='object'&&!Array.isArray(e)){const k=Object.keys(e),f=r=>k.find(q=>r.test(q.replace(/[\s_-]/g,'')));
+      const kc=f(/^(cognome|surname|lastname|familyname)$/i),kf=f(/^(nome|firstname|givenname)$/i),kn=f(/^(n|nomecognome|cognomenome|nominativo|socio|pescatore|atleta|fullname|name|displayname)$/i);
+      if(kc&&typeof e[kc]==='string')out.push(e[kc]+' '+(kf&&typeof e[kf]==='string'?e[kf]:''));else if(kn&&typeof e[kn]==='string')out.push(e[kn]);else giro(e,d+1)}else giro(e,d+1)}}
+    else for(const v of Object.values(x))giro(v,d+1)};
+  giro(j,0);return out}
+async function leggiAnag(f){const b=await f.arrayBuffer(),u=new Uint8Array(b),h=String.fromCharCode(...u.slice(0,12));
+  if((u[0]===0xFF&&u[1]===0xD8)||h.startsWith('\x89PNG')||h.slice(4,8)==='ftyp'||h.startsWith('GIF8')||(h.startsWith('RIFF')&&h.slice(8,12)==='WEBP')||h.startsWith('BM'))
+    throw Error('Dalle foto non riesco a leggere i nomi: serve un file con il testo (Excel, Word, PDF, CSV, testo…).');
+  if(u[0]===0x50&&u[1]===0x4B){if(!window.fflate)await script('lib/fflate.js');const dentro=[];try{fflate.unzipSync(u,{filter:x=>{dentro.push(x.name);return false}})}catch(x){throw Error('Il file sembra danneggiato.')}
+    const uno=nome=>dec8(fflate.unzipSync(u,{filter:x=>x.name===nome})[nome]);
+    if(dentro.includes('xl/workbook.xml'))return daRighe(apriXlsx(b));
+    if(dentro.includes('word/document.xml'))return daRighe([righeDocx(uno('word/document.xml'))]);
+    if(dentro.includes('content.xml'))return daRighe([righeOdf(uno('content.xml'))]);
+    throw Error('Non riconosco questo file: prova a salvarlo come Excel (.xlsx), Word (.docx), PDF o testo.')}
+  if(u[0]===0xD0&&u[1]===0xCF&&u[2]===0x11&&u[3]===0xE0){let c;try{c=cfb(u)}catch(x){throw Error('Il file sembra danneggiato.')}
+    const wb=c.stream('Workbook')||c.stream('Book');if(wb)return daRighe(righeXls(wb));
+    const d=testoDoc(c);if(d!=null)return daRighe([righeTesto(d)]);
+    throw Error('Non riesco a leggere questo file di Office: salvalo come .xlsx o .docx e riprova.')}
+  if(h.startsWith('%PDF')){let r;try{r=await righePdf(b)}catch(x){throw Error('Non riesco ad aprire questo PDF.')}const n=daRighe([r]);if(!n.length&&!r.length)throw Error('Il PDF non contiene testo (forse è una scansione): serve un PDF con il testo, o un altro file.');return n}
+  let t=u[0]===0xFF&&u[1]===0xFE?new TextDecoder('utf-16le').decode(b):u[0]===0xFE&&u[1]===0xFF?new TextDecoder('utf-16be').decode(b):dec8(u);if(t.includes('\uFFFD'))t=dec1252(u);t=t.replace(/^\uFEFF/,'');
+  if(/^\s*\{\\rtf/.test(t))return daRighe([righeTesto(testoRtf(t))]);
+  if(/^\s*[\[{]/.test(t)){let j;try{j=JSON.parse(t)}catch(x){}if(j!==undefined)return nomiJson(j).map(pulisciN).filter(Boolean)}
+  if(/BEGIN:VCARD/i.test(t))return nomiVcf(t).map(pulisciN).filter(Boolean);
+  if(/<(html|table|body|tr|td|p|br)\b/i.test(t))return daRighe([righeHtml(t)]);
+  if(/[\x00-\x08\x0e-\x1a]/.test(t.slice(0,2000)))throw Error('Non riconosco questo file: prova a salvarlo come Excel (.xlsx), Word (.docx), PDF o testo.');
+  return daRighe([righeTesto(t)])}
 let aImp=null;
 $('aFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const m=$('aMsg');m.textContent='Leggo il file…';
-  let nomi;try{nomi=await leggiAnag(f)}catch(x){m.textContent=x&&/^(Non |Il file|Serve)/.test(x.message||'')?x.message:'Non sono riuscito a leggere il file.';return}
+  let nomi;try{nomi=await leggiAnag(f)}catch(x){m.textContent=x&&/^(Non |Il |Serve|Dalle|Questo)/.test(x.message||'')?x.message:'Non sono riuscito a leggere il file.';return}
   const visti=new Set(),un=[];for(const n of nomi){const k=chiaveA(n);if(!k||visti.has(k))continue;visti.add(k);un.push(n)}
-  if(!un.length){m.textContent='Nel file non ho trovato nomi: serve una colonna «Cognome e nome» (oppure COGNOME e NOME), come nell’Excel dei soci.';return}
+  if(!un.length){m.textContent='Nel file non ho trovato nomi. Serve un elenco con cognome e nome, ad esempio una colonna «Cognome e nome» o un nome per riga.';return}
   m.textContent='';aImp={un,file:f.name};
   const es=un.slice(0,3).join(', ')+(un.length>3?'…':''),nuovi=un.filter(n=>!inAnag(n)).length;
-  if(!ANAG.nomi.length){ask(`Nel file ho trovato ${un.length===1?'1 nome':un.length+' nomi'}: ${es}. Li metto nell’anagrafica?`,()=>impA('sost'),{titolo:'Caricare l’anagrafica?',ok:'Carica'});return}
+  if(!ANAG.nomi.length){ask(`Nel file ho trovato ${un.length===1?'1 nome':un.length+' nomi'}: ${es}${un.length>3?'':'.'} ${un.length===1?'Lo metto':'Li metto'} nell’anagrafica?`,()=>impA('sost'),{titolo:'Caricare l’anagrafica?',ok:'Carica'});return}
   openSheet('Anagrafica dal file',`<p class="note" style="margin:0 0 12px">Nel file <b>${esc(f.name)}</b> ho trovato ${un.length===1?'1 nome':un.length+' nomi'} (${esc(es)}). ${nuovi?(nuovi===1?'1 non è':nuovi+' non sono')+' ancora nell’anagrafica.':'Sono già tutti nell’anagrafica.'}</p>
     <div class="acts">${nuovi?`<button type="button" class="btn pri" data-aimp="agg">Aggiungi ${nuovi===1?'il nuovo':'i '+nuovi+' nuovi'}</button>`:''}<button type="button" class="btn" data-aimp="sost">Sostituisci l’elenco</button></div>
     <p class="note">Sostituendo l’elenco, le gare già fatte restano come sono.</p>`)};
@@ -1469,8 +1610,8 @@ function impA(modo){if(!aImp)return;const {un,file}=aImp;aImp=null;let k;
   renderAnag()}
 function renderAnag(){const n=ANAG.nomi.length;$('dAnag').textContent=n||'';
   $('aNota').innerHTML=n?`${n===1?'1 nome':n+' nomi'}${ANAG.file?' · dal file '+esc(ANAG.file):''}${ANAG.data?' · aggiornata il '+fdata(ANAG.data):''}. Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni, si apre la tendina con i nomi dell’elenco.`
-    :'Facoltativa. Carica l’Excel dei soci, con la colonna «Cognome e nome», oppure aggiungi i nomi a mano. Quando scrivi un pescatore l’app ti propone i nomi dell’elenco, così sono sempre scritti uguali. Senza anagrafica i nomi si scrivono a mano come sempre.';
-  $('aCarica').textContent=n?'Carica un Excel':'Carica da Excel';$('aCard').hidden=!n;
+    :'Facoltativa. Carica l’elenco dei soci da un file (Excel, Word, PDF, LibreOffice, CSV, testo, rubrica dei contatti, backup di Gestione Gare o di Gara a Round) oppure aggiungi i nomi a mano. Quando scrivi un pescatore l’app ti propone i nomi dell’elenco, così sono sempre scritti uguali. Senza anagrafica i nomi si scrivono a mano come sempre.';
+  $('aCarica').textContent='Carica un file';$('aCard').hidden=!n;
   const q=$('aQ').value.trim(),L=q?cercaA(q,null):ANAG.nomi;let l0='';
   $('aList').innerHTML=L.length?L.map(x=>{let h='';if(!q){const l=(chiaveA(x)[0]||'#');if(l!==l0){l0=l;h=`<li class="let">${esc(l)}</li>`}}
     return h+`<li><button type="button" data-anome="${esc(x)}">${q?evid(x,q):esc(x)}</button></li>`}).join(''):'<li class="vuoto">Nessun nome trovato.</li>'}
@@ -2012,7 +2153,7 @@ enhance();
 ['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.30',APP_DATA='2026-12-25';
+const APP_VER='2.31',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
