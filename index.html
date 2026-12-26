@@ -507,6 +507,20 @@ td.t{font-weight:700}
 .rg summary svg{width:20px;height:20px;color:var(--mute);transform:rotate(90deg);transition:transform .15s}.rg[open] summary svg{transform:rotate(-90deg)}
 .rg p{font-size:16px;color:var(--mute);margin:0 0 10px}.rg p b{color:var(--ink)}.infos .card>.rg:last-child{margin-bottom:-6px}
 .card>.tut:first-child{border-top:0;margin-top:-6px}
+/* anagrafica e tendina dei nomi */
+.anag{list-style:none;margin:8px 0 0;padding:0}
+.anag li.let{font:700 13px Carl,sans-serif;color:var(--floatink);padding:12px 2px 2px;letter-spacing:.04em}
+.anag li.vuoto{color:var(--mute);font-size:15px;padding:12px 2px}
+.anag button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;font:600 16px Carl,sans-serif;color:var(--ink);cursor:pointer}
+.anag b,.ac b{font-weight:800;text-decoration:underline 2px var(--lm);text-underline-offset:3px}
+.ac{grid-column:1/-1;margin:0 0 2px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 8px 20px rgba(0,0,0,.16);max-height:232px;overflow-y:auto;overscroll-behavior:contain}
+.ac button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;min-height:44px;font:600 15px Carl,sans-serif;color:var(--ink);cursor:pointer}
+.ac button:first-child{border-top:0}
+.ac button.on{background:var(--soft)}
+.ac button.add{color:var(--floatink);font-weight:700}
+.ac .vuoto{padding:10px 12px;color:var(--mute);font-size:14px}
+.f.mi.fuori{border-color:#e0a000;background:rgba(255,190,0,.13)}
+.sheet .f.up{text-transform:uppercase}
 .icopy{text-align:center;padding:14px 18px 6px;color:var(--mute);font-size:14px;line-height:1.45;display:flex;flex-direction:column;align-items:center;gap:6px}
 .icopy b{color:var(--ink);font-size:15px}.icopy span{max-width:34ch}.icopy small{font-size:13px}
 .icopy::before{content:'';width:44px;height:3px;border-radius:2px;background:var(--lm);margin-bottom:4px}
@@ -532,6 +546,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-pesce" viewBox="0 0 24 24"><path d="M2.5 12c3-5 9.5-6.5 13.5-3l5-3.5v13l-5-3.5c-4 3.5-10.5 2-13.5-3z"/><circle cx="7.5" cy="11" r=".8"/></symbol>
+  <symbol id="i-anag" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 7h5M16 11h5M18 15h3"/></symbol>
   <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
@@ -560,6 +575,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
     <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
     <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Pescatori</button>
+    <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
     <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario<span class="badge" id="dCal"></span></button>
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
     <div class="dsep run"></div>
@@ -635,7 +651,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div><label for="nTipo">Tipo</label><select class="f" id="nTipo"><option value="box">Box (4)</option><option value="coppia">Coppia (2)</option><option value="squadre">Solo totale</option></select></div>
       </div>
       <div class="nconc-h"><span>Concorrenti e pescatori</span><button class="btn sm" id="nAdd">+ Aggiungi</button></div>
-      <p class="note" id="nPescNota" style="margin:-2px 0 8px">Scrivi i nomi dei pescatori solo per i concorrenti di cui vuoi contare le catture di ognuno: chi resta senza nomi avrà solo la casella del totale.</p>
+      <p class="note" id="nPescNota" style="margin:-2px 0 8px">Scrivi i nomi dei pescatori solo per i concorrenti di cui vuoi contare le catture di ognuno: chi resta senza nomi avrà solo la casella del totale.<span id="nAnagNota"></span></p>
       <div id="nConc"></div>
       <p class="msg" id="nMsg" aria-live="polite"></p>
       <div class="nacts"><button class="btn pri" id="nVia">Inizia la gara</button><button class="btn" data-go="home">Annulla</button></div>
@@ -671,7 +687,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     </div>
     <div class="card">
       <h3>Backup</h3>
-      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso, tutto l'archivio e il calendario. Tienilo da parte per non perdere niente e per spostare le gare su un altro telefono, anche tra Android e iPhone.</p>
+      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso, tutto l'archivio, il calendario e l’anagrafica. Tienilo da parte per non perdere niente e per spostare le gare su un altro telefono, anche tra Android e iPhone.</p>
       <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
     </div>
@@ -686,6 +702,21 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <p class="note" id="pNota" style="margin-top:0"></p>
     </div>
     <div class="card" id="pCard" hidden><ol class="classifica pl" id="pList"></ol></div>
+  </section>
+
+  <!-- ANAGRAFICA -->
+  <section class="screen stack" id="v-anagrafica" hidden aria-labelledby="hA">
+    <div class="card">
+      <h2 id="hA" style="margin-bottom:6px">Anagrafica</h2>
+      <p class="note" id="aNota" style="margin-top:0"></p>
+      <div class="acts"><label class="btn pri lab" for="aFile" id="aCarica">Carica da Excel</label><input type="file" id="aFile" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain" hidden><button type="button" class="btn" id="aAdd">Aggiungi un nome</button></div>
+      <p class="msg" id="aMsg" aria-live="polite"></p>
+    </div>
+    <div class="card" id="aCard" hidden>
+      <input class="f" id="aQ" type="search" placeholder="Cerca un nome" autocomplete="off" aria-label="Cerca nell’anagrafica">
+      <ul class="anag" id="aList"></ul>
+      <div class="acts"><button type="button" class="btn warn" id="aSvuota">Svuota l’elenco</button></div>
+    </div>
   </section>
 
   <!-- CALENDARIO -->
@@ -753,7 +784,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
-        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li><b>Pescatori</b>: trote e medie dei pescatori, stagione per stagione.</li><li><b>Calendario</b>: le gare a round dell’anno.</li><li>La sezione <b>Gara in corso</b> compare solo quando una gara è aperta: porta ai turni e al riepilogo.</li></ol>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li><b>Pescatori</b>: trote e medie dei pescatori, stagione per stagione. Sotto c’è l’<b>Anagrafica</b>, l’elenco dei nomi.</li><li><b>Calendario</b>: le gare a round dell’anno.</li><li>La sezione <b>Gara in corso</b> compare solo quando una gara è aperta: porta ai turni e al riepilogo.</li></ol>
         <p>In fondo trovi la <b>modalità scura</b> e i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
@@ -761,37 +792,43 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <ol class="tsteps"><li><b>Carica il calendario</b> e scegli il file dal telefono.</li><li>L’app tiene da sola le gare a round, cioè quelle box e a coppie (il box colpo no). Tocca una gara per toglierla o rimetterla.</li><li><b>Salva il calendario</b>.</li><li>Nella pagina Calendario trovi le prossime gare con <b>Prepara</b>, e sotto quelle fatte o passate.</li></ol>
         <p>Se esce un calendario aggiornato basta caricarlo di nuovo: l’app ti dice cosa è cambiato.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/03.webp" alt="Gare trovate nel calendario" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/04.webp" alt="Pagina Calendario" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>4 · Iniziare una gara</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>4 · L’anagrafica dei pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>È facoltativa: serve per scegliere i nomi dei pescatori da un elenco invece di scriverli, così sono sempre scritti uguali e le statistiche dei Pescatori tornano giuste. Senza anagrafica i nomi si scrivono a mano come sempre.</p>
+        <ol class="tsteps"><li><b>Carica da Excel</b>: va bene l’Excel dei soci, con la colonna «Cognome e nome» (oppure COGNOME e NOME). Se ricarichi un file puoi aggiungere solo i nomi nuovi o sostituire l’elenco.</li><li><b>Aggiungi un nome</b> a mano, uno alla volta, anche senza nessun file. Tocca un nome dell’elenco per correggerlo o toglierlo.</li><li><b>Cerca</b> un nome nell’elenco.</li></ol>
+        <p>Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni:</p>
+        <ol class="tsteps"><li>Tocca la casella: si apre la <b>tendina</b> con i nomi.</li><li>Scrivi qualche lettera, del cognome o del nome: in cima trovi le <b>corrispondenze migliori</b>, anche con un errore di battitura. Tocca il nome, oppure premi Invio per il primo.</li><li>Un nome che non è nell’elenco resta in <b>arancione</b>: puoi tenerlo così o aggiungerlo all’anagrafica, dalla tendina o quando inizi la gara.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/16.webp" alt="Pagina Anagrafica" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/17.webp" alt="Tendina dei nomi" loading="lazy" width="640" height="1315"></figure></div></details>
+      <details class="rg tut"><summary><span>5 · Iniziare una gara</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca <b>Nuova gara</b>: se hai caricato il calendario si apre l’elenco delle gare della stagione.</p>
-        <ol class="tsteps"><li>La <b>prossima gara</b> è evidenziata: toccala per sceglierla.</li><li>Le gare <b>già fatte</b> hanno la spunta e si aprono dall’archivio.</li><li><b>Gara fuori calendario</b>, per una gara non prevista.</li><li>Nella pagina Nuova gara <b>nome, data e tipo</b> sono già compilati.</li><li>Controlla il <b>numero di turni</b>.</li><li>Scrivi i <b>concorrenti</b>.</li><li>Solo per i concorrenti di cui vuoi contare le catture di ognuno, scrivi i <b>nomi dei pescatori</b>.</li></ol>
+        <ol class="tsteps"><li>La <b>prossima gara</b> è evidenziata: toccala per sceglierla.</li><li>Le gare <b>già fatte</b> hanno la spunta e si aprono dall’archivio.</li><li><b>Gara fuori calendario</b>, per una gara non prevista.</li><li>Nella pagina Nuova gara <b>nome, data e tipo</b> sono già compilati.</li><li>Controlla il <b>numero di turni</b>.</li><li>Scrivi i <b>concorrenti</b>.</li><li>Solo per i concorrenti di cui vuoi contare le catture di ognuno, scrivi i <b>nomi dei pescatori</b>: se hai l’anagrafica li scegli dalla tendina.</li></ol>
         <p>Poi tocca <b>Inizia la gara</b>, in fondo alla pagina.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/05.webp" alt="Quale gara?" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/06.webp" alt="Nuova gara" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>5 · Segnare i pesci</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>6 · Segnare i pesci</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Nella pagina della gara a sinistra segni i pesci del turno, a destra vedi la classifica che si aggiorna da sola.</p>
         <ol class="tsteps"><li>I <b>turni</b>: il pallino indica quelli completi. I turni si compilano in ordine.</li><li>Scrivi il numero di pesci o usa <b>−</b> e <b>+</b>. A destra compare la penalità del turno.</li><li>Per chi ha i pescatori tocca il nome: si apre la tendina e segni le catture di ognuno, il totale si somma da solo.</li><li>La <b>classifica</b>, con le penalità totali.</li><li>La freccia passa al <b>turno successivo</b>.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/07.webp" alt="Turni e classifica" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>6 · Pesci mancanti e numeri strani</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>7 · Pesci mancanti e numeri strani</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Ogni concorrente deve avere un numero in ogni turno, anche 0. Se passi al turno dopo e manca qualcosa, l’app te lo dice.</p>
         <ol class="tsteps"><li><b>Segna 0</b>: mette 0 nelle caselle vuote e va avanti.</li><li><b>Correggi</b>: resti nel turno per scrivere il numero giusto.</li></ol>
         <p>Un numero molto diverso dagli altri viene colorato in giallo e prima di archiviare la gara l’app ti chiede di controllarlo.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/08.webp" alt="Mancano dei pesci" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>7 · Chiudere la gara e il PDF</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>8 · Chiudere la gara e il PDF</span><svg class="i"><use href="#i-next"/></svg></summary>
         <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Salva e chiudi gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>Scarica PDF riepilogo</b> crea il PDF, anche per le gare in archivio: ha il logo della società in testa e in filigrana su ogni pagina, e in fondo il nome e l’email della società.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio: in fondo c’è la firma della società.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/09.webp" alt="Salva e chiudi gara" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/10.webp" alt="Riepilogo e PDF" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/11.webp" alt="PDF di riepilogo" loading="lazy" width="640" height="361"></figure></div></details>
-      <details class="rg tut"><summary><span>8 · Archivio e backup</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>9 · Archivio e backup</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tutte le gare chiuse restano nell’<b>Archivio gare</b>.</p>
         <ol class="tsteps"><li>Tocca una gara per aprirla.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio e calendario. Fallo ogni tanto e tienilo da parte.</li><li><b>Importa backup</b>: rimette le gare da un backup, per esempio su un telefono nuovo.</li><li>Una gara aperta dall’archivio è in sola lettura: con <b>Modifica</b> puoi correggerla, e alla fine ti chiede se salvare.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/12.webp" alt="Archivio gare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/13.webp" alt="Gara in archivio" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>9 · Pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>10 · Pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>La classifica dei pescatori con il nome, gara dopo gara, per trote catturate.</p>
         <ol class="tsteps"><li>Scegli l’<b>anno</b> oppure <b>Sempre</b>.</li><li>Scegli <b>Box</b> o <b>Coppie</b>: restano sempre separati.</li><li>Tocca un nome per vedere media, turno migliore, piazzamenti e tutte le sue gare.</li></ol>
         <p>Il pescatore si riconosce dal nome: scrivilo sempre allo stesso modo.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/14.webp" alt="Pescatori" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>10 · Cambiare la gara in corso</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>11 · Cambiare la gara in corso</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal menù, <b>Impostazioni</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>11 · Tema scuro, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>12 · Tema scuro, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e, in fondo, a chi appartiene l’app. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
     </div>
@@ -1032,7 +1069,7 @@ async function flushAll(){
 }
 
 // ---- Schermate e menù ----
-const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','calendario','impostazioni','tutorial','info','scheda'];
+const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagrafica','calendario','impostazioni','tutorial','info','scheda'];
 function go(name){
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
@@ -1051,6 +1088,7 @@ function go(name){
   if(name==='scheda')renderScheda();
   if(name==='calendario')renderCal();
   if(name==='pescatori')renderPesc();
+  if(name==='anagrafica')renderAnag();
   renderHead();
   try{if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name)}catch(e){}
   window.scrollTo({top:0});
@@ -1249,6 +1287,7 @@ function renderSet(){
   $('sConc').innerHTML=S.conc.map((c,i)=>`<div class="cblock"><div class="conc"><input class="f" data-ci="${i}" value="${esc(c.nome)}" aria-label="Nome concorrente ${i+1}"><button type="button" class="btn" data-rm="${i}" aria-label="Togli ${esc(c.nome)}" ${S.conc.length<=2?'disabled':''}>×</button></div>`
     +((c.membri||[]).length?'<div class="mgrid">'+c.membri.map((m,k)=>`<input class="f mi" data-mi="${i}:${k}" value="${esc(m.nome)}" placeholder="Pescatore ${k+1}" aria-label="Pescatore ${k+1} di ${esc(c.nome)}">`).join('')+'</div>'
       :(NM[S.tipo]&&!Object.values(S.pesci).some(r=>r&&r[c.id]!=null)?`<button type="button" class="btn sm addm" data-addm="${i}">+ Segna i pescatori</button>`:''))+'</div>').join('');
+  if(acIn&&!acIn.isConnected)acChiudi();marcaTutti($('sConc'));
 }
 function all(){renderTurni();renderRighe();renderClass();renderSet();if(scr==='home')renderHome()}
 function light(){renderTurni();updPen();renderClass()}
@@ -1317,6 +1356,150 @@ $('sConc').addEventListener('change',e=>{const t=e.target;if(t.dataset.ci===unde
     toast('C\u2019è già un concorrente con questo nome: ho rimesso quello di prima.')}});
 function aggiungiConc(){let n=1;while(S.conc.some(c=>c.id==='c'+n))n++;S.conc.push({id:'c'+n,nome:'CONCORRENTE '+(S.conc.length+1),membri:[]});adatta(S);save();all();document.querySelector(`#sConc input[data-ci="${S.conc.length-1}"]`)?.select()}
 
+// ---- Anagrafica: elenco facoltativo dei nomi dei pescatori, per sceglierli invece di scriverli ----
+function piattoA(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()}
+function nomeA(s){return String(s??'').replace(/[\u2018\u2019`´]/g,"'").replace(/\s+/g,' ').trim().toUpperCase().slice(0,60)}
+function chiaveA(s){return piattoA(s).replace(/[^A-Z0-9]+/g,' ').trim()}
+const ANKEY='gara-round-anagrafica-v1';
+let ANAG=(()=>{try{const a=JSON.parse(localStorage.getItem(ANKEY)||'null');if(a&&Array.isArray(a.nomi))return {nomi:a.nomi.map(nomeA).filter(Boolean),file:String(a.file||''),data:String(a.data||'')}}catch(e){}return {nomi:[],file:'',data:''}})();
+let aSet=null;
+function inAnag(n){if(!aSet)aSet=new Set(ANAG.nomi.map(chiaveA));return aSet.has(chiaveA(n))}
+function saveAnag(){const c=new Intl.Collator('it');ANAG.nomi.sort((a,b)=>c.compare(chiaveA(a),chiaveA(b))||c.compare(a,b));aSet=null;
+  try{localStorage.setItem(ANKEY,JSON.stringify(ANAG))}catch(e){toast('Spazio del telefono pieno: l’anagrafica non è stata salvata.')}
+  $('dAnag').textContent=ANAG.nomi.length||''}
+// aggiunge i nomi che mancano; restituisce quanti ne ha aggiunti
+function aggiungiA(nomi){let k=0;for(const n0 of nomi){const n=nomeA(n0);if(!n||!/[A-Z]/.test(piattoA(n))||inAnag(n))continue;ANAG.nomi.push(n);aSet.add(chiaveA(n));k++}if(k)saveAnag();return k}
+// due parole che differiscono al massimo di una lettera (in più, in meno, diversa o due vicine scambiate)
+function vicine(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
+  if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  return la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+// quanto un nome corrisponde a quello che si sta scrivendo (0 = per niente)
+function puntiA(nome,q,qt){const k=chiaveA(nome);if(!q)return 1;
+  if(k===q)return 1000;if(k.startsWith(q))return 900-k.length/100;
+  const w=k.split(' ');
+  // ogni parola scritta è l'inizio di una parola del nome, in qualsiasi ordine (cognome o nome)
+  const usate=new Set();let ok=true,primo=false;
+  for(const t of qt){const j=w.findIndex((x,i)=>!usate.has(i)&&x.startsWith(t));if(j<0){ok=false;break}usate.add(j);if(j===0)primo=true}
+  if(ok)return (primo?800:750)-k.length/100;
+  if(q.length>=3&&k.includes(q))return 600-k.indexOf(q);
+  // errori di battitura: ogni parola scritta somiglia all'inizio di una parola del nome
+  let s=0;for(const t of qt){if(t.length<4)return 0;let b=false;for(const x of w){const p=x.slice(0,t.length);if(vicine(t,p)||vicine(t,x.slice(0,t.length+1))||(t.length>3&&vicine(t,x.slice(0,t.length-1)))){b=true;break}}if(!b)return 0;s++}
+  return 400-s*10-k.length/100}
+function cercaA(testo,escludi,max){const q=chiaveA(testo),qt=q.split(' ').filter(Boolean),out=[];
+  for(const n of ANAG.nomi){const k=chiaveA(n);if(escludi&&escludi.has(k)&&k!==q)continue;const p=puntiA(n,q,qt);if(p>0)out.push([p,n])}
+  out.sort((a,b)=>b[0]-a[0]);return out.slice(0,max||out.length).map(x=>x[1])}
+// mette in evidenza la parte del nome che corrisponde a quello che si è scritto
+function evid(n,q){const qt=chiaveA(q).split(' ').filter(Boolean);if(!qt.length)return esc(n);
+  return n.split(' ').map(w=>{const p=piattoA(w);const t=qt.filter(t=>p.startsWith(t)).sort((a,b)=>b.length-a.length)[0];return t?`<b>${esc(w.slice(0,t.length))}</b>${esc(w.slice(t.length))}`:esc(w)}).join(' ')}
+
+// tendina sotto le caselle dei pescatori (Nuova gara e Impostazioni)
+let acIn=null,acEl=null,acSel=-1,acZitto=false;
+function acBox(inp){return inp&&inp.closest?inp.closest('#nConc,#sConc'):null}
+function acChiudi(){if(acEl)acEl.remove();acEl=null;acIn=null;acSel=-1}
+function acApri(inp){
+  if(!ANAG.nomi.length||!inp.closest('.mgrid')){acChiudi();return}
+  const box=acBox(inp);if(!box)return;
+  const usati=new Set([...box.querySelectorAll('input.mi')].filter(x=>x!==inp).map(x=>chiaveA(x.value)).filter(Boolean));
+  const v=inp.value,q=chiaveA(v),L=cercaA(v,usati,q?8:0);
+  if(acIn!==inp||!acEl||!acEl.isConnected){acChiudi();acIn=inp;acEl=document.createElement('div');acEl.className='ac';acEl.setAttribute('role','listbox');acEl.setAttribute('aria-label','Nomi dell’anagrafica');
+    const ins=[...inp.closest('.mgrid').querySelectorAll('input.mi')],k=ins.indexOf(inp);ins[Math.min(ins.length-1,k|1)].after(acEl);
+    acEl.addEventListener('mousedown',e=>e.preventDefault());   // la casella resta attiva mentre si tocca un nome
+    acEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!acIn)return;
+      if(b.hasAttribute('data-acadd')){const n=nomeA(acIn.value);aggiungiA([n]);acScegli(n,true)}else acScegli(b.dataset.acn)})}
+  acSel=q&&L.length?0:-1;
+  // «Aggiungi» solo se quello che si è scritto non è già l'inizio di un nome dell'elenco
+  const qt=q.split(' ').filter(Boolean),nuovo=q.length>1&&!inAnag(v)&&!(L[0]&&puntiA(L[0],q,qt)>=750);
+  acEl.innerHTML=(L.length?L.map((n,i)=>`<button type="button" role="option" data-acn="${esc(n)}"${i===acSel?' class="on"':''}>${evid(n,v)}</button>`).join(''):`<div class="vuoto">${q?'Nessun nome simile nell’anagrafica.':'Tutti i nomi dell’anagrafica sono già in questa gara.'}</div>`)
+    +(nuovo?`<button type="button" class="add" data-acadd>+ Aggiungi «${esc(nomeA(v))}» all’anagrafica</button>`:'');
+  if(!q)acEl.scrollTop=0;
+  requestAnimationFrame(()=>{if(acEl){const r=acEl.getBoundingClientRect();if(r.bottom>innerHeight&&r.height<innerHeight*.6)acEl.scrollIntoView({block:'nearest'})}});
+}
+function acScegli(n,agg){const inp=acIn;if(!inp)return;inp.value=n;inp.classList.remove('fuori');inp.title='';
+  acZitto=true;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));acZitto=false;acChiudi();
+  if(agg)toast(`${n} è nell’anagrafica.`);
+  // passa al pescatore dopo, se è ancora vuoto
+  const ins=[...inp.closest('.mgrid').querySelectorAll('input.mi')],nx=ins.slice(ins.indexOf(inp)+1).find(x=>!x.value.trim());
+  if(nx)nx.focus();else inp.blur()}
+function marca(inp){const f=!!(ANAG.nomi.length&&inp.value.trim()&&!inAnag(inp.value));inp.classList.toggle('fuori',f);inp.title=f?'Questo nome non è nell’anagrafica':''}
+function marcaTutti(box){if(box)box.querySelectorAll('input.mi').forEach(marca)}
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input.mi')&&acBox(t))acApri(t)});
+document.addEventListener('input',e=>{const t=e.target;if(acZitto||!(t.matches&&t.matches('input.mi')&&acBox(t)))return;t.classList.remove('fuori');acApri(t)});
+document.addEventListener('focusout',e=>{const t=e.target;if(!(t.matches&&t.matches('input.mi')&&acBox(t)))return;
+  setTimeout(()=>{if(document.activeElement===t)return;if(acIn===t)acChiudi();marca(t)},250)});
+document.addEventListener('keydown',e=>{if(!acEl||e.target!==acIn)return;const bs=[...acEl.querySelectorAll('button')];
+  if(e.key==='Escape'){acChiudi();return}if(!bs.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acSel=(acSel+(e.key==='ArrowDown'?1:bs.length-1)+(acSel<0&&e.key==='ArrowDown'?0:0))%bs.length;if(acSel<0)acSel=0;bs.forEach((b,i)=>b.classList.toggle('on',i===acSel));bs[acSel].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&acSel>=0){e.preventDefault();bs[acSel].click()}});
+
+// lettura dell'Excel (o di un CSV / testo): colonna "Cognome e nome", oppure COGNOME e NOME separate
+const RX_NC=/^(COGNOMEE?NOME|NOMEE?COGNOME|NOMINATIVO|SOCIO|SOCI|PESCATORE|PESCATORI|ATLETA|CONCORRENTE)$/;
+function nomiDaRighe(righe,libero){
+  for(let h=0;h<Math.min(righe.length,40);h++){const r=righe[h]||{};let full=-1,cog=-1,nom=-1;
+    for(const [k,v] of Object.entries(r)){if(typeof v!=='string')continue;const t=piattoA(v).replace(/[^A-Z]/g,'');
+      if(RX_NC.test(t)&&full<0)full=+k;else if(t==='COGNOME'&&cog<0)cog=+k;else if(t==='NOME'&&nom<0)nom=+k}
+    if(full<0&&cog<0&&nom<0)continue;
+    const out=[];for(const r2 of righe.slice(h+1)){const g=c=>c<0||r2[c]==null?'':String(r2[c]).trim();
+      const n=nomeA(full>=0?g(full):cog>=0?g(cog)+' '+g(nom):g(nom));if(n&&/[A-Z]/.test(piattoA(n))&&!/^\d/.test(n))out.push(n)}
+    return out}
+  // senza intestazioni (un nome per riga): solo per CSV e testo
+  if(libero)return righe.map(r=>nomeA(r[0]??'')).filter(n=>n&&/[A-Z]/.test(piattoA(n))&&n.split(' ').length<=5);
+  return []}
+async function leggiAnag(f){const b=await f.arrayBuffer(),u=new Uint8Array(b);
+  if(u[0]===80&&u[1]===75){if(!window.fflate)await script('lib/fflate.js');let fogli;try{fogli=apriXlsx(b)}catch(x){throw Error('Il file non sembra un Excel .xlsx valido.')}
+    for(const fo of fogli){const n=nomiDaRighe(fo,false);if(n.length)return n}return []}
+  if(u[0]===0xD0&&u[1]===0xCF)throw Error('Serve un Excel nel formato nuovo (.xlsx): aprilo e salvalo come .xlsx.');
+  if(u[0]===0x25&&u[1]===0x50)throw Error('Serve un Excel (.xlsx), non un PDF.');
+  let t=new TextDecoder('utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1252').decode(b);
+  const righe=t.split(/\r?\n/),sep=[';','\t',','].find(c=>(righe[0]||'').includes(c));
+  return nomiDaRighe(righe.map(l=>{const o={};(sep?l.split(sep):[l]).forEach((v,i)=>o[i]=v.replace(/^"|"$/g,'').trim());return o}),true)}
+let aImp=null;
+$('aFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const m=$('aMsg');m.textContent='Leggo il file…';
+  let nomi;try{nomi=await leggiAnag(f)}catch(x){m.textContent=x&&/^(Non |Il file|Serve)/.test(x.message||'')?x.message:'Non sono riuscito a leggere il file.';return}
+  const visti=new Set(),un=[];for(const n of nomi){const k=chiaveA(n);if(!k||visti.has(k))continue;visti.add(k);un.push(n)}
+  if(!un.length){m.textContent='Nel file non ho trovato nomi: serve una colonna «Cognome e nome» (oppure COGNOME e NOME), come nell’Excel dei soci.';return}
+  m.textContent='';aImp={un,file:f.name};
+  const es=un.slice(0,3).join(', ')+(un.length>3?'…':''),nuovi=un.filter(n=>!inAnag(n)).length;
+  if(!ANAG.nomi.length){ask(`Nel file ho trovato ${un.length===1?'1 nome':un.length+' nomi'}: ${es}. Li metto nell’anagrafica?`,()=>impA('sost'),{titolo:'Caricare l’anagrafica?',ok:'Carica'});return}
+  openSheet('Anagrafica dal file',`<p class="note" style="margin:0 0 12px">Nel file <b>${esc(f.name)}</b> ho trovato ${un.length===1?'1 nome':un.length+' nomi'} (${esc(es)}). ${nuovi?(nuovi===1?'1 non è':nuovi+' non sono')+' ancora nell’anagrafica.':'Sono già tutti nell’anagrafica.'}</p>
+    <div class="acts">${nuovi?`<button type="button" class="btn pri" data-aimp="agg">Aggiungi ${nuovi===1?'il nuovo':'i '+nuovi+' nuovi'}</button>`:''}<button type="button" class="btn" data-aimp="sost">Sostituisci l’elenco</button></div>
+    <p class="note">Sostituendo l’elenco, le gare già fatte restano come sono.</p>`)};
+function impA(modo){if(!aImp)return;const {un,file}=aImp;aImp=null;let k;
+  if(modo==='sost'){ANAG={nomi:un.slice(),file,data:oggi()};saveAnag();k=un.length;toast(`Anagrafica caricata: ${k===1?'1 nome':k+' nomi'}.`)}
+  else{k=aggiungiA(un);ANAG.file=file;ANAG.data=oggi();saveAnag();toast(k?`${k===1?'Aggiunto 1 nome':'Aggiunti '+k+' nomi'} all’anagrafica.`:'Nessun nome nuovo.')}
+  renderAnag()}
+function renderAnag(){const n=ANAG.nomi.length;$('dAnag').textContent=n||'';
+  $('aNota').innerHTML=n?`${n===1?'1 nome':n+' nomi'}${ANAG.file?' · dal file '+esc(ANAG.file):''}${ANAG.data?' · aggiornata il '+fdata(ANAG.data):''}. Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni, si apre la tendina con i nomi dell’elenco.`
+    :'Facoltativa. Carica l’Excel dei soci, con la colonna «Cognome e nome», oppure aggiungi i nomi a mano. Quando scrivi un pescatore l’app ti propone i nomi dell’elenco, così sono sempre scritti uguali. Senza anagrafica i nomi si scrivono a mano come sempre.';
+  $('aCarica').textContent=n?'Carica un Excel':'Carica da Excel';$('aCard').hidden=!n;
+  const q=$('aQ').value.trim(),L=q?cercaA(q,null):ANAG.nomi;let l0='';
+  $('aList').innerHTML=L.length?L.map(x=>{let h='';if(!q){const l=(chiaveA(x)[0]||'#');if(l!==l0){l0=l;h=`<li class="let">${esc(l)}</li>`}}
+    return h+`<li><button type="button" data-anome="${esc(x)}">${q?evid(x,q):esc(x)}</button></li>`}).join(''):'<li class="vuoto">Nessun nome trovato.</li>'}
+$('aQ').oninput=renderAnag;
+$('aList').addEventListener('click',e=>{const b=e.target.closest('[data-anome]');if(!b)return;const n=b.dataset.anome;
+  openSheet('Modifica nome',`<input class="f up" id="aEd" value="${esc(n)}" autocomplete="off" maxlength="60" aria-label="Cognome e nome" data-old="${esc(n)}">
+    <div class="acts"><button type="button" class="btn pri" data-aed="ok">Salva</button><button type="button" class="btn warn" data-aed="del">Togli dall’elenco</button></div>
+    <p class="note">Le gare già fatte restano come sono.</p>`)});
+$('aAdd').onclick=()=>{openSheet('Aggiungi un nome',`<input class="f up" id="aNew" placeholder="Cognome e nome" autocomplete="off" maxlength="60" aria-label="Cognome e nome" enterkeyhint="done">
+  <div class="acts"><button type="button" class="btn pri" data-anew>Aggiungi</button></div><p class="msg" id="aNewMsg" aria-live="polite"></p>`);setTimeout(()=>$('aNew')?.focus(),80)};
+function aggiungiNuovo(){const i=$('aNew');if(!i)return;const n=nomeA(i.value),m=$('aNewMsg');
+  if(!n||!/[A-Z]/.test(piattoA(n))){m.textContent='Scrivi cognome e nome.';return}
+  if(inAnag(n)){m.textContent=`${n} c’è già.`;i.select();return}
+  aggiungiA([n]);renderAnag();m.textContent=`Aggiunto: ${n}. Puoi scriverne un altro.`;i.value='';i.focus()}
+$('shB').addEventListener('click',e=>{
+  const a=e.target.closest('[data-aimp]');if(a){closeSheet();impA(a.dataset.aimp);return}
+  if(e.target.closest('[data-anew]')){aggiungiNuovo();return}
+  const d=e.target.closest('[data-aed]');if(!d)return;const i=$('aEd'),old=i.dataset.old;
+  if(d.dataset.aed==='del'){ANAG.nomi=ANAG.nomi.filter(x=>x!==old);saveAnag();closeSheet();renderAnag();toast(`${old} tolto dall’anagrafica.`);return}
+  const n=nomeA(i.value);if(!n||!/[A-Z]/.test(piattoA(n))){toast('Scrivi cognome e nome.');return}
+  if(chiaveA(n)!==chiaveA(old)&&inAnag(n)){toast(`${n} c’è già nell’anagrafica.`);return}
+  ANAG.nomi=ANAG.nomi.map(x=>x===old?n:x);saveAnag();closeSheet();renderAnag()});
+$('shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aNew'){e.preventDefault();aggiungiNuovo()}
+  if(e.key==='Enter'&&e.target.id==='aEd'){e.preventDefault();$('shB').querySelector('[data-aed="ok"]').click()}});
+$('aSvuota').onclick=()=>ask(`Tolgo tutti i ${ANAG.nomi.length} nomi dall’anagrafica? Le gare già fatte restano come sono, e i nomi si potranno di nuovo scrivere a mano.`,()=>{ANAG={nomi:[],file:'',data:''};saveAnag();$('aQ').value='';renderAnag();toast('Anagrafica svuotata.')},{titolo:'Svuotare l’anagrafica?',ok:'Svuota',warn:true});
+$('dAnag').textContent=ANAG.nomi.length||'';
+// accesso in sola lettura per le prove automatiche
+try{Object.defineProperty(window,'__gr',{value:{get nv(){return nv},get S(){return S},get ANAG(){return ANAG},get scr(){return scr},cercaA}})}catch(e){}
+
 // ---- Nuova gara ----
 function nvAdatta(){const n=NM[nv.tipo]||0;for(const c of nv.conc){c.membri=c.membri.slice(0,n);while(c.membri.length<n)c.membri.push('')}}
 function renderNuova(){
@@ -1328,8 +1511,8 @@ function renderNuova(){
     +(c.membri.length?'<div class="mgrid">'+c.membri.map((m,k)=>`<input class="f mi" data-nmi="${i}:${k}" value="${esc(m)}" placeholder="Pescatore ${k+1}" aria-label="Pescatore ${k+1} di ${esc(c.nome||'concorrente '+(i+1))}">`).join('')+'</div>':'')+'</div>').join('');
   const dc=nv.calId&&calTutte().find(g=>g.id===nv.calId);
   $('nNota').textContent=(dc?'Dal calendario: '+[dc.l,dc.o?'org. '+dc.o:''].filter(Boolean).join(' · ')+'. ':'')+(!live.chiusa&&hasData(live)?`"${live.nome||'Gara in corso'}" verrà salvata in archivio.`:'Potrai cambiare tutto anche dopo, dalle impostazioni.');
-  $('nPescNota').hidden=!NM[nv.tipo];
-  $('nMsg').textContent='';syncSel();
+  $('nPescNota').hidden=!NM[nv.tipo];$('nAnagNota').textContent=ANAG.nomi.length?' Scrivendo si apre la tendina con i nomi dell’anagrafica; quelli in arancione non sono nell’elenco.':'';
+  $('nMsg').textContent='';syncSel();acChiudi();marcaTutti($('nConc'));
 }
 $('nNome').oninput=e=>{nv.nome=e.target.value.toUpperCase()};
 $('nData').onchange=e=>{nv.data=e.target.value};
@@ -1346,6 +1529,10 @@ $('nVia').onclick=async()=>{
   const visti=new Set(),dop=[];for(const c of sq){if(visti.has(c.nome))dop.push(c.nome);visti.add(c.nome)}
   if(dop.length){$('nMsg').textContent=`Due concorrenti non possono avere lo stesso nome: ${[...new Set(dop)].join(', ')}.`;
     for(const el of document.querySelectorAll('#nConc input[data-ni]'))el.classList.toggle('err',dop.includes(norm(el.value)));return}
+  const fuori=ANAG.nomi.length&&NM[nv.tipo]?[...new Set(sq.flatMap(c=>c.membri).filter(m=>m&&!inAnag(m)))]:[];
+  if(fuori.length){const u=fuori.length===1;
+    const agg=await askP(`${u?'Questo nome non è':'Questi nomi non sono'} nell’anagrafica: ${fuori.join(', ')}. ${u?'Lo aggiungo':'Li aggiungo'} all’elenco, così la prossima volta ${u?'lo trovi già pronto':'li trovi già pronti'}? Se è un errore di battitura chiudi con la X e correggi.`,{titolo:u?'Nome nuovo':'Nomi nuovi',ok:'Aggiungi e inizia',no:'Inizia così'});
+    if(agg)aggiungiA(fuori)}
   if(!S.chiusa&&hasData(S)){
     if(!(await verificaGara()))return;
     if(!(await archivia(true)))return}
@@ -1437,7 +1624,7 @@ $('bkExp').onclick=async()=>{
   const m=$('bkMsg');m.textContent='';await flushAll();
   try{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
-    const b={app:'gara-round',versione:1,societa:SOC.nome,creato_con:'Gara a Round '+APP_VER,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS)};
+    const b={app:'gara-round',versione:1,societa:SOC.nome,creato_con:'Gara a Round '+APP_VER,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS),anagrafica:clone(ANAG)};
     const fn=`TopPesca_backup-gare_${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});try{localStorage.setItem('gara-round-ultimo-backup',String(Date.now()))}catch(x){}
     const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);
   }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
@@ -1453,18 +1640,23 @@ $('bkImp').onchange=async e=>{
   if(c&&Array.isArray(c.conc)&&hasData(c)){const id=okId(c.archId)?c.archId:newId();if(!add[id])add[id]=Object.assign({},c,{savedAt:b.esportato||''})}
   const ids=Object.keys(add),nuove=ids.filter(id=>!arch[id]),agg=ids.filter(id=>arch[id]&&String(add[id].savedAt||'')>String(arch[id].savedAt||'')),fare=[...nuove,...agg];
   const calB=b.calendario&&typeof b.calendario==='object'?b.calendario:{},calN=Object.keys(calB).filter(a=>/^20\d\d$/.test(a)&&!CALS[a]&&calB[a]&&Array.isArray(calB[a].gare)).sort();
-  if(!ids.length&&!calN.length){m.textContent='Nel backup non ci sono gare.';return}
-  if(!fare.length&&!calN.length){m.textContent='Tutte le gare del backup sono già in archivio.';return}
+  // nomi dell'anagrafica nel backup che qui mancano
+  const anV=new Set(),anB=(b.anagrafica&&Array.isArray(b.anagrafica.nomi)?b.anagrafica.nomi:[]).map(nomeA).filter(n=>{const k=chiaveA(n);if(!k||!/[A-Z]/.test(k)||inAnag(n)||anV.has(k))return false;anV.add(k);return true});
+  if(!ids.length&&!calN.length&&!anB.length){m.textContent='Nel backup non ci sono gare.';return}
+  if(!fare.length&&!calN.length&&!anB.length){m.textContent='Tutte le gare del backup sono già in archivio.';return}
   const nn=nuove.length,na=agg.length,parti=[];if(nn)parti.push(nn===1?'1 gara nuova':nn+' gare nuove');if(na)parti.push(na===1?'1 gara più aggiornata di quella che hai':na+' gare più aggiornate di quelle che hai');
   if(calN.length)parti.push('il calendario '+calN.join(' e '));
-  ask(`Nel backup ho trovato ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. ${fare.length?'Le metto in archivio?':'Lo aggiungo?'} La gara in corso non viene toccata.`,async()=>{
+  if(anB.length)parti.push((anB.length===1?'1 nome':anB.length+' nomi')+' per l’anagrafica');
+  ask(`Nel backup ho trovato ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. ${fare.length?'Le metto in archivio?':'Li aggiungo?'} La gara in corso non viene toccata.`,async()=>{
     calN.forEach(a=>{CALS[a]=pulisciCal(calB[a],a)});if(calN.length){saveCal();renderHome()}
-    if(!fare.length){m.textContent=`Fatto: calendario ${calN.join(' e ')} aggiunto.`;return}
+    if(anB.length){const vuota=!ANAG.nomi.length;aggiungiA(anB);if(vuota){ANAG.file=String(b.anagrafica.file||'')||'backup';ANAG.data=String(b.anagrafica.data||'')||oggi();saveAnag()}if(scr==='anagrafica')renderAnag()}
+    const fattoAltro=[calN.length?'calendario '+calN.join(' e ')+' aggiunto':'',anB.length?(anB.length===1?'1 nome aggiunto':anB.length+' nomi aggiunti')+' all’anagrafica':''].filter(Boolean).join(', ');
+    if(!fare.length){m.textContent=`Fatto: ${fattoAltro}.`;return}
     let ok=0;
     for(const id of fare){const g=add[id],full=withMeta(Object.assign(strip(g),{archId:id}));if(g.savedAt)full.savedAt=String(g.savedAt);
       try{if(db)await db.collection('archivio').doc(id).set(full);arch[id]=full;ok++}catch(x){}}
     saveArchLocal();renderArch();
-    m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
+    m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio${fattoAltro?', '+fattoAltro:''}.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
 };
 
 // ---- Pescatori: trote, turni e piazzamenti di chi ha il nome nei box e nelle coppie, gara per gara ----
@@ -1820,7 +2012,7 @@ enhance();
 ['sheet','ov','scrim'].forEach(id=>$(id).addEventListener('touchmove',e=>{if(!e.target.closest('.shc,#ov .card'))e.preventDefault()},{passive:false}));
 
 // ---- Info ----
-const APP_VER='2.24.01',APP_DATA='2026-12-25';
+const APP_VER='2.30',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -1832,6 +2024,7 @@ function renderInfo(){
     ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
     ['Gare in archivio',String(n)],
     ['Calendario',calRiassunto()],
+    ['Anagrafica',ANAG.nomi.length?(ANAG.nomi.length===1?'1 nome':ANAG.nomi.length+' nomi'):'Non caricata'],
     ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
     ['Permessi',app?'Nessuno: salva PDF e backup nella cartella Download':web?'Nessuno: PDF e backup si salvano con Condividi':'Nessuno'],
   ];
