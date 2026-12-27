@@ -690,7 +690,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     </div>
     <div class="card">
       <h3>Backup</h3>
-      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso, tutto l'archivio, il calendario e l’anagrafica. Tienilo da parte per non perdere niente e per spostare le gare su un altro telefono, anche tra Android e iPhone.</p>
+      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso, tutto l'archivio, il calendario e l’anagrafica. Sul telefono Android l’app tiene anche da sola una copia di sicurezza di ogni dato appena lo scrivi, così anche se l’app si chiude all’improvviso non perdi niente; il backup però serve sempre, per cambiare telefono o se il telefono si rompe. Tienilo da parte per non perdere niente e per spostare le gare su un altro telefono, anche tra Android e iPhone.</p>
       <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
     </div>
@@ -2233,7 +2233,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.32.04',APP_DATA='2026-12-25';
+const APP_VER='2.33',APP_DATA='2026-12-27';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -2246,6 +2246,7 @@ function renderInfo(){
     ['Gare in archivio',String(n)],
     ['Calendario',calRiassunto()],
     ['Anagrafica',ANAG.nomi.length?(ANAG.nomi.length===1?'1 nome':ANAG.nomi.length+' nomi'):'Non caricata'],
+    ...(window.AndroidBridge&&AndroidBridge.copiaSalva?[['Copia di sicurezza','Attiva, nella memoria del telefono']]:[]),
     ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
     ['Permessi',app?'Nessuno: salva PDF e backup nella cartella Download':web?'Nessuno: PDF e backup si salvano con Condividi':'Nessuno'],
   ];
@@ -2301,6 +2302,8 @@ $('shB').addEventListener('click',async e=>{
 
 // ---- Avvio ----
 cur=turnoAttuale();all();renderArch();go(location.hash.slice(1)||'home');
+// app Android: dati ripresi dalla copia di sicurezza all'apertura
+if(window.__recuperati)setTimeout(()=>toast('Ho ripreso i dati dell’ultimo salvataggio dalla copia di sicurezza.'),700);
 
 (async()=>{try{const dl=await claude.use('downloads');if(dl){$('btnPdf').hidden=false;$('bkExp').hidden=false;renderArch()}}catch(e){}})();
 (async()=>{
