@@ -573,6 +573,10 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   </div>
   <nav class="dnav">
     <button class="ditem cmd" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button>
+    <div class="dsep run"></div>
+    <div class="dtit run" id="dTit">Gara in corso</div>
+    <button class="ditem run" data-go="gara"><svg class="i"><use href="#i-gara"/></svg>Turni e classifica</button>
+    <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
     <div class="dsep"></div>
     <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
     <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario<span class="badge" id="dCal"></span></button>
@@ -580,10 +584,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Pescatori</button>
     <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
     <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
-    <div class="dsep run"></div>
-    <div class="dtit run" id="dTit">Gara in corso</div>
-    <button class="ditem run" data-go="gara"><svg class="i"><use href="#i-gara"/></svg>Turni e classifica</button>
-    <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
     <div class="dsep"></div>
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
     <button class="ditem" data-go="tutorial"><svg class="i"><use href="#i-libro"/></svg>Tutorial</button>
@@ -792,7 +792,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
-        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> c’è il <b>Calendario</b>, con le gare a round dell’anno.</li><li><b>Pescatori</b> (trote e medie, stagione per stagione), <b>Anagrafica</b> (l’elenco dei nomi) e <b>Archivio gare</b>.</li><li>Tra due righe, <b>Impostazioni</b> della gara in corso, <b>Tutorial</b> e <b>Info</b>.</li><li>La sezione <b>Gara in corso</b>, con i turni e il riepilogo, compare sopra le Impostazioni solo quando una gara è aperta.</li></ol>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> c’è il <b>Calendario</b>, con le gare a round dell’anno.</li><li><b>Pescatori</b> (trote e medie, stagione per stagione), <b>Anagrafica</b> (l’elenco dei nomi) e <b>Archivio gare</b>.</li><li>Tra due righe, <b>Impostazioni</b> della gara in corso, <b>Tutorial</b> e <b>Info</b>.</li></ol>
+        <p>Quando una gara è aperta, subito sotto Nuova gara compare la sezione <b>Gara in corso</b>, con i turni e il riepilogo.</p>
         <p>In fondo trovi la <b>modalità scura</b> e i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
@@ -2229,7 +2230,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.32.02',APP_DATA='2026-12-25';
+const APP_VER='2.32.03',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
