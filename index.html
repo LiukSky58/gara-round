@@ -819,6 +819,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg tut"><summary><span>6 · Segnare i pesci</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Nella pagina della gara a sinistra segni i pesci del turno, a destra vedi la classifica che si aggiorna da sola.</p>
         <ol class="tsteps"><li>I <b>turni</b>: il pallino indica quelli completi. I turni si compilano in ordine.</li><li>Scrivi il numero di pesci o usa <b>−</b> e <b>+</b>. A destra compare la penalità del turno.</li><li>Per chi ha i pescatori tocca il nome: si apre la tendina e segni le catture di ognuno, il totale si somma da solo.</li><li>La <b>classifica</b>, con le penalità totali.</li><li>La freccia passa al <b>turno successivo</b>.</li></ol>
+        <p>Tutto si salva da solo mentre scrivi. Se chiudi l’app o il telefono si spegne, alla riapertura ritrovi la gara al turno da completare.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/07.webp" alt="Turni e classifica" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>7 · Pesci mancanti e numeri strani</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Ogni concorrente deve avere un numero in ogni turno, anche 0. Se passi al turno dopo e manca qualcosa, l’app te lo dice.</p>
@@ -1023,6 +1024,8 @@ const msgSospetti=l=>`Questi numeri sembrano molto diversi dagli altri:\n${elenc
 // cambio turno: andando avanti controlla che i turni già iniziati siano completi
 // primo turno prima di "n" non ancora completo (-1 se sono tutti completi)
 function primoIncompleto(n){for(let t=0;t<n;t++)if(stato(t)!=='done')return t;return -1}
+// il turno da cui riprendere: il primo non completo (a gara finita, l'ultimo)
+function turnoAttuale(){try{if(S.chiusa||!hasData(S))return 0;const f=primoIncompleto(S.turni);return f<0?S.turni-1:f}catch(e){return 0}}
 // I turni si compilano in ordine: avanti solo se tutti quelli prima sono completi; indietro sempre
 function vaiTurno(n){
   if(n<0||n>=S.turni||n===cur)return;
@@ -1786,7 +1789,7 @@ $('kMod').onclick=async()=>{
   document.body.classList.add('viewing');all();save();go('gara');
 };
 const editDirty=()=>!!view&&JSON.stringify(S)!==editOrig;
-function endEdit(){view=null;S=liveS?clone(liveS):S;liveS=null;cur=0;exp=undefined;document.body.classList.remove('viewing');all();renderArch()}
+function endEdit(){view=null;S=liveS?clone(liveS):S;liveS=null;cur=turnoAttuale();exp=undefined;document.body.classList.remove('viewing');all();renderArch()}
 function esciEdit(next){
   const fine=()=>{endEdit();go(next||'scheda')};
   if(editDirty())ask('Le modifiche fatte a questa gara non sono state salvate e andranno perse.',fine,{titolo:'Uscire senza salvare?',ok:'Esci senza salvare',warn:true});
@@ -2230,7 +2233,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.32.03',APP_DATA='2026-12-25';
+const APP_VER='2.32.04',APP_DATA='2026-12-25';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -2297,7 +2300,7 @@ $('shB').addEventListener('click',async e=>{
 });
 
 // ---- Avvio ----
-all();renderArch();go(location.hash.slice(1)||'home');
+cur=turnoAttuale();all();renderArch();go(location.hash.slice(1)||'home');
 
 (async()=>{try{const dl=await claude.use('downloads');if(dl){$('btnPdf').hidden=false;$('bkExp').hidden=false;renderArch()}}catch(e){}})();
 (async()=>{
