@@ -579,11 +579,11 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
     <div class="dsep"></div>
     <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
-    <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario<span class="badge" id="dCal"></span></button>
-    <div class="dsep"></div>
-    <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Pescatori</button>
-    <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
+    <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario gare<span class="badge" id="dCal"></span></button>
     <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
+    <div class="dsep"></div>
+    <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Statistiche</button>
+    <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
     <div class="dsep"></div>
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
     <button class="ditem" data-go="tutorial"><svg class="i"><use href="#i-libro"/></svg>Tutorial</button>
@@ -607,10 +607,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 <main>
   <!-- PAGINA PRINCIPALE -->
   <section class="screen stack" id="v-home" hidden aria-label="Pagina principale">
-    <div class="card hero">
-      <img class="logo" alt="" width="56" height="56">
-      <div><h2>Gara a Round</h2><div class="note" style="margin:2px 0 0">Classifica in tempo reale · ASD Top Pesca</div></div>
-    </div>
     <div class="card hcal" id="hCal" hidden></div>
     <div class="card hbk" id="hBk" hidden></div>
     <div class="card" id="hGara"></div>
@@ -699,7 +695,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <!-- PESCATORI: la stagione di chi ha il nome nei box e nelle coppie -->
   <section class="screen stack" id="v-pescatori" hidden aria-labelledby="hP">
     <div class="card">
-      <h2 id="hP" style="margin-bottom:6px">Pescatori</h2>
+      <h2 id="hP" style="margin-bottom:6px">Statistiche</h2>
       <div class="canni" id="pAnni"></div>
       <div class="canni" id="pTipi"></div>
       <p class="note" id="pNota" style="margin-top:0"></p>
@@ -722,7 +718,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     </div>
     <div class="card" id="aFixCard" hidden>
       <h2 style="margin-bottom:6px">Nomi delle gare da collegare</h2>
-      <p class="note" style="margin-top:0">Questi pescatori sono nelle gare ma non nell’anagrafica: scritti in un altro modo, o mancanti. Tocca un nome e scegli quello giusto: lo cambio in tutte le gare e le statistiche dei Pescatori tornano giuste.</p>
+      <p class="note" style="margin-top:0">Questi pescatori sono nelle gare ma non nell’anagrafica: scritti in un altro modo, o mancanti. Tocca un nome e scegli quello giusto: lo cambio in tutte le gare e le Statistiche tornano giuste.</p>
       <div class="opts" id="aFix"></div>
     </div>
   </section>
@@ -730,7 +726,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <!-- CALENDARIO -->
   <section class="screen stack" id="v-calendario" hidden aria-labelledby="hC">
     <div class="card">
-      <h2 id="hC" style="margin-bottom:6px">Calendario</h2>
+      <h2 id="hC" style="margin-bottom:6px">Calendario gare</h2>
       <div class="canni" id="calAnni"></div>
       <p class="note" id="calNota" style="margin-top:0"></p>
       <div class="acts"><label class="btn pri lab" for="calFile" id="calCarica">Carica il calendario</label><input type="file" id="calFile" accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><button type="button" class="btn" id="calScegli" hidden>Scegli le gare</button></div>
@@ -792,25 +788,25 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
-        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> c’è il <b>Calendario</b>, con le gare a round dell’anno.</li><li><b>Pescatori</b> (trote e medie, stagione per stagione), <b>Anagrafica</b> (l’elenco dei nomi) e <b>Archivio gare</b>.</li><li>Tra due righe, <b>Impostazioni</b> della gara in corso, <b>Tutorial</b> e <b>Info</b>.</li></ol>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> della gara in corso, <b>Tutorial</b> e <b>Info</b>.</li></ol>
         <p>Quando una gara è aperta, subito sotto Nuova gara compare la sezione <b>Gara in corso</b>, con i turni e il riepilogo.</p>
         <p>In fondo trovi la <b>modalità scura</b> e i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Si fa una volta a inizio anno, con il PDF o l’Excel del calendario delle gare.</p>
-        <ol class="tsteps"><li><b>Carica il calendario</b> e scegli il file dal telefono.</li><li>L’app tiene da sola le gare a round, cioè quelle box e a coppie (il box colpo no). Tocca una gara per toglierla o rimetterla.</li><li><b>Salva il calendario</b>.</li><li>Nella pagina Calendario trovi le prossime gare con <b>Prepara</b>, e sotto quelle fatte o passate.</li></ol>
+        <ol class="tsteps"><li><b>Carica il calendario</b> e scegli il file dal telefono.</li><li>L’app tiene da sola le gare a round, cioè quelle box e a coppie (il box colpo no). Tocca una gara per toglierla o rimetterla.</li><li><b>Salva il calendario</b>.</li><li>Nella pagina Calendario gare trovi le prossime gare con <b>Prepara</b>, e sotto quelle fatte o passate.</li></ol>
         <p>Se esce un calendario aggiornato basta caricarlo di nuovo: l’app ti dice cosa è cambiato.</p>
-        <div class="tfigs"><figure class="tfig"><img src="tutorial/03.webp" alt="Gare trovate nel calendario" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/04.webp" alt="Pagina Calendario" loading="lazy" width="640" height="1315"></figure></div></details>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/03.webp" alt="Gare trovate nel calendario" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/04.webp" alt="Pagina Calendario gare" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>4 · L’anagrafica dei pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <p>È facoltativa: serve per scegliere i nomi dei pescatori da un elenco invece di scriverli, così sono sempre scritti uguali e le statistiche dei Pescatori tornano giuste. Senza anagrafica i nomi si scrivono a mano come sempre.</p>
+        <p>È facoltativa: serve per scegliere i nomi dei pescatori da un elenco invece di scriverli, così sono sempre scritti uguali e le Statistiche tornano giuste. Senza anagrafica i nomi si scrivono a mano come sempre.</p>
         <ol class="tsteps"><li><b>Carica un file</b> con l’elenco dei soci: Excel, Word, PDF, LibreOffice, CSV o testo, la rubrica dei contatti, un backup di Gestione Gare o di Gara a Round. Va bene sia una colonna «Cognome e nome» (oppure COGNOME e NOME) sia un nome per riga. Prima di caricare l’app ti mostra quanti nomi ha trovato. Se ricarichi un file puoi aggiungere solo i nomi nuovi o sostituire l’elenco.</li><li><b>Aggiungi un nome</b> a mano, uno alla volta, anche senza nessun file. Tocca un nome dell’elenco per correggerlo o toglierlo.</li><li><b>Cerca</b> un nome nell’elenco.</li></ol>
         <p>Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni:</p>
         <ol class="tsteps"><li>Tocca la casella: si apre la <b>tendina</b> con i nomi.</li><li>Scrivi qualche lettera, del cognome o del nome: in cima trovi le <b>corrispondenze migliori</b>, anche con un errore di battitura. Tocca il nome, oppure premi Invio per il primo.</li><li>Un nome che non è nell’elenco resta in <b>arancione</b>: puoi tenerlo così o aggiungerlo all’anagrafica, dalla tendina o quando inizi la gara.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/16.webp" alt="Pagina Anagrafica" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/17.webp" alt="Tendina dei nomi" loading="lazy" width="640" height="1315"></figure></div>
-        <p>Se nelle gare già fatte un pescatore è scritto in un altro modo (ad esempio BERTI invece di BERTI MARCO), le statistiche dei Pescatori lo contano come due persone. Per sistemarlo:</p>
+        <p>Se nelle gare già fatte un pescatore è scritto in un altro modo (ad esempio BERTI invece di BERTI MARCO), le Statistiche lo contano come due persone. Per sistemarlo:</p>
         <ol class="tsteps"><li>In fondo alla pagina Anagrafica, in <b>Nomi delle gare da collegare</b>, tocca il nome: sotto vedi in quante gare è e il nome dell’elenco che gli somiglia di più.</li><li>Tocca il <b>nome giusto</b>: lo cambio in tutte le gare dell’archivio e in quella in corso. Nelle gare dove ci sono già tutti e due non lo cambio, così nessuno viene contato due volte.</li><li>Se non c’è tra i suggerimenti, <b>cercalo</b>. Se invece il nome va bene così, aggiungilo all’anagrafica.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/18.webp" alt="Nomi delle gare da collegare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/19.webp" alt="Correggere un nome" loading="lazy" width="640" height="1315"></figure></div>
-        <p>Si può fare anche senza anagrafica: nella pagina Pescatori tocca un pescatore e poi <b>Correggi o unisci il nome</b>.</p></details>
+        <p>Si può fare anche senza anagrafica: nella pagina Statistiche tocca un pescatore e poi <b>Correggi o unisci il nome</b>.</p></details>
       <details class="rg tut"><summary><span>5 · Iniziare una gara</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca <b>Nuova gara</b>: se hai caricato il calendario si apre l’elenco delle gare della stagione.</p>
         <ol class="tsteps"><li>La <b>prossima gara</b> è evidenziata: toccala per sceglierla.</li><li>Le gare <b>già fatte</b> hanno la spunta e si aprono dall’archivio.</li><li><b>Gara fuori calendario</b>, per una gara non prevista.</li><li>Nella pagina Nuova gara <b>nome, data e tipo</b> sono già compilati.</li><li>Controlla il <b>numero di turni</b>.</li><li>Scrivi i <b>concorrenti</b>.</li><li>Solo per i concorrenti di cui vuoi contare le catture di ognuno, scrivi i <b>nomi dei pescatori</b>: se hai l’anagrafica li scegli dalla tendina.</li></ol>
@@ -833,11 +829,11 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Tutte le gare chiuse restano nell’<b>Archivio gare</b>.</p>
         <ol class="tsteps"><li>Tocca una gara per aprirla.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio e calendario. Fallo ogni tanto e tienilo da parte.</li><li><b>Importa backup</b>: rimette le gare da un backup, per esempio su un telefono nuovo.</li><li>Una gara aperta dall’archivio è in sola lettura: con <b>Modifica</b> puoi correggerla, e alla fine ti chiede se salvare.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/12.webp" alt="Archivio gare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/13.webp" alt="Gara in archivio" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>10 · Pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>10 · Statistiche</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>La classifica dei pescatori con il nome, gara dopo gara, per trote catturate.</p>
-        <ol class="tsteps"><li>Scegli l’<b>anno</b> oppure <b>Sempre</b>.</li><li>Scegli <b>Box</b> o <b>Coppie</b>: restano sempre separati.</li><li>Tocca un nome per vedere media, turno migliore, piazzamenti e tutte le sue gare.</li></ol>
+        <ol class="tsteps"><li>Scegli l’<b>anno</b>.</li><li>Scegli <b>Box</b> o <b>Coppie</b>: restano sempre separati.</li><li>Tocca un nome per vedere media, turno migliore, piazzamenti e tutte le sue gare.</li></ol>
         <p>Il pescatore si riconosce dal nome: scrivilo sempre allo stesso modo, o sceglilo dall’anagrafica. Se in qualche gara è scritto in un altro modo, nella sua scheda tocca <b>Correggi o unisci il nome</b>: cambia in tutte le gare.</p>
-        <div class="tfigs"><figure class="tfig"><img src="tutorial/14.webp" alt="Pescatori" loading="lazy" width="640" height="1315"></figure></div></details>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/14.webp" alt="Statistiche" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>11 · Cambiare la gara in corso</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal menù, <b>Impostazioni</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
@@ -862,7 +858,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg"><summary><span>Turni e pesci mancanti</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Contano solo i <b>turni completi</b>: ogni concorrente deve avere un numero di pesci, anche 0. Se ne manca uno l’app lo segnala e puoi segnare 0 o correggere.</p>
         <p>I turni si compilano <b>in ordine</b>, senza saltarne. Un numero molto diverso dagli altri viene evidenziato e controllato prima di archiviare la gara.</p></details>
-      <details class="rg"><summary><span>Calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg"><summary><span>Calendario gare</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal calendario dell’anno l’app tiene le <b>gare a round</b>: tutte quelle con box o coppie nel nome, tranne il box colpo.</p>
         <p>Una gara del calendario risulta <b>fatta</b> quando la chiudi e finisce in archivio. Risultano fatte anche le gare create a mano, se hanno la stessa data e lo stesso tipo.</p></details>
     </div>
@@ -1209,7 +1205,12 @@ function htmlPesc(pr){
   for(const p of pr){t+=`<tr><td>${p.pos}. ${esc(p.nome)}</td><td class="sq">${esc(p.team)}</td>`+p.turni.map(v=>`<td>${v===null?'·':v}</td>`).join('')+`<td class="t">${p.tot}</td></tr>`}
   return t+'</tbody>';
 }
-const leadPesc=pr=>pr[0]&&pr[0].tot>0?`Miglior pescatore: <b>${esc(pr[0].nome)}</b> (${esc(pr[0].team)}) con ${pr[0].tot} pesci.`:'Nessuna cattura inserita.';
+// miglior pescatore della gara: a pari catture tutti quelli a pari merito
+function migliori(pr){const top=pr.filter(p=>p.pos===1&&p.tot>0);if(!top.length)return null;
+  const un=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];
+  if(top.length===1)return {html:`Miglior pescatore: <b>${esc(top[0].nome)}</b> (${esc(top[0].team)}) con ${top[0].tot} pesci.`,txt:`Miglior pescatore: ${top[0].nome} (${top[0].team}) con ${top[0].tot} pesci.`};
+  return {html:`Migliori pescatori a pari merito, con ${top[0].tot} pesci: ${un(top.map(p=>`<b>${esc(p.nome)}</b> (${esc(p.team)})`))}.`,txt:`Migliori pescatori a pari merito, con ${top[0].tot} pesci: ${un(top.map(p=>`${p.nome} (${p.team})`))}.`}}
+const leadPesc=pr=>{const m=migliori(pr);return m?m.html:'Nessuna cattura inserita.'};
 function renderClass(){
   const {r,P}=totali(),g=giocati();
   $('classifica').innerHTML=htmlClass(r);
@@ -1276,7 +1277,7 @@ function renderHome(){
   const tv=top(vit);if(tv.length)h+=`<div class="stat"><h4>Vittorie</h4>`+tv.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
   let tt=[];for(const [k,t] of [['box','Trote nei box'],['coppia','Trote nelle coppie']]){const l=top(tro[k]).filter(x=>x[1]>0);tt=tt.concat(l);
     if(l.length)h+=`<div class="stat"><h4>${t}</h4>`+l.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>'}
-  if(tt.length)h+=`<button type="button" class="btn sm" data-go="pescatori" style="margin-top:6px"><svg class="i"><use href="#i-pesce"/></svg>Tutti i pescatori</button>`;
+  if(tt.length)h+=`<button type="button" class="btn sm" data-go="pescatori" style="margin-top:6px"><svg class="i"><use href="#i-pesce"/></svg>Tutte le statistiche</button>`;
   $('hStat').innerHTML=h;
 }
 $('hUltime').addEventListener('click',e=>{const li=e.target.closest('[data-open]');if(li)apri(li.dataset.open)});
@@ -1883,14 +1884,14 @@ function statPesc(anno,tipo){const P={};
     q.media=q.turni?q.trote/q.turni:0;q.best=q.gare.reduce((b,x)=>x.best>b.v?{v:x.best,g:x.gara}:b,{v:-1,g:''});q.pos=Math.min(...q.gare.map(x=>x.pos||99));q.vitt=q.gare.filter(x=>x.pos===1).length;return q});
   L.sort((a,b)=>b.trote-a.trote||b.media-a.media||a.nome.localeCompare(b.nome));L.forEach((q,i)=>{q.n=i>0&&q.trote===L[i-1].trote&&q.media===L[i-1].media?L[i-1].n:i+1});return L}
 function renderPesc(){const anni=[...new Set(Object.values(arch).map(annoG).filter(a=>/^20\d\d$/.test(a)))].sort();
-  if(pAnno===null||(pAnno&&!anni.includes(pAnno)))pAnno=anni[anni.length-1]||'';
-  $('pAnni').innerHTML=anni.length?[...anni.map(a=>[a,a]),['','Sempre']].map(([v,t])=>`<button type="button" class="btn sm${v===pAnno?' pri':''}" data-panno="${v}" aria-pressed="${v===pAnno}">${t}</button>`).join(''):'';
+  if(pAnno===null||!anni.includes(pAnno))pAnno=anni[anni.length-1]||'';
+  $('pAnni').innerHTML=anni.length?anni.map(a=>[a,a]).map(([v,t])=>`<button type="button" class="btn sm${v===pAnno?' pri':''}" data-panno="${v}" aria-pressed="${v===pAnno}">${t}</button>`).join(''):'';
   // box e coppie restano separati: se nel tipo scelto non c'è niente si passa all'altro
   let L=statPesc(pAnno,pTipo);const altro=pTipo==='box'?'coppia':'box',La=statPesc(pAnno,altro);if(!L.length&&La.length){pTipo=altro;L=La}
   const ng=new Set(L.flatMap(q=>q.gare.map(x=>x.id))).size,nb=pTipo==='box'?L:statPesc(pAnno,'box'),nc=pTipo==='coppia'?L:statPesc(pAnno,'coppia');
   $('pTipi').innerHTML=[['box','Box'],['coppia','Coppie']].map(([v,t])=>`<button type="button" class="btn sm${v===pTipo?' pri':''}" data-ptipo="${v}" aria-pressed="${v===pTipo}"${(v==='box'?nb:nc).length?'':' disabled'}>${t}</button>`).join('');
   $('pTipi').hidden=!anni.length;
-  $('hP').textContent=(pAnno?'Pescatori '+pAnno:'Pescatori')+(L.length?' · '+(pTipo==='box'?'Box':'Coppie'):'');
+  $('hP').textContent=(pAnno?'Statistiche '+pAnno:'Statistiche')+(L.length?' · '+(pTipo==='box'?'Box':'Coppie'):'');
   $('pNota').textContent=L.length?`${L.length} ${L.length===1?'pescatore':'pescatori'} in ${ng===1?'1 gara':ng+' gare'} ${pTipo==='box'?'box':'a coppie'} dell\u2019archivio${pAnno?'':', in tutte le stagioni'}. Box e coppie sono tenuti separati. Contano i pescatori con il nome e solo i turni completi. Tocca un nome per vedere le sue gare.`
     :'Qui compaiono i pescatori con il nome nei box e nelle coppie, quando le loro gare sono in archivio: trote, turni, media e piazzamenti, stagione per stagione.';
   $('pCard').hidden=!L.length;
@@ -1947,12 +1948,12 @@ function renderHomeCal(live){const el=$('hCal');
   if(live&&!live.chiusa){el.hidden=true;return}
   const p=prossima(),anno=String(new Date().getFullYear());
   if(!p){if(Object.keys(CALS).some(a=>a>=anno)){el.hidden=true;return}
-    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario</div><p class="note" style="margin:4px 0 0">Carica il calendario dell'anno: l'app riconosce le gare a round e te le propone qui, una alla volta.</p>
+    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario gare</div><p class="note" style="margin:4px 0 0">Carica il calendario dell'anno: l'app riconosce le gare a round e te le propone qui, una alla volta.</p>
       <div class="acts"><button class="btn" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Carica il calendario</button></div>`;return}
   el.hidden=false;
   el.innerHTML=`<div class="hlab">Prossima gara a round</div><div class="arow">${dbox(p.d)}<div><div class="hgname">${esc(p.nome)}</div>
     <div class="hgmeta">${esc([quando(p.d)+(giorniA(p.d)>=7?' · '+fdataL(p.d):''),p.l,p.o?'org. '+p.o:''].filter(Boolean).join(' · '))}</div></div></div>
-    <div class="acts"><button class="btn pri" data-prep="${esc(p.id)}">Prepara la gara</button><button class="btn" data-go="calendario">Calendario</button></div>`}
+    <div class="acts"><button class="btn pri" data-prep="${esc(p.id)}">Prepara la gara</button><button class="btn" data-go="calendario">Calendario gare</button></div>`}
 // "Prepara la gara": Nuova gara già compilata con nome, data e tipo; i concorrenti restano quelli dell'ultima gara
 function prepara(id){const g=calTutte().find(x=>x.id===id);if(!g)return;const live=view?liveS:S;
   if(!nv)nv={nome:'',data:oggi(),turni:live.turni,tipo:'box',conc:live.conc.map(c=>({nome:c.nome,membri:(c.membri||[]).map(m=>m.nome)}))};
@@ -1970,7 +1971,7 @@ function renderCal(){const anni=Object.keys(CALS).sort(),qa=String(new Date().ge
   if(!calAnno||!CALS[calAnno])calAnno=anni.includes(qa)?qa:(anni.find(a=>a>qa)||anni[anni.length-1]||null);
   $('calAnni').innerHTML=anni.length>1?anni.map(a=>`<button type="button" class="btn sm${a===calAnno?' pri':''}" data-canno="${a}" aria-pressed="${a===calAnno}">${a}</button>`).join(''):'';
   const C=calAnno?CALS[calAnno]:null,L=C?C.gare.filter(g=>g.on).sort((a,b)=>a.d.localeCompare(b.d)):[];
-  $('hC').textContent=C?'Calendario '+calAnno:'Calendario';
+  $('hC').textContent=C?'Calendario gare '+calAnno:'Calendario gare';
   $('calNota').textContent=C?`${L.length} ${L.length===1?'gara':'gare'} a round${C.file?' da «'+C.file+'»':''}, caricato il ${fdata(C.caricato)}. Ogni anno carica il calendario nuovo: quelli vecchi restano qui.`
     :'A inizio anno carica qui il calendario delle gare, in PDF o in Excel. L\u2019app riconosce da sola le gare a round, cioè quelle box e a coppie (il box colpo no), e te le propone una alla volta in Pagina principale.';
   $('calCarica').textContent=C?'Carica un altro calendario':'Carica il calendario';$('calScegli').hidden=!C;
@@ -2047,7 +2048,7 @@ $('ovX').onclick=closeAsk;$('ovSi').onclick=()=>{const f=okFn;closeAsk();f&&f()}
 $('btnCopia').onclick=async()=>{
   const {r}=totali(),g=giocati();
   let txt=`${S.nome||'Gara a round'} – classifica dopo ${g} ${g===1?'turno':'turni'}\n`+r.map(x=>`${x.pos}° ${x.nome} – ${fmt(x.p)} penalità, ${x.f} pesci`).join('\n');
-  if(conMembri()){const b=pescatori()[0];if(b&&b.tot>0)txt+=`\n\nMiglior pescatore: ${b.nome} (${b.team}) con ${b.tot} pesci`}
+  if(conMembri()){const m=migliori(pescatori());if(m)txt+=`\n\n${m.txt.replace(/\.$/,'')}`}
   txt+=`\n\n${SOC.nome} · Gara a Round`;
   const ta=$('copia');ta.value=txt;
   try{if(window.AndroidBridge&&AndroidBridge.copy){if(AndroidBridge.copy(txt)!=='ok')throw 0}else await navigator.clipboard.writeText(txt);
@@ -2129,7 +2130,7 @@ function makePdf(jsPDF){
       D.setFontSize(S.turni>14?6.8:7.8);D.setTextColor(...oliva);D.text(fmt(raw.pen)+'°',x+w/2,y+h-1.5,{align:'center'})}}));
   if(conMembri()){
     const pr=pescatori();
-    sezione('Catture per pescatore',pr[0]&&pr[0].tot>0?clean(`Miglior pescatore: ${pr[0].nome} (${pr[0].team}) con ${pr[0].tot} pesci.`):'Nessuna cattura inserita.',D=>({theme:'grid',
+    sezione('Catture per pescatore',migliori(pr)?clean(migliori(pr).txt):'Nessuna cattura inserita.',D=>({theme:'grid',
       head:[['Pescatore','Concorrente',...Array.from({length:S.turni},(_,t)=>'T'+(t+1)),'Tot.']],
       body:pr.map(p=>[`${p.pos}. ${clean(p.nome)}`,clean(p.team),...p.turni.map(v=>v===null?'-':String(v)),String(p.tot)]),
       styles:Object.assign({fontSize:pr.length>20?6.8:(S.turni>14?7:8.5),halign:'center',valign:'middle',cellPadding:pr.length>20?.9:1.6},stile),
@@ -2233,7 +2234,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.33',APP_DATA='2026-12-27';
+const APP_VER='2.33.01',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -2244,7 +2245,7 @@ function renderInfo(){
     ['Salvataggio',app?'Dati salvati su questo telefono':$('sync').textContent],
     ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
     ['Gare in archivio',String(n)],
-    ['Calendario',calRiassunto()],
+    ['Calendario gare',calRiassunto()],
     ['Anagrafica',ANAG.nomi.length?(ANAG.nomi.length===1?'1 nome':ANAG.nomi.length+' nomi'):'Non caricata'],
     ...(window.AndroidBridge&&AndroidBridge.copiaSalva?[['Copia di sicurezza','Attiva, nella memoria del telefono']]:[]),
     ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
