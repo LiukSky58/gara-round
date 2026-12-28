@@ -774,7 +774,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     </div>
     <div class="card" id="aFixCard" hidden>
       <h2 style="margin-bottom:6px">Nomi delle gare da collegare</h2>
-      <p class="note" style="margin-top:0">Questi pescatori sono nelle gare ma non nell’anagrafica: scritti in un altro modo, o mancanti. Tocca un nome e scegli quello giusto: lo cambio in tutte le gare e le Statistiche tornano giuste.</p>
+      <p class="note" style="margin-top:0">Questi pescatori sono nelle gare ma non nell’anagrafica: scritti in un altro modo, o mancanti. Tocca un nome e scegli quello corretto: verrà aggiornato in tutte le gare e nelle Statistiche.</p>
       <div class="opts" id="aFix"></div>
     </div>
   </section>
@@ -879,7 +879,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <ol class="tsteps"><li>Tocca la casella: si apre la <b>tendina</b> con i nomi.</li><li>Scrivi qualche lettera, del cognome o del nome: in cima trovi le <b>corrispondenze migliori</b>, anche con un errore di battitura. Tocca il nome, oppure premi Invio per il primo.</li><li>Un nome che non è nell’elenco resta in <b>arancione</b>: puoi tenerlo così o aggiungerlo all’anagrafica, dalla tendina o quando inizi la gara.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/16.webp" alt="Pagina Anagrafica" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/17.webp" alt="Tendina dei nomi" loading="lazy" width="640" height="1315"></figure></div>
         <p>Se nelle gare già fatte un pescatore è scritto in un altro modo (ad esempio BERTI invece di BERTI MARCO), le Statistiche lo contano come due persone. Per sistemarlo:</p>
-        <ol class="tsteps"><li>In fondo alla pagina Anagrafica, in <b>Nomi delle gare da collegare</b>, tocca il nome: sotto vedi in quante gare è e il nome dell’elenco che gli somiglia di più.</li><li>Tocca il <b>nome giusto</b>: lo cambio in tutte le gare dell’archivio e in quella in corso. Nelle gare dove ci sono già tutti e due non lo cambio, così nessuno viene contato due volte.</li><li>Se non c’è tra i suggerimenti, <b>cercalo</b>. Se invece il nome va bene così, aggiungilo all’anagrafica.</li></ol>
+        <ol class="tsteps"><li>In fondo alla pagina Anagrafica, in <b>Nomi delle gare da collegare</b>, tocca il nome: sotto vedi in quante gare è e il nome dell’elenco che gli somiglia di più.</li><li>Tocca il <b>nome giusto</b>: viene aggiornato in tutte le gare dell’archivio e in quella in corso. Nelle gare dove ci sono già tutti e due non viene modificato, così nessuno è contato due volte.</li><li>Se non c’è tra i suggerimenti, <b>cercalo</b>. Se invece il nome va bene così, aggiungilo all’anagrafica.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/18.webp" alt="Nomi delle gare da collegare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/19.webp" alt="Correggere un nome" loading="lazy" width="640" height="1315"></figure></div>
         <p>Si può fare anche senza anagrafica: nella pagina Statistiche tocca un pescatore e poi <b>Correggi o unisci il nome</b>.</p></details>
       <details class="rg tut"><summary><span>5 · Iniziare una gara</span><svg class="i"><use href="#i-next"/></svg></summary>
@@ -892,7 +892,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <ol class="tsteps"><li>I <b>turni</b>: il pallino indica quelli completi. I turni si compilano in ordine.</li><li>Scrivi il numero di pesci o usa <b>−</b> e <b>+</b>. A destra compare la penalità del turno.</li><li>Per chi ha i pescatori tocca il nome: si apre la tendina e segni le catture di ognuno, il totale si somma da solo.</li><li>La <b>classifica</b>, con le penalità totali.</li><li>La freccia passa al <b>turno successivo</b>.</li></ol>
         <p>Tutto si salva da solo mentre scrivi. Se chiudi l’app o il telefono si spegne, alla riapertura ritrovi la gara al turno da completare.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/07.webp" alt="Turni e classifica" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>7 · Pesci mancanti e numeri strani</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>7 · Pesci mancanti e numeri anomali</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Ogni concorrente deve avere un numero in ogni turno, anche 0. Se passi al turno dopo e manca qualcosa, l’app te lo dice.</p>
         <ol class="tsteps"><li><b>Segna 0</b>: mette 0 nelle caselle vuote e va avanti.</li><li><b>Correggi</b>: resti nel turno per scrivere il numero giusto.</li></ol>
         <p>Un numero molto diverso dagli altri viene colorato in giallo e prima di archiviare la gara l’app ti chiede di controllarlo.</p>
@@ -1078,7 +1078,7 @@ function elencoMancanti(l){
     return `Turno ${+t+1}: `+sq.map(g=>!g.m.length?g.c.nome:g.m.length===g.c.membri.length?`${g.c.nome} (tutti i pescatori)`:`${g.c.nome} (${g.m.join(', ')})`).join(', ')});
   return (righe.length>6?righe.slice(0,6).concat(`…e altri ${righe.length-6} turni`):righe).join('\n');
 }
-const msgMancanti=l=>`Non hai segnato i pesci di:\n${elencoMancanti(l)}\n\nSe non hanno preso niente segno 0, altrimenti correggi.`;
+const msgMancanti=l=>`Pesci non inseriti per:\n${elencoMancanti(l)}\n\nSe non hanno catturato nulla verrà inserito 0, altrimenti correggi.`;
 const msgSospetti=l=>`Questi numeri sembrano molto diversi dagli altri:\n${elenco(l,x=>`${x.lab} ${x.v} pesci`)}\n\nSono giusti?`;
 // cambio turno: andando avanti controlla che i turni già iniziati siano completi
 // primo turno prima di "n" non ancora completo (-1 se sono tutti completi)
@@ -1101,7 +1101,7 @@ async function verificaGara(){
   const mm=mancanti(S.turni-1,true);
   if(mm.length){if(!(await askP(msgMancanti(mm),{titolo:'Mancano dei pesci',ok:'Segna 0',no:'Correggi'}))){vaiA(mm[0]);return false}segnaZero(mm)}
   const ss=sospetti();
-  if(ss.length&&!(await askP(msgSospetti(ss),{titolo:'Controlla questi numeri',ok:'Sono giusti',no:'Controlla'}))){vaiA(ss[0]);return false}
+  if(ss.length&&!(await askP(msgSospetti(ss),{titolo:'Controlla questi numeri',ok:'Sono corretti',no:'Controlla'}))){vaiA(ss[0]);return false}
   return true;
 }
 const hasData=st=>[st.pesci,st.catture].some(o=>Object.values(o||{}).some(t=>t&&Object.keys(t).length));
@@ -1329,7 +1329,7 @@ function renderHome(){
   const live=view?liveS:S;
   renderHomeCal(live);renderHomeBk();
   if(!live||live.chiusa){
-    $('hGara').innerHTML=`<div class="hlab">Nessuna gara in corso</div><p class="note" style="margin:4px 0 0">L'app è pronta: quando sei al campo gara inizia una nuova gara.</p>
+    $('hGara').innerHTML=`<div class="hlab">Nessuna gara in corso</div><p class="note" style="margin:4px 0 0">Per iniziare tocca Nuova gara.</p>
       <div class="acts"><button class="btn pri" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button></div>`;
   }else{
     const {r}=conGara(live,totali),g=conGara(live,giocati),L=r[0];
@@ -1439,7 +1439,7 @@ $('sConc').addEventListener('click',e=>{
   ask(`Togliere ${c.nome||'questo concorrente'} dalla gara? Spariscono anche i suoi pesci.`,()=>{S.conc.splice(+b.dataset.rm,1);
     for(const t in S.pesci)delete S.pesci[t][c.id];for(const t in S.catture)for(const m of c.membri||[])delete S.catture[t][m.id];save();all()},{titolo:'Togliere il concorrente?',ok:'Togli',warn:true})});
 $('addC').onclick=()=>{
-  if(hasData(S)){ask('La gara è già iniziata: il nuovo concorrente deve avere i pesci di tutti i turni già giocati. Prima di passare al turno successivo ti chiederò di inserirli.',aggiungiConc,{titolo:'Aggiungere un concorrente?',ok:'Aggiungi'});return}
+  if(hasData(S)){ask('La gara è già iniziata: il nuovo concorrente deve avere i pesci di tutti i turni già giocati. Verranno richiesti prima di passare al turno successivo.',aggiungiConc,{titolo:'Aggiungere un concorrente?',ok:'Aggiungi'});return}
   aggiungiConc()};
 const norm=x=>String(x||'').trim().toUpperCase();
 function doppio(nm,i){nm=norm(nm);return !!nm&&S.conc.some((c,j)=>j!==i&&norm(c.nome)===nm)}
@@ -1447,7 +1447,7 @@ function doppio(nm,i){nm=norm(nm);return !!nm&&S.conc.some((c,j)=>j!==i&&norm(c.
 $('sConc').addEventListener('focusin',e=>{if(e.target.dataset.ci!==undefined)e.target.dataset.old=S.conc[+e.target.dataset.ci].nome});
 $('sConc').addEventListener('change',e=>{const t=e.target;if(t.dataset.ci===undefined)return;const i=+t.dataset.ci;
   if(doppio(S.conc[i].nome,i)){S.conc[i].nome=t.dataset.old||'';t.value=S.conc[i].nome;t.classList.remove('err');save();renderRighe();renderClass();
-    toast('C\u2019è già un concorrente con questo nome: ho rimesso quello di prima.')}});
+    toast('Nome già usato da un altro concorrente: ripristinato il precedente.')}});
 function aggiungiConc(){let n=1;while(S.conc.some(c=>c.id==='c'+n))n++;S.conc.push({id:'c'+n,nome:'CONCORRENTE '+(S.conc.length+1),membri:[]});adatta(S);save();all();document.querySelector(`#sConc input[data-ci="${S.conc.length-1}"]`)?.select()}
 
 // ---- Anagrafica: elenco facoltativo dei nomi dei pescatori, per sceglierli invece di scriverli ----
@@ -1668,7 +1668,7 @@ function nomiJson(j){
   giro(j,0);return out}
 async function leggiAnag(f){const b=await f.arrayBuffer(),u=new Uint8Array(b),h=String.fromCharCode(...u.slice(0,12));
   if((u[0]===0xFF&&u[1]===0xD8)||h.startsWith('\x89PNG')||h.slice(4,8)==='ftyp'||h.startsWith('GIF8')||(h.startsWith('RIFF')&&h.slice(8,12)==='WEBP')||h.startsWith('BM'))
-    throw Error('Dalle foto non riesco a leggere i nomi: serve un file con il testo (Excel, Word, PDF, CSV, testo…).');
+    throw Error('Le immagini non sono supportate: usa un file di testo (Excel, Word, PDF, CSV…).');
   if(u[0]===0x50&&u[1]===0x4B){if(!window.fflate)await script('lib/fflate.js');const dentro=[];try{fflate.unzipSync(u,{filter:x=>{dentro.push(x.name);return false}})}catch(x){throw Error('Il file sembra danneggiato.')}
     const uno=nome=>dec8(fflate.unzipSync(u,{filter:x=>x.name===nome})[nome]);
     if(dentro.includes('xl/workbook.xml'))return daRighe(apriXlsx(b));
@@ -1678,8 +1678,8 @@ async function leggiAnag(f){const b=await f.arrayBuffer(),u=new Uint8Array(b),h=
   if(u[0]===0xD0&&u[1]===0xCF&&u[2]===0x11&&u[3]===0xE0){let c;try{c=cfb(u)}catch(x){throw Error('Il file sembra danneggiato.')}
     const wb=c.stream('Workbook')||c.stream('Book');if(wb)return daRighe(righeXls(wb));
     const d=testoDoc(c);if(d!=null)return daRighe([righeTesto(d)]);
-    throw Error('Non riesco a leggere questo file di Office: salvalo come .xlsx o .docx e riprova.')}
-  if(h.startsWith('%PDF')){let r;try{r=await righePdf(b)}catch(x){throw Error('Non riesco ad aprire questo PDF.')}const n=daRighe([r]);if(!n.length&&!r.length)throw Error('Il PDF non contiene testo (forse è una scansione): serve un PDF con il testo, o un altro file.');return n}
+    throw Error('File di Office non leggibile: salvalo come .xlsx o .docx e riprova.')}
+  if(h.startsWith('%PDF')){let r;try{r=await righePdf(b)}catch(x){throw Error('PDF non leggibile.')}const n=daRighe([r]);if(!n.length&&!r.length)throw Error('Il PDF non contiene testo (forse è una scansione): serve un PDF con il testo, o un altro file.');return n}
   let t=u[0]===0xFF&&u[1]===0xFE?new TextDecoder('utf-16le').decode(b):u[0]===0xFE&&u[1]===0xFF?new TextDecoder('utf-16be').decode(b):dec8(u);if(t.includes('\uFFFD'))t=dec1252(u);t=t.replace(/^\uFEFF/,'');
   if(/^\s*\{\\rtf/.test(t))return daRighe([righeTesto(testoRtf(t))]);
   if(/^\s*[\[{]/.test(t)){let j;try{j=JSON.parse(t)}catch(x){}if(j!==undefined)return nomiJson(j).map(pulisciN).filter(Boolean)}
@@ -1691,11 +1691,11 @@ let aImp=null;
 $('aFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const m=$('aMsg');m.textContent='Leggo il file…';
   let nomi;try{nomi=await leggiAnag(f)}catch(x){m.textContent=x&&/^(Non |Il |Serve|Dalle|Questo)/.test(x.message||'')?x.message:'Non sono riuscito a leggere il file.';return}
   const visti=new Set(),un=[];for(const n of nomi){const k=chiaveA(n);if(!k||visti.has(k))continue;visti.add(k);un.push(n)}
-  if(!un.length){m.textContent='Nel file non ho trovato nomi. Serve un elenco con cognome e nome, ad esempio una colonna «Cognome e nome» o un nome per riga.';return}
+  if(!un.length){m.textContent='Nessun nome trovato nel file. Serve un elenco con cognome e nome, ad esempio una colonna «Cognome e nome» o un nome per riga.';return}
   m.textContent='';aImp={un,file:f.name};
   const es=un.slice(0,3).join(', ')+(un.length>3?'…':''),nuovi=un.filter(n=>!inAnag(n)).length;
-  if(!ANAG.nomi.length){ask(`Nel file ho trovato ${un.length===1?'1 nome':un.length+' nomi'}: ${es}${un.length>3?'':'.'} ${un.length===1?'Lo metto':'Li metto'} nell’anagrafica?`,()=>impA('sost'),{titolo:'Caricare l’anagrafica?',ok:'Carica'});return}
-  openSheet('Anagrafica dal file',`<p class="note" style="margin:0 0 12px">Nel file <b>${esc(f.name)}</b> ho trovato ${un.length===1?'1 nome':un.length+' nomi'} (${esc(es)}). ${nuovi?(nuovi===1?'1 non è':nuovi+' non sono')+' ancora nell’anagrafica.':'Sono già tutti nell’anagrafica.'}</p>
+  if(!ANAG.nomi.length){ask(`Nomi trovati nel file: ${un.length} (${es}). ${un.length===1?'Caricarlo':'Caricarli'} nell’anagrafica?`,()=>impA('sost'),{titolo:'Caricare l’anagrafica?',ok:'Carica'});return}
+  openSheet('Anagrafica dal file',`<p class="note" style="margin:0 0 12px">Nomi trovati nel file <b>${esc(f.name)}</b>: ${un.length} (${esc(es)}). ${nuovi?(nuovi===1?'1 non è':nuovi+' non sono')+' ancora nell’anagrafica.':'Sono già tutti nell’anagrafica.'}</p>
     <div class="acts">${nuovi?`<button type="button" class="btn pri" data-aimp="agg">Aggiungi ${nuovi===1?'il nuovo':'i '+nuovi+' nuovi'}</button>`:''}<button type="button" class="btn" data-aimp="sost">Sostituisci l’elenco</button></div>
     <p class="note">Sostituendo l’elenco, le gare già fatte restano come sono.</p>`)};
 function impA(modo){if(!aImp)return;const {un,file}=aImp;aImp=null;let k;
@@ -1704,7 +1704,7 @@ function impA(modo){if(!aImp)return;const {un,file}=aImp;aImp=null;let k;
   renderAnag()}
 function renderAnag(){const n=ANAG.nomi.length;$('dAnag').textContent=n||'';
   $('aNota').innerHTML=n?`${n===1?'1 nome':n+' nomi'}${ANAG.file?' · dal file '+esc(ANAG.file):''}${ANAG.data?' · aggiornata il '+fdata(ANAG.data):''}. Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni gara, si apre la tendina con i nomi dell’elenco.`
-    :'Facoltativa. Carica l’elenco dei soci da un file (Excel, Word, PDF, LibreOffice, CSV, testo, rubrica dei contatti, backup di Gestione Gare o di Gara a Round) oppure aggiungi i nomi a mano. Quando scrivi un pescatore l’app ti propone i nomi dell’elenco, così sono sempre scritti uguali. Senza anagrafica i nomi si scrivono a mano come sempre.';
+    :'Facoltativa. Carica l’elenco dei soci da un file (Excel, Word, PDF, LibreOffice, CSV, testo, rubrica dei contatti, backup di Gestione Gare o di Gara a Round) oppure aggiungi i nomi a mano. Mentre scrivi un pescatore vengono proposti i nomi dell’elenco, sempre scritti allo stesso modo. Senza anagrafica i nomi si scrivono a mano come sempre.';
   $('aCarica').textContent='Carica un file';$('aCard').hidden=!n;
   const q=$('aQ').value.trim(),L=q?cercaA(q,null):ANAG.nomi;let l0='';
   $('aList').innerHTML=L.length?L.map(x=>{let h='';if(!q){const l=(chiaveA(x)[0]||'#');if(l!==l0){l0=l;h=`<li class="let">${esc(l)}</li>`}}
@@ -1731,7 +1731,7 @@ $('shB').addEventListener('click',e=>{
   ANAG.nomi=ANAG.nomi.map(x=>x===old?n:x);saveAnag();closeSheet();renderAnag()});
 $('shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aNew'){e.preventDefault();aggiungiNuovo()}
   if(e.key==='Enter'&&e.target.id==='aEd'){e.preventDefault();$('shB').querySelector('[data-aed="ok"]').click()}});
-$('aSvuota').onclick=()=>ask(`Tolgo tutti i ${ANAG.nomi.length} nomi dall’anagrafica? Le gare già fatte restano come sono, e i nomi si potranno di nuovo scrivere a mano.`,()=>{ANAG={nomi:[],file:'',data:''};saveAnag();$('aQ').value='';renderAnag();toast('Anagrafica svuotata.')},{titolo:'Svuotare l’anagrafica?',ok:'Svuota',warn:true});
+$('aSvuota').onclick=()=>ask(`Eliminare tutti i ${ANAG.nomi.length} nomi dall’anagrafica? Le gare già fatte restano come sono, e i nomi si potranno di nuovo scrivere a mano.`,()=>{ANAG={nomi:[],file:'',data:''};saveAnag();$('aQ').value='';renderAnag();toast('Anagrafica svuotata.')},{titolo:'Svuotare l’anagrafica?',ok:'Svuota',warn:true});
 $('dAnag').textContent=ANAG.nomi.length||'';
 // ---- Nomi delle gare: collegare un nome scritto in un altro modo a quello giusto, in tutte le gare ----
 // tutti i pescatori con il nome nelle gare dell'archivio e in quella in corso
@@ -1753,12 +1753,12 @@ function simili(old,fonte){const q=chiaveA(old),qt=q.split(' ').filter(Boolean),
 function apriCollega(old){colDa=old;const M=nomiGare(),x=M.get(chiaveA(old)),usa=!!ANAG.nomi.length;
   const fonte=usa?ANAG.nomi:[...M.values()].map(y=>y.nome),sim=simili(old,fonte);
   const inf=n=>{const y=M.get(chiaveA(n));return y?quanteG(y):usa?'nell’anagrafica':''};
-  openSheet('Correggi '+old,`<p class="note" style="margin:0 0 10px"><b>${esc(old)}</b> è in ${esc(x?quanteG(x):'nessuna gara')}. Scegli il nome giusto: lo cambio in tutte le gare.</p>
+  openSheet('Correggi '+old,`<p class="note" style="margin:0 0 10px"><b>${esc(old)}</b> è in ${esc(x?quanteG(x):'nessuna gara')}. Scegli il nome corretto: verrà aggiornato in tutte le gare.</p>
     ${sim.length?`<h4 class="sgh">Forse è</h4><div class="opts">${sim.map(n=>`<button type="button" class="opt rv" data-col="${esc(n)}"><span class="rvt"><b>${evid(n,old)}</b><small>${esc(inf(n))}</small></span></button>`).join('')}</div>`:''}
     <h4 class="sgh">${usa?'Cerca nell’anagrafica':'Oppure scrivi il nome giusto'}</h4>
     <input class="f up" id="colQ" autocomplete="off" maxlength="60" placeholder="Cognome e nome" aria-label="Nome giusto" enterkeyhint="search">
     <div class="opts" id="colL"></div>
-    ${usa&&!inAnag(old)?`<div class="acts"><button type="button" class="btn" data-coladd>Va bene così: aggiungi «${esc(old)}» all’anagrafica</button></div>`:''}`)}
+    ${usa&&!inAnag(old)?`<div class="acts"><button type="button" class="btn" data-coladd>Aggiungi «${esc(old)}» all’anagrafica</button></div>`:''}`)}
 function renderColL(){const i=$('colQ');if(!i)return;const q=i.value.trim(),M=nomiGare(),usa=!!ANAG.nomi.length,fonte=usa?ANAG.nomi:[...M.values()].map(y=>y.nome);
   const L=q?cercaA(q,new Set([chiaveA(colDa)]),8,fonte).filter(n=>chiaveA(n)!==chiaveA(colDa)):[];
   const nuovo=q&&!usa&&!L.some(n=>chiaveA(n)===chiaveA(q))&&chiaveA(q)!==chiaveA(colDa);
@@ -1776,10 +1776,10 @@ async function rinominaPesc(da,a){const kd=chiaveA(da),ka=chiaveA(a);let n=0,sal
 async function collega(a){const da=colDa;if(!da||!a)return;
   const x=nomiGare().get(chiaveA(da)),q=x?x.gare.size:0;
   closeSheet();
-  if(!(await askP(`Cambio ${da} in ${a} in ${q===1?'1 gara':q+' gare'}? Le trote e i turni restano gli stessi.`,{titolo:'Correggere il nome?',ok:'Cambia',no:'Annulla'}))){apriCollega(da);return}
+  if(!(await askP(`Sostituire ${da} con ${a} in ${q===1?'1 gara':q+' gare'}? Le trote e i turni restano gli stessi.`,{titolo:'Correggere il nome?',ok:'Cambia',no:'Annulla'}))){apriCollega(da);return}
   const {n,salt}=await rinominaPesc(da,a);if(ANAG.nomi.length&&!inAnag(a))aggiungiA([a]);
   closeSheet();renderArch();if(scr==='pescatori')renderPesc();if(scr==='anagrafica')renderAnag();
-  toast(`Fatto: ${da} ora è ${a}${n?' in '+(n===1?'1 gara':n+' gare'):''}.`+(salt?` In ${salt===1?'1 gara':salt+' gare'} c’erano già tutti e due: lì non l’ho cambiato.`:''))}
+  toast(`${da} sostituito con ${a}${n?' in '+(n===1?'1 gara':n+' gare'):''}.`+(salt?` In ${salt===1?'1 gara':salt+' gare'} c’erano già tutti e due: in quelle gare il nome non è stato modificato.`:''))}
 $('aFix').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(b)apriCollega(b.dataset.fix)});
 $('shB').addEventListener('click',e=>{const c=e.target.closest('[data-col]');if(c){collega(c.dataset.col);return}
   if(e.target.closest('[data-coladd]')){const n=colDa;aggiungiA([n]);closeSheet();renderAnag();toast(`${n} è nell’anagrafica.`);return}
@@ -1819,7 +1819,7 @@ $('nVia').onclick=async()=>{
     for(const el of document.querySelectorAll('#nConc input[data-ni]'))el.classList.toggle('err',dop.includes(norm(el.value)));return}
   const fuori=ANAG.nomi.length&&NM[nv.tipo]?[...new Set(sq.flatMap(c=>c.membri).filter(m=>m&&!inAnag(m)))]:[];
   if(fuori.length){const u=fuori.length===1;
-    const agg=await askP(`${u?'Questo nome non è':'Questi nomi non sono'} nell’anagrafica: ${fuori.join(', ')}. ${u?'Lo aggiungo':'Li aggiungo'} all’elenco, così la prossima volta ${u?'lo trovi già pronto':'li trovi già pronti'}? Se è un errore di battitura chiudi con la X e correggi.`,{titolo:u?'Nome nuovo':'Nomi nuovi',ok:'Aggiungi e inizia',no:'Inizia così'});
+    const agg=await askP(`${u?'Nome non presente':'Nomi non presenti'} nell’anagrafica: ${fuori.join(', ')}. ${u?'Aggiungerlo':'Aggiungerli'}? Se è un errore di battitura chiudi con la X e correggi.`,{titolo:u?'Nome nuovo':'Nomi nuovi',ok:'Aggiungi e inizia',no:'Inizia così'});
     if(agg)aggiungiA(fuori)}
   if(!S.chiusa&&hasData(S)){
     if(!(await verificaGara()))return;
@@ -1827,7 +1827,7 @@ $('nVia').onclick=async()=>{
   S={...def(),tipo:nv.tipo,nome:nv.nome.trim()||('GARA DEL '+fdata(nv.data).toUpperCase()),data:nv.data,turni:nv.turni,...(nv.calId?{calId:nv.calId}:{}),
     conc:sq.map((c,i)=>({id:'c'+(i+1),nome:c.nome,membri:(NM[nv.tipo]&&c.membri.some(Boolean)?c.membri:[]).map((m,k)=>({id:`c${i+1}m${k+1}`,nome:m}))}))};
   adatta(S);cur=0;exp=undefined;nv=null;save();all();renderArch();go('gara');
-  toast(`"${S.nome}" è pronta: si parte!`);
+  toast(`Gara «${S.nome}» iniziata.`);
 };
 
 // ---- Archivio ----
@@ -1935,16 +1935,16 @@ $('bkImp').onchange=async e=>{
   const nn=nuove.length,na=agg.length,parti=[];if(nn)parti.push(nn===1?'1 gara nuova':nn+' gare nuove');if(na)parti.push(na===1?'1 gara più aggiornata di quella che hai':na+' gare più aggiornate di quelle che hai');
   if(calN.length)parti.push('il calendario '+calN.join(' e '));
   if(anB.length)parti.push((anB.length===1?'1 nome':anB.length+' nomi')+' per l’anagrafica');
-  ask(`Nel backup ho trovato ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. ${fare.length?'Le metto in archivio?':'Li aggiungo?'} La gara in corso non viene toccata.`,async()=>{
+  ask(`Contenuto del backup: ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. ${fare.length?'Aggiungerle all’archivio?':'Aggiungerlo?'} La gara in corso non viene toccata.`,async()=>{
     calN.forEach(a=>{CALS[a]=pulisciCal(calB[a],a)});if(calN.length){saveCal();renderHome()}
     if(anB.length){const vuota=!ANAG.nomi.length;aggiungiA(anB);if(vuota){ANAG.file=String(b.anagrafica.file||'')||'backup';ANAG.data=String(b.anagrafica.data||'')||oggi();saveAnag()}if(scr==='anagrafica')renderAnag()}
     const fattoAltro=[calN.length?'calendario '+calN.join(' e ')+' aggiunto':'',anB.length?(anB.length===1?'1 nome aggiunto':anB.length+' nomi aggiunti')+' all’anagrafica':''].filter(Boolean).join(', ');
-    if(!fare.length){m.textContent=`Fatto: ${fattoAltro}.`;return}
+    if(!fare.length){m.textContent=`Importazione completata: ${fattoAltro}.`;return}
     let ok=0;
     for(const id of fare){const g=add[id],full=withMeta(Object.assign(strip(g),{archId:id}));if(g.savedAt)full.savedAt=String(g.savedAt);
       try{if(db)await db.collection('archivio').doc(id).set(full);arch[id]=full;ok++}catch(x){}}
     saveArchLocal();renderArch();
-    m.textContent=ok===fare.length?`Fatto: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio${fattoAltro?', '+fattoAltro:''}.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
+    m.textContent=ok===fare.length?`Importazione completata: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio${fattoAltro?', '+fattoAltro:''}.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
 };
 
 // ---- Pescatori: trote, turni e piazzamenti di chi ha il nome nei box e nelle coppie, gara per gara ----
@@ -1989,7 +1989,7 @@ function schedaPesc(k){const q=statPesc(pAnno,pTipo).find(x=>x.nome===k);if(!q)r
 function renderHomeBk(){const el=$('hBk');let ub=0,rim=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0;rim=+localStorage.getItem('gara-round-backup-dopo')||0}catch(e){}
   const n=Object.keys(arch).length,gb=ub?Math.floor((Date.now()-ub)/864e5):-1;
   if(!n||$('bkExp').hidden||(gb>=0&&gb<=30)||Date.now()<rim){el.hidden=true;return}
-  el.hidden=false;el.innerHTML=`<div class="hlab">Backup da fare</div><p class="note" style="margin:4px 0 0">${gb<0?'Non hai ancora fatto un backup':'L\u2019ultimo backup è di '+gb+' giorni fa'}: salvane uno con ${n===1?'la gara':'le '+n+' gare'} dell\u2019archivio${Object.keys(CALS).length?' e il calendario':''}, così non perdi niente se cambi o rompi il telefono.</p>
+  el.hidden=false;el.innerHTML=`<div class="hlab">Backup da fare</div><p class="note" style="margin:4px 0 0">${gb<0?'Non hai ancora fatto un backup':'L\u2019ultimo backup è di '+gb+' giorni fa'}: salvane uno con ${n===1?'la gara':'le '+n+' gare'} dell\u2019archivio${Object.keys(CALS).length?' e il calendario':''}, per non perdere i dati se cambi telefono o si guasta.</p>
     <div class="acts"><button type="button" class="btn pri" id="hBkSi"><svg class="i"><use href="#i-save"/></svg>Salva un backup</button><button type="button" class="btn" id="hBkNo">Più tardi</button></div>`;
   $('hBkSi').onclick=async()=>{await $('bkExp').onclick();renderHomeBk();if($('sheet').hidden&&$('bkMsg').textContent)toast($('bkMsg').textContent)};
   $('hBkNo').onclick=()=>{try{localStorage.setItem('gara-round-backup-dopo',String(Date.now()+7*864e5))}catch(e){}el.hidden=true;toast('Te lo ricordo tra una settimana.')}}
@@ -2025,7 +2025,7 @@ function renderHomeCal(live){const el=$('hCal');
   if(live&&!live.chiusa){el.hidden=true;return}
   const p=prossima(),anno=String(new Date().getFullYear());
   if(!p){if(Object.keys(CALS).some(a=>a>=anno)){el.hidden=true;return}
-    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario gare</div><p class="note" style="margin:4px 0 0">Carica il calendario dell'anno: l'app riconosce le gare a round e te le propone qui, una alla volta.</p>
+    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario gare</div><p class="note" style="margin:4px 0 0">Carica il calendario dell'anno: le gare a round vengono riconosciute e mostrate qui, una alla volta.</p>
       <div class="acts"><button class="btn" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Carica il calendario</button></div>`;return}
   el.hidden=false;
   el.innerHTML=`<div class="hlab">Prossima gara a round</div><div class="arow">${dbox(p.d)}<div><div class="hgname">${esc(p.nome)}</div>
@@ -2050,7 +2050,7 @@ function renderCal(){const anni=Object.keys(CALS).sort(),qa=String(new Date().ge
   const C=calAnno?CALS[calAnno]:null,L=C?C.gare.filter(g=>g.on).sort((a,b)=>a.d.localeCompare(b.d)):[];
   $('hC').textContent=C?'Calendario gare '+calAnno:'Calendario gare';
   $('calNota').textContent=C?`${L.length} ${L.length===1?'gara':'gare'} a round${C.file?' da «'+C.file+'»':''}, caricato il ${fdata(C.caricato)}. Ogni anno carica il calendario nuovo: quelli vecchi restano qui.`
-    :'A inizio anno carica qui il calendario delle gare, in PDF o in Excel. L\u2019app riconosce da sola le gare a round, cioè quelle box e a coppie (il box colpo no), e te le propone una alla volta in Pagina principale.';
+    :'A inizio anno carica qui il calendario delle gare, in PDF o in Excel. Le gare a round (box e a coppie, escluso il box colpo) vengono riconosciute e mostrate una alla volta in Pagina principale.';
   $('calCarica').textContent=C?'Carica un altro calendario':'Carica il calendario';$('calScegli').hidden=!C;
   const P=L.filter(g=>{const k=statoCal(g).k;return k==='corso'||k==='futura'}),A=L.filter(g=>!P.includes(g)).reverse();
   $('calCardP').hidden=!C;$('calListP').innerHTML=P.length?P.map(rigaCal).join(''):'<li><div class="ad">Nessuna gara a round ancora da fare.</div></li>';
@@ -2092,7 +2092,7 @@ $('calFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.targ
   let r;try{r=await leggiCal(f)}catch(x){m.textContent='Non sono riuscito a leggere il calendario. '+(x&&/^(Non |Il PDF|Serve)/.test(x.message||'')?x.message.replace(/([^.])$/,'$1.'):'Il file non sembra un calendario: riprova con il PDF o l\u2019Excel del calendario.');return}
   m.textContent='';const a=String(r.anno),visti=new Set();
   const gare=r.gare.filter(aRound).map(e=>{let id=a+':'+chiaveR(e);if(visti.has(id))id+=' '+e.d;visti.add(id);return{id,d:e.d,nome:nomeRound(e),tipo:tipoRound(e),l:e.l||'',o:e.o||'',n:e.n||'',on:true}});
-  if(!gare.length){m.textContent=`Ho letto ${r.gare.length} gare nel calendario ${a}, ma nessuna è box o a coppie.`;return}
+  if(!gare.length){m.textContent=`Calendario ${a}: ${r.gare.length} gare, nessuna box o a coppie.`;return}
   const prima=CALS[a];if(prima)gare.forEach(g=>{const v=prima.gare.find(x=>x.id===g.id);if(v&&!v.on)g.on=false});
   apriRev({a,gare,file:f.name,tot:r.gare.length,prima,giusto:r.giusto})};
 function apriRev(R){rev=R;const{a,gare,prima}=R;let diff='',warn='';
@@ -2101,7 +2101,7 @@ function apriRev(R){rev=R;const{a,gare,prima}=R;let diff='',warn='';
     const r=[];if(sp.length)r.push('<b>Spostate:</b> '+sp.map(g=>`${esc(g.nome)} dal ${fdata(prima.gare.find(y=>y.id===g.id).d)} al ${fdata(g.d)}`).join('; '));
     if(nu.length)r.push('<b>Nuove:</b> '+nu.map(g=>esc(g.nome)+' ('+fdata(g.d)+')').join('; '));if(to.length)r.push('<b>Tolte:</b> '+to.map(g=>esc(g.nome)).join('; '));
     diff=`<div class="rvdiff">${r.length?'Rispetto al calendario '+a+' che avevi: '+r.join('<br>'):'Il calendario '+a+' è uguale a quello che avevi già.'}</div>`}
-  const intro=R.file?`Nel calendario ${a} ho trovato ${R.tot} gare: ${gare.length} sono a round. Tocca una gara per toglierla o rimetterla.`:`Tocca una gara per toglierla o rimetterla tra quelle che l\u2019app ti propone.`;
+  const intro=R.file?`Calendario ${a}: ${R.tot} gare, di cui ${gare.length} a round. Tocca una gara per toglierla o rimetterla.`:`Tocca una gara per toglierla o rimetterla tra quelle proposte.`;
   openSheet(R.file?'Gare a round del '+a:'Scegli le gare del '+a,`<p class="note" style="margin:0 0 10px">${intro}</p>${warn}${diff}<div class="opts">${gare.map((g,i)=>`<button type="button" class="opt rv" data-rv="${i}" aria-pressed="${g.on}">${dbox(g.d)}<span class="rvt"><b>${esc(g.nome)}</b><small>${esc([fdata(g.d),g.l].filter(Boolean).join(' · '))}</small></span><svg class="i ck"><use href="#i-check"/></svg></button>`).join('')}</div>
     <div class="shacts"><button type="button" class="btn pri" data-rvok>${R.file?'Salva il calendario':'Salva'}</button></div>`,null)}
 $('calScegli').onclick=()=>{const C=CALS[calAnno];if(C)apriRev({a:calAnno,gare:clone(C.gare)})};
@@ -2313,7 +2313,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.06',APP_DATA='2026-12-28';
+const APP_VER='2.35.07',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
@@ -2366,7 +2366,7 @@ function renderPdfDir(){
   }else card.hidden=true;
 }
 window.__cartellaPdf=nome=>{renderPdfDir();if(nome)toast('I PDF verranno salvati in '+nome+'.');else if(nome===null)toast('Nessuna cartella scelta: resta quella di prima.')};
-$('sPdfScegli').onclick=()=>{try{AndroidBridge.scegliCartella()}catch(e){toast('Non riesco ad aprire la scelta della cartella.')}};
+$('sPdfScegli').onclick=()=>{try{AndroidBridge.scegliCartella()}catch(e){toast('Impossibile aprire la scelta della cartella.')}};
 $('sPdfStd').onclick=()=>{try{AndroidBridge.cartellaStandard()}catch(e){}renderPdfDir();toast('I PDF tornano nella cartella Download › Gara a Round.')};
 function renderSetApp(){renderBkDati();renderPdfDir()}
 // ---- Finestra "file salvato" (app Android): Apri / Condividi con la grafica dell'app ----
@@ -2410,7 +2410,7 @@ $('shB').addEventListener('click',async e=>{
 // ---- Avvio ----
 cur=turnoAttuale();all();renderArch();go(location.hash.slice(1)||'home');
 // app Android: dati ripresi dalla copia di sicurezza all'apertura
-if(window.__recuperati)setTimeout(()=>toast('Ho ripreso i dati dell’ultimo salvataggio dalla copia di sicurezza.'),700);
+if(window.__recuperati)setTimeout(()=>toast('Dati ripristinati dalla copia di sicurezza.'),700);
 
 (async()=>{try{const dl=await claude.use('downloads');if(dl){$('btnPdf').hidden=false;$('bkExp').hidden=false;renderArch()}}catch(e){}})();
 (async()=>{
