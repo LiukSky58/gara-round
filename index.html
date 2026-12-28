@@ -248,6 +248,16 @@ td.sq{text-align:left;color:var(--mute)}
 .stat h4{margin:0 0 4px;font:600 13px Carl,sans-serif;color:var(--mute)}
 .srow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15px}
 .srow b{font-family:Carl,sans-serif;font-size:19px}
+/* statistiche compatte in pagina principale */
+.hstatc .hsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.hstatc .hsh h3{margin:0}.hstatc #hStatN{color:var(--mute);font-size:14px}
+.hstatc .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px 12px}
+.hstatc .stat{margin:0;min-width:0}
+.hstatc .stat h4{margin:0 0 2px;font-size:12.5px}
+.hstatc .srow{padding:1px 0;font-size:13.5px;gap:6px;align-items:baseline}
+.hstatc .srow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hstatc .srow b{font-size:15px}
+.hstatc .btn.sm{margin-top:10px;min-height:36px}
 .idlenote{display:none}
 body.idle .idlenote{display:block}
 body.idle .run,body.idle #v-impgara .setgara{display:none}
@@ -665,7 +675,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="card" id="hGara"></div>
     <div class="cols">
       <div class="card"><div class="chead"><h3 style="margin:0">Ultime gare</h3><button class="btn sm" data-go="archivio">Archivio</button></div><ul class="arch" id="hUltime"></ul></div>
-      <div class="card"><h3>Statistiche</h3><div id="hStat"></div></div>
+      <div class="card hstatc"><div class="hsh"><h3>Statistiche</h3><span id="hStatN"></span></div><div id="hStat"></div></div>
     </div>
   </section>
 
@@ -1338,12 +1348,14 @@ function renderHome(){
   const vit={},tro={box:{},coppia:{}};
   for(const id of ids){const g=arch[id];if(g.vincitore){const k=norm(g.vincitore);vit[k]=(vit[k]||0)+1}const T=tro[g.tipo];if(!T)continue;
     for(const c of g.conc||[])(c.membri||[]).forEach((m,i)=>{const nm=norm(m.nome);if(!nm)return;let t=0;for(const row of Object.values(g.catture||{}))t+=Number(row?.[m.id])||0;T[nm]=(T[nm]||0)+t})}
-  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  let h=`<div class="stat"><div class="srow"><span>Gare in archivio</span><b>${ids.length}</b></div></div>`;
-  const tv=top(vit);if(tv.length)h+=`<div class="stat"><h4>Vittorie</h4>`+tv.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
-  let tt=[];for(const [k,t] of [['box','Trote nei box'],['coppia','Trote nelle coppie']]){const l=top(tro[k]).filter(x=>x[1]>0);tt=tt.concat(l);
-    if(l.length)h+=`<div class="stat"><h4>${t}</h4>`+l.map(([n,v])=>`<div class="srow"><span>${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>'}
-  if(tt.length)h+=`<button type="button" class="btn sm" data-go="pescatori" style="margin-top:6px"><svg class="i"><use href="#i-pesce"/></svg>Tutte le statistiche</button>`;
+  // compatte: le tre classifiche affiancate, i primi 3 di ognuna
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('hStatN').textContent=ids.length===1?'1 gara':ids.length+' gare';
+  const blocco=(t,l)=>`<div class="stat"><h4>${t}</h4>`+l.map(([n,v])=>`<div class="srow"><span title="${esc(n)}">${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
+  const bl=[];const tv=top(vit);if(tv.length)bl.push(blocco('Vittorie',tv));
+  let tt=0;for(const [k,t] of [['box','Trote box'],['coppia','Trote coppie']]){const l=top(tro[k]).filter(x=>x[1]>0);tt+=l.length;if(l.length)bl.push(blocco(t,l))}
+  let h=bl.length?`<div class="sgrid">${bl.join('')}</div>`:'<p class="ad" style="margin:0">Le statistiche compariranno con le gare chiuse.</p>';
+  if(tt)h+=`<button type="button" class="btn sm" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Tutte le statistiche</button>`;
   $('hStat').innerHTML=h;
 }
 $('hUltime').addEventListener('click',e=>{const li=e.target.closest('[data-open]');if(li)apri(li.dataset.open)});
@@ -2301,7 +2313,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.04',APP_DATA='2026-12-28';
+const APP_VER='2.35.05',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
