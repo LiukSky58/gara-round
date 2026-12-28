@@ -250,7 +250,8 @@ td.sq{text-align:left;color:var(--mute)}
 .srow b{font-family:Carl,sans-serif;font-size:19px}
 .idlenote{display:none}
 body.idle .idlenote{display:block}
-body.idle .run,body.idle #v-impostazioni .setgara{display:none}
+body.idle .run,body.idle #v-impgara .setgara{display:none}
+.setgara,.setapp{max-width:760px}
 
 /* pulsante in fondo alla gara */
 .chiudi{margin-top:14px}
@@ -390,6 +391,9 @@ h1{color:var(--lm);font-size:21px;letter-spacing:.04em;text-transform:uppercase}
 .ditem[aria-current=page]{background:var(--soft);color:var(--ink);font-weight:700;box-shadow:inset 4px 0 0 var(--lm)}
 .ditem.cmd{color:var(--floatink);font-weight:700}
 @media(max-height:820px){.ditem{min-height:40px}.dnav{gap:0;padding:6px 8px}.dnav .dsep{margin:4px 10px}.dtit{padding-top:2px;padding-bottom:2px}.dfoot{padding:10px 18px}.dhead{padding-top:12px;padding-bottom:12px}}
+/* con una gara aperta il menù ha 4 voci in più: compatto già sotto i 900 punti */
+@media(max-height:900px){body:not(.idle) .ditem{min-height:40px}body:not(.idle) .dnav{gap:0;padding:6px 8px}body:not(.idle) .dnav .dsep{margin:4px 10px}body:not(.idle) .dtit{padding-top:2px;padding-bottom:2px}body:not(.idle) .dfoot{padding:10px 18px}body:not(.idle) .dhead{padding-top:12px;padding-bottom:12px}}
+@media(max-height:700px){body:not(.idle) .ditem{min-height:35px}body:not(.idle) .dhead{padding-top:8px;padding-bottom:8px}body:not(.idle) .dnav .dsep{margin:3px 10px}body:not(.idle) .dfoot{padding:8px 18px}}
 .dtit{color:var(--mute)}
 [aria-checked=true] .sw{background:var(--floatink)}
 .card{border-radius:10px}
@@ -590,14 +594,15 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   </div>
   <nav class="dnav">
     <button class="ditem cmd" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button>
-    <div class="dsep run"></div>
-    <div class="dtit run" id="dTit">Gara in corso</div>
-    <button class="ditem run" data-go="gara"><svg class="i"><use href="#i-gara"/></svg>Turni e classifica</button>
-    <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
     <div class="dsep"></div>
     <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
     <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario gare<span class="badge" id="dCal"></span></button>
     <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
+    <div class="dsep run"></div>
+    <div class="dtit run" id="dTit">Gara in corso</div>
+    <button class="ditem run" data-go="gara"><svg class="i"><use href="#i-gara"/></svg>Turni e classifica</button>
+    <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
+    <button class="ditem run" data-go="impgara"><svg class="i"><use href="#i-edit"/></svg>Impostazioni gara</button>
     <div class="dsep"></div>
     <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Statistiche</button>
     <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
@@ -752,27 +757,26 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   </section>
 
   <!-- IMPOSTAZIONI -->
-  <section class="screen stack" id="v-impostazioni" hidden aria-labelledby="hS">
+  <section class="screen stack" id="v-impostazioni" hidden aria-labelledby="hImp">
+    <div class="card setapp">
+      <h3 id="hImp">Aspetto</h3>
+      <button type="button" class="tgl" id="sTema" role="switch" aria-checked="false"><svg class="i"><use href="#i-moon"/></svg><span>Modalità scura</span><span class="sw" aria-hidden="true"></span></button>
+    </div>
+  </section>
+  <!-- IMPOSTAZIONI DELLA GARA IN CORSO -->
+  <section class="screen stack" id="v-impgara" hidden aria-labelledby="hS">
     <div class="card idlenote"><h2 style="margin-bottom:6px">Nessuna gara in corso</h2><p class="note" style="margin:0">Le impostazioni della gara compaiono quando ne inizi una.</p><div class="acts"><button class="btn pri" data-go="nuova">Nuova gara</button></div></div>
-    <div class="cols">
-      <div class="card setgara">
-        <h2 id="hS" style="margin-bottom:10px">Gara in corso</h2>
-        <label for="sNome">Nome della gara</label><input class="f" id="sNome" maxlength="60" autocomplete="off">
-        <label for="sData">Data</label><input class="f" id="sData" type="date">
-        <label for="sTurni">Numero di turni</label><select class="f" id="sTurni"></select>
-        <label for="sTipo">Tipo di gara</label>
-        <select class="f" id="sTipo"><option value="box">Box (4 pescatori)</option><option value="coppia">Coppia (2 pescatori)</option><option value="squadre">Solo totale per concorrente</option></select>
-        <p class="note" id="sTipoNota" hidden>Il tipo di gara si può cambiare solo prima di inserire le catture.</p>
-        <label>Concorrenti</label>
-        <div id="sConc"></div>
-        <button class="btn" id="addC">+ Aggiungi concorrente</button>
-      </div>
-      <div class="stack">
-        <div class="card">
-          <h3>Aspetto</h3>
-          <button type="button" class="tgl" id="sTema" role="switch" aria-checked="false"><svg class="i"><use href="#i-moon"/></svg><span>Modalità scura</span><span class="sw" aria-hidden="true"></span></button>
-        </div>
-      </div>
+    <div class="card setgara">
+      <h2 id="hS" style="margin-bottom:10px">Impostazioni gara</h2>
+      <label for="sNome">Nome della gara</label><input class="f" id="sNome" maxlength="60" autocomplete="off">
+      <label for="sData">Data</label><input class="f" id="sData" type="date">
+      <label for="sTurni">Numero di turni</label><select class="f" id="sTurni"></select>
+      <label for="sTipo">Tipo di gara</label>
+      <select class="f" id="sTipo"><option value="box">Box (4 pescatori)</option><option value="coppia">Coppia (2 pescatori)</option><option value="squadre">Solo totale per concorrente</option></select>
+      <p class="note" id="sTipoNota" hidden>Il tipo di gara si può cambiare solo prima di inserire le catture.</p>
+      <label>Concorrenti</label>
+      <div id="sConc"></div>
+      <button class="btn" id="addC">+ Aggiungi concorrente</button>
     </div>
   </section>
   <!-- SCHEDA DI UNA GARA IN ARCHIVIO (sola lettura) -->
@@ -803,8 +807,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
-        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> della gara in corso, <b>Tutorial</b> e <b>Info</b>.</li></ol>
-        <p>Quando una gara è aperta, subito sotto Nuova gara compare la sezione <b>Gara in corso</b>, con i turni e il riepilogo.</p>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> dell’app (la modalità scura), <b>Tutorial</b> e <b>Info</b>.</li></ol>
+        <p>Quando una gara è aperta, tra l’Archivio gare e le Statistiche compare la sezione <b>Gara in corso</b>, con i turni, il riepilogo e le <b>Impostazioni gara</b>.</p>
         <p>In fondo trovi i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
@@ -815,7 +819,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg tut"><summary><span>4 · L’anagrafica dei pescatori</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>È facoltativa: serve per scegliere i nomi dei pescatori da un elenco invece di scriverli, così sono sempre scritti uguali e le Statistiche tornano giuste. Senza anagrafica i nomi si scrivono a mano come sempre.</p>
         <ol class="tsteps"><li><b>Carica un file</b> con l’elenco dei soci: Excel, Word, PDF, LibreOffice, CSV o testo, la rubrica dei contatti, un backup di Gestione Gare o di Gara a Round. Va bene sia una colonna «Cognome e nome» (oppure COGNOME e NOME) sia un nome per riga. Prima di caricare l’app ti mostra quanti nomi ha trovato. Se ricarichi un file puoi aggiungere solo i nomi nuovi o sostituire l’elenco.</li><li><b>Aggiungi un nome</b> a mano, uno alla volta, anche senza nessun file. Tocca un nome dell’elenco per correggerlo o toglierlo.</li><li><b>Cerca</b> un nome nell’elenco.</li></ol>
-        <p>Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni:</p>
+        <p>Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni gara:</p>
         <ol class="tsteps"><li>Tocca la casella: si apre la <b>tendina</b> con i nomi.</li><li>Scrivi qualche lettera, del cognome o del nome: in cima trovi le <b>corrispondenze migliori</b>, anche con un errore di battitura. Tocca il nome, oppure premi Invio per il primo.</li><li>Un nome che non è nell’elenco resta in <b>arancione</b>: puoi tenerlo così o aggiungerlo all’anagrafica, dalla tendina o quando inizi la gara.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/16.webp" alt="Pagina Anagrafica" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/17.webp" alt="Tendina dei nomi" loading="lazy" width="640" height="1315"></figure></div>
         <p>Se nelle gare già fatte un pescatore è scritto in un altro modo (ad esempio BERTI invece di BERTI MARCO), le Statistiche lo contano come due persone. Per sistemarlo:</p>
@@ -850,9 +854,9 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Il pescatore si riconosce dal nome: scrivilo sempre allo stesso modo, o sceglilo dall’anagrafica. Se in qualche gara è scritto in un altro modo, nella sua scheda tocca <b>Correggi o unisci il nome</b>: cambia in tutte le gare.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/14.webp" alt="Statistiche" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>11 · Cambiare la gara in corso</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <p>Dal menù, <b>Impostazioni</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
+        <p>Dal menù, nella sezione Gara in corso, <b>Impostazioni gara</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
-        <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div></details>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni gara" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>12 · Modalità scura, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>In <b>Impostazioni</b> accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e, in fondo, a chi appartiene l’app. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
@@ -1096,7 +1100,7 @@ async function flushAll(){
 }
 
 // ---- Schermate e menù ----
-const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagrafica','calendario','impostazioni','tutorial','info','scheda'];
+const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagrafica','calendario','impostazioni','impgara','tutorial','info','scheda'];
 function go(name){
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
@@ -1108,7 +1112,7 @@ function go(name){
   for(const b of document.querySelectorAll('.ditem[data-go]')){if(b.dataset.go===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   menu(false);
   if(name==='nuova')renderNuova();
-  if(name==='impostazioni')renderSet();
+  if(name==='impgara')renderSet();
   if(name==='info')renderInfo();
   if(name==='home')renderHome();
   if(name==='gara')requestAnimationFrame(fitGara);
@@ -1640,7 +1644,7 @@ function impA(modo){if(!aImp)return;const {un,file}=aImp;aImp=null;let k;
   else{k=aggiungiA(un);ANAG.file=file;ANAG.data=oggi();saveAnag();toast(k?`${k===1?'Aggiunto 1 nome':'Aggiunti '+k+' nomi'} all’anagrafica.`:'Nessun nome nuovo.')}
   renderAnag()}
 function renderAnag(){const n=ANAG.nomi.length;$('dAnag').textContent=n||'';
-  $('aNota').innerHTML=n?`${n===1?'1 nome':n+' nomi'}${ANAG.file?' · dal file '+esc(ANAG.file):''}${ANAG.data?' · aggiornata il '+fdata(ANAG.data):''}. Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni, si apre la tendina con i nomi dell’elenco.`
+  $('aNota').innerHTML=n?`${n===1?'1 nome':n+' nomi'}${ANAG.file?' · dal file '+esc(ANAG.file):''}${ANAG.data?' · aggiornata il '+fdata(ANAG.data):''}. Quando scrivi un pescatore, nella Nuova gara o nelle Impostazioni gara, si apre la tendina con i nomi dell’elenco.`
     :'Facoltativa. Carica l’elenco dei soci da un file (Excel, Word, PDF, LibreOffice, CSV, testo, rubrica dei contatti, backup di Gestione Gare o di Gara a Round) oppure aggiungi i nomi a mano. Quando scrivi un pescatore l’app ti propone i nomi dell’elenco, così sono sempre scritti uguali. Senza anagrafica i nomi si scrivono a mano come sempre.';
   $('aCarica').textContent='Carica un file';$('aCard').hidden=!n;
   const q=$('aQ').value.trim(),L=q?cercaA(q,null):ANAG.nomi;let l0='';
@@ -2250,7 +2254,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.33.02',APP_DATA='2026-12-28';
+const APP_VER='2.34',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
