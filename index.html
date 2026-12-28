@@ -252,7 +252,18 @@ td.sq{text-align:left;color:var(--mute)}
 body.idle .idlenote{display:block}
 body.idle .run,body.idle #v-impgara .setgara{display:none}
 .setgara,.setapp{max-width:760px}
-.setapp .kv{margin:2px 0 10px}#sPdfActs[hidden]{display:none}.setapp .kv .no{color:var(--red)}.setapp .msg:empty{display:none}
+.setapp .kv{margin:2px 0 10px}
+/* Impostazioni compatte */
+#v-impostazioni.stack{gap:10px}
+#v-impostazioni .setapp{padding:12px 14px}
+#v-impostazioni .setapp h3{margin:0 0 6px;font-size:17px}
+#v-impostazioni .setapp .tgl{min-height:40px;margin-top:0}
+#v-impostazioni .setapp .kv{margin:0 0 8px;gap:6px 14px;font-size:15px;grid-template-columns:8.4em minmax(0,1fr)}
+#v-impostazioni .setapp .note{margin:0 0 8px;font-size:13.5px;line-height:1.35}
+#v-impostazioni .setapp .note[hidden]{display:none}
+#v-impostazioni .setapp .acts{margin-top:0;gap:8px}
+#v-impostazioni .setapp .acts .btn{min-height:40px;padding:0 14px;font-size:15px}
+#v-impostazioni .setapp .msg{margin:8px 0 0}#sPdfActs[hidden]{display:none}.setapp .kv .no{color:var(--red)}.setapp .msg:empty{display:none}
 /* Nuova gara spenta quando c'è già una gara in corso */
 body.ingara [data-go="nuova"],body.ingara [data-prep]{opacity:.42}
 body.ingara .ditem[data-go="nuova"]{pointer-events:none;cursor:default}
@@ -772,7 +783,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     </div>
     <div class="card setapp">
       <h3>Backup</h3>
-      <p class="note" style="margin-top:0">Un file con la gara in corso, l’archivio, il calendario e l’anagrafica: serve per cambiare telefono, anche tra Android e iPhone, o se il telefono si rompe.</p>
+      <p class="note">Gara in corso, archivio, calendario e anagrafica in un file, per cambiare telefono o se si rompe.</p>
       <dl class="kv" id="sBkDati"></dl>
       <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
       <p class="msg" id="bkMsg" aria-live="polite"></p>
@@ -2283,7 +2294,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.02',APP_DATA='2026-12-28';
+const APP_VER='2.35.03',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
@@ -2317,7 +2328,7 @@ function renderBkDati(){
   let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
   const live=view?liveS:S,gb=ub?Math.floor((Date.now()-ub)/864e5):-1,
     dati=Object.keys(arch).length>0||(live&&!live.chiusa&&hasData(live))||Object.keys(CALS).length>0,vec=dati&&(gb<0||gb>30);
-  const r=[['Ultimo backup',gb<0?'Mai fatto':gb===0?'Oggi':gb===1?'Ieri':gb+' giorni fa',vec]];
+  const r=[['Ultimo backup',gb<0?'NESSUNO':gb===0?'Oggi':gb===1?'Ieri':gb+' giorni fa',gb<0||vec]];
   if(window.AndroidBridge&&AndroidBridge.copiaSalva)r.push(['Copia di sicurezza','Attiva, nella memoria del telefono']);
   $('sBkDati').innerHTML=r.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
   $('bkExp').classList.toggle('pri',!!vec);
@@ -2328,11 +2339,11 @@ function renderPdfDir(){
     let r='0|Download › Gara a Round';try{r=String(ab.cartellaPdf())}catch(e){}
     const scelta=r[0]==='1',nome=r.slice(2)||'Download › Gara a Round';
     card.hidden=false;$('sPdfDir').textContent=nome;$('sPdfActs').hidden=false;
-    $('sPdfNota').textContent=scelta?'I PDF vengono salvati in questa cartella. Il backup resta in Download › Gara a Round.':'I PDF vengono salvati qui. Puoi scegliere un’altra cartella del telefono o della scheda SD.';
+    $('sPdfNota').textContent=scelta?'Il backup resta in Download › Gara a Round.':'';$('sPdfNota').hidden=!scelta;
     $('sPdfScegli').lastChild.textContent=scelta?'Cambia cartella':'Scegli la cartella';$('sPdfStd').hidden=!scelta;
   }else if(window.__WEBAPP){
     card.hidden=false;$('sPdfDir').textContent='La scegli ogni volta';$('sPdfActs').hidden=true;
-    $('sPdfNota').textContent='Quando salvi un PDF tocca «Salva o condividi», poi «Salva su File» e scegli la cartella.';
+    $('sPdfNota').hidden=false;$('sPdfNota').textContent='Al salvataggio tocca «Salva o condividi», poi «Salva su File».';
   }else card.hidden=true;
 }
 window.__cartellaPdf=nome=>{renderPdfDir();if(nome)toast('I PDF verranno salvati in '+nome+'.');else if(nome===null)toast('Nessuna cartella scelta: resta quella di prima.')};
