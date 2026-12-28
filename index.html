@@ -272,6 +272,20 @@ body.ingara .ditem[data-go="nuova"]{pointer-events:none;cursor:default}
 #v-info .icopy{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #v-info .icopy{margin-top:auto}
 #v-info .kv{grid-template-columns:8.4em minmax(0,1fr)}
+/* tutorial dentro Info: una casella che si apre (come nel Sorteggio) */
+.tutcard{padding:0!important;overflow:hidden}
+.tutcard>summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;cursor:pointer;list-style:none}
+.tutcard>summary::-webkit-details-marker{display:none}
+.tutcard>summary .ic{width:40px;height:40px;border-radius:10px;background:var(--bk);color:var(--lm);display:grid;place-items:center;flex:none}
+.tutcard>summary .ic svg{width:22px;height:22px}
+.tutcard>summary b{display:block;font-size:17px}
+.tutcard>summary small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
+.tutcard>summary .ch{margin-left:auto;width:22px;height:22px;color:var(--mute);transform:rotate(90deg);transition:transform .15s;flex:none}
+.tutcard[open]>summary .ch{transform:rotate(-90deg)}
+.tutcard[open]>summary{border-bottom:1px solid var(--line)}
+.tutcard .tbody{padding:0 14px 6px}
+.tutcard .tbody>.rg:first-of-type{margin-top:0;border-top:0}
+.tutcard .treg{margin:18px 0 4px;font-size:17px}
 
 /* pulsante in fondo alla gara */
 .chiudi{margin-top:14px}
@@ -628,7 +642,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
     <div class="dsep"></div>
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
-    <button class="ditem" data-go="tutorial"><svg class="i"><use href="#i-libro"/></svg>Tutorial</button>
     <button class="ditem" data-go="info"><svg class="i"><use href="#i-info"/></svg>Info</button>
     <div class="dsep"></div>
     <button class="ditem" id="dSugg"><svg class="i"><use href="#i-mail"/></svg>Suggerimenti</button>
@@ -820,12 +833,19 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   </section>
 
   <!-- TUTORIAL -->
-  <section class="screen stack infos" id="v-tutorial" hidden aria-labelledby="hTu">
-    <div class="card infohead">
-      <img class="logo" alt="" width="76" height="76">
-      <div><h2 id="hTu">Tutorial</h2><b class="ver">Come si usa Gara a Round</b><p>Una sezione per ogni cosa da fare. Nelle immagini i numeri indicano i passi spiegati sopra.</p></div>
+  <!-- INFO (come nell'app Iscrizioni Gare) -->
+  <section class="screen stack infos" id="v-info" hidden aria-labelledby="hI">
+    <div class="card">
+      <h2 id="hI">App</h2>
+      <dl class="kv" id="iApp"></dl>
     </div>
     <div class="card">
+      <h2>Dati</h2>
+      <dl class="kv" id="iDati"></dl>
+    </div>
+    <details class="card tutcard" id="iTut">
+      <summary><span class="ic"><svg class="i"><use href="#i-libro"/></svg></span><span><b>Tutorial</b><small>Come si usa l’app: tocca per aprirlo</small></span><svg class="i ch"><use href="#i-next"/></svg></summary>
+      <div class="tbody">
       <details class="rg tut"><summary><span>1 · La pagina principale</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>È la prima pagina che vedi. Quando non c’è una gara in corso ti propone la <b>prossima gara a round</b> del calendario.</p>
         <ol class="tsteps"><li><b>Menù</b>: apre tutte le pagine dell’app.</li><li><b>Prepara la gara</b>: apre Nuova gara già compilata con nome, data e tipo della prossima gara.</li><li><b>Nuova gara</b>: per scegliere un’altra gara del calendario o farne una fuori calendario.</li></ol>
@@ -833,7 +853,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
-        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara. Con una gara in corso è spenta: prima chiudi quella.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> dell’app (modalità scura, PDF e backup), <b>Tutorial</b> e <b>Info</b>.</li></ol>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara. Con una gara in corso è spenta: prima chiudi quella.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> dell’app (modalità scura, PDF e backup) e <b>Info</b>, dove trovi anche questo Tutorial.</li></ol>
         <p>Quando una gara è aperta, subito sotto Nuova gara compare la sezione <b>Gara in corso</b>, con i turni, il riepilogo e le <b>Impostazioni gara</b>.</p>
         <p>In fondo trovi i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
@@ -887,12 +907,9 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>In <b>Impostazioni</b> ci sono le impostazioni dell’app:</p>
         <ol class="tsteps"><li><b>Modalità scura</b>, comoda di sera.</li><li><b>Cartella dei PDF</b>: su Android scegli dove salvarli (di base Download › Gara a Round). Su iPhone la scegli ogni volta, con Salva su File.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio, calendario e anagrafica. Fallo ogni tanto e tienilo da parte: sopra vedi quando hai fatto l’ultimo.</li><li><b>Importa backup</b>: rimette tutto da un backup, per esempio su un telefono nuovo.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/20.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div>
-        <p>In <b>Info</b> trovi la versione dell’app e lo stato dei dati. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
+        <p>In <b>Info</b> trovi la versione dell’app e lo stato dei dati. Le regole dei punti sono qui sotto, in «Come si calcolano i punti».</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
-    </div>
-    <div class="card">
-      <h2>Come si calcolano i punti</h2>
-      <p class="note" style="margin:0 0 4px">Vince chi somma meno penalità. Le regole che l’app usa per la classifica: tocca per leggerle.</p>
+<h4 class="treg">Come si calcolano i punti</h4><p class="note" style="margin:0">Vince chi somma meno penalità. Le regole che l’app usa per la classifica: tocca per leggerle.</p>
       <details class="rg"><summary><span>Ogni turno</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Ogni turno è una gara a sé. La <b>penalità</b> del turno è il piazzamento per numero di pesci: 1 a chi ne prende di più, 2 al secondo e così via.</p>
         <p>A pari pesci ci si divide la <b>media dei posti</b>: due primi a pari merito prendono 1,5 ciascuno, tre terzi prendono 4 ciascuno.</p></details>
@@ -909,19 +926,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg"><summary><span>Calendario gare</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal calendario dell’anno l’app tiene le <b>gare a round</b>: tutte quelle con box o coppie nel nome, tranne il box colpo.</p>
         <p>Una gara del calendario risulta <b>fatta</b> quando la chiudi e finisce in archivio. Risultano fatte anche le gare create a mano, se hanno la stessa data e lo stesso tipo.</p></details>
-    </div>
-  </section>
-
-  <!-- INFO (come nell'app Iscrizioni Gare) -->
-  <section class="screen stack infos" id="v-info" hidden aria-labelledby="hI">
-    <div class="card">
-      <h2 id="hI">App</h2>
-      <dl class="kv" id="iApp"></dl>
-    </div>
-    <div class="card">
-      <h2>Dati</h2>
-      <dl class="kv" id="iDati"></dl>
-    </div>
+      </div>
+    </details>
     <footer class="icopy" id="iCopy"></footer>
   </section>
 </main>
@@ -1128,7 +1134,7 @@ async function flushAll(){
 }
 
 // ---- Schermate e menù ----
-const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagrafica','calendario','impostazioni','impgara','tutorial','info','scheda'];
+const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagrafica','calendario','impostazioni','impgara','info','scheda'];
 const NOGARA='C’è già una gara in corso: chiudila prima di iniziarne una nuova.';
 // con una gara in corso i pulsanti che aprono una Nuova gara sono spenti (anche quelli disegnati dopo: calendario, pagina principale)
 function marcaNuova(){const ing=document.body.classList.contains('ingara');
@@ -1136,6 +1142,7 @@ function marcaNuova(){const ing=document.body.classList.contains('ingara');
   for(const b of document.querySelectorAll('[data-go="nuova"],[data-prep]'))if(ing)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled')}
 new MutationObserver(()=>{if(document.body.classList.contains('ingara'))marcaNuova()}).observe(document.querySelector('main'),{childList:true,subtree:true});
 function go(name){
+  if(name==='tutorial'){name='info';setTimeout(()=>{const t=$('iTut');if(t){t.open=true;t.scrollIntoView({block:'start'})}},60)}
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
   if(name==='scheda'&&!arch[schedaId])name='archivio';
@@ -2294,7 +2301,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.03',APP_DATA='2026-12-28';
+const APP_VER='2.35.04',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
