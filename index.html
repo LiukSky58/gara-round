@@ -252,6 +252,13 @@ td.sq{text-align:left;color:var(--mute)}
 body.idle .idlenote{display:block}
 body.idle .run,body.idle #v-impgara .setgara{display:none}
 .setgara,.setapp{max-width:760px}
+.setapp .kv{margin:2px 0 10px}#sPdfActs[hidden]{display:none}.setapp .kv .no{color:var(--red)}.setapp .msg:empty{display:none}
+/* Nuova gara spenta quando c'è già una gara in corso */
+body.ingara [data-go="nuova"],body.ingara [data-prep]{opacity:.42}
+body.ingara .ditem[data-go="nuova"]:hover{background:transparent}
+/* Info: nota della società in fondo allo schermo */
+#v-info:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - var(--hb,66px) - 34px)}
+#v-info .icopy{margin-top:auto}
 
 /* pulsante in fondo alla gara */
 .chiudi{margin-top:14px}
@@ -594,15 +601,15 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   </div>
   <nav class="dnav">
     <button class="ditem cmd" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button>
-    <div class="dsep"></div>
-    <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
-    <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario gare<span class="badge" id="dCal"></span></button>
-    <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
     <div class="dsep run"></div>
     <div class="dtit run" id="dTit">Gara in corso</div>
     <button class="ditem run" data-go="gara"><svg class="i"><use href="#i-gara"/></svg>Turni e classifica</button>
     <button class="ditem run" data-go="riepilogo"><svg class="i"><use href="#i-tab"/></svg>Riepilogo e PDF</button>
     <button class="ditem run" data-go="impgara"><svg class="i"><use href="#i-edit"/></svg>Impostazioni gara</button>
+    <div class="dsep"></div>
+    <button class="ditem" data-go="home"><svg class="i"><use href="#i-home"/></svg>Pagina principale</button>
+    <button class="ditem" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendario gare<span class="badge" id="dCal"></span></button>
+    <button class="ditem" data-go="archivio"><svg class="i"><use href="#i-arch"/></svg>Archivio gare<span class="badge" id="dCount"></span></button>
     <div class="dsep"></div>
     <button class="ditem" data-go="pescatori"><svg class="i"><use href="#i-pesce"/></svg>Statistiche</button>
     <button class="ditem" data-go="anagrafica"><svg class="i"><use href="#i-anag"/></svg>Anagrafica<span class="badge" id="dAnag"></span></button>
@@ -704,12 +711,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <ul class="arch" id="archList"></ul>
       <p class="msg" id="archMsg" aria-live="polite"></p>
     </div>
-    <div class="card">
-      <h3>Backup</h3>
-      <p class="note" style="margin-top:0">Il backup è un file con la gara in corso, tutto l'archivio, il calendario e l’anagrafica. Sul telefono Android l’app tiene anche da sola una copia di sicurezza di ogni dato appena lo scrivi, così anche se l’app si chiude all’improvviso non perdi niente; il backup però serve sempre, per cambiare telefono o se il telefono si rompe. Tienilo da parte per non perdere niente e per spostare le gare su un altro telefono, anche tra Android e iPhone.</p>
-      <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
-      <p class="msg" id="bkMsg" aria-live="polite"></p>
-    </div>
   </section>
 
   <!-- PESCATORI: la stagione di chi ha il nome nei box e nelle coppie -->
@@ -762,6 +763,19 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <h3 id="hImp">Aspetto</h3>
       <button type="button" class="tgl" id="sTema" role="switch" aria-checked="false"><svg class="i"><use href="#i-moon"/></svg><span>Modalità scura</span><span class="sw" aria-hidden="true"></span></button>
     </div>
+    <div class="card setapp" id="sPdfCard" hidden>
+      <h3>PDF</h3>
+      <dl class="kv"><dt>Cartella</dt><dd id="sPdfDir"></dd></dl>
+      <p class="note" id="sPdfNota"></p>
+      <div class="acts" id="sPdfActs"><button type="button" class="btn" id="sPdfScegli"><svg class="i"><use href="#i-save"/></svg>Scegli la cartella</button><button type="button" class="btn" id="sPdfStd" hidden>Usa Download</button></div>
+    </div>
+    <div class="card setapp">
+      <h3>Backup</h3>
+      <p class="note" style="margin-top:0">Un file con la gara in corso, l’archivio, il calendario e l’anagrafica: serve per cambiare telefono, anche tra Android e iPhone, o se il telefono si rompe.</p>
+      <dl class="kv" id="sBkDati"></dl>
+      <div class="acts"><button class="btn" id="bkExp" hidden>Esporta backup</button><label class="btn lab" id="bkImpL" for="bkImp">Importa backup</label><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
+      <p class="msg" id="bkMsg" aria-live="polite"></p>
+    </div>
   </section>
   <!-- IMPOSTAZIONI DELLA GARA IN CORSO -->
   <section class="screen stack" id="v-impgara" hidden aria-labelledby="hS">
@@ -807,8 +821,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <div class="tfigs"><figure class="tfig"><img src="tutorial/01.webp" alt="Pagina principale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>2 · Il menù</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
-        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> dell’app (la modalità scura), <b>Tutorial</b> e <b>Info</b>.</li></ol>
-        <p>Quando una gara è aperta, tra l’Archivio gare e le Statistiche compare la sezione <b>Gara in corso</b>, con i turni, il riepilogo e le <b>Impostazioni gara</b>.</p>
+        <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara. Con una gara in corso è spenta: prima chiudi quella.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> dell’app (modalità scura, PDF e backup), <b>Tutorial</b> e <b>Info</b>.</li></ol>
+        <p>Quando una gara è aperta, subito sotto Nuova gara compare la sezione <b>Gara in corso</b>, con i turni, il riepilogo e le <b>Impostazioni gara</b>.</p>
         <p>In fondo trovi i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
@@ -844,9 +858,9 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg tut"><summary><span>8 · Chiudere la gara e il PDF</span><svg class="i"><use href="#i-next"/></svg></summary>
         <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Salva e chiudi gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>Scarica PDF riepilogo</b> crea il PDF, anche per le gare in archivio: ha il logo della società in testa e in filigrana su ogni pagina, e in fondo il nome e l’email della società.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio: in fondo c’è la firma della società.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/09.webp" alt="Salva e chiudi gara" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/10.webp" alt="Riepilogo e PDF" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/11.webp" alt="PDF di riepilogo" loading="lazy" width="640" height="361"></figure></div></details>
-      <details class="rg tut"><summary><span>9 · Archivio e backup</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>9 · Archivio gare</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tutte le gare chiuse restano nell’<b>Archivio gare</b>.</p>
-        <ol class="tsteps"><li>Tocca una gara per aprirla.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio e calendario. Fallo ogni tanto e tienilo da parte.</li><li><b>Importa backup</b>: rimette le gare da un backup, per esempio su un telefono nuovo.</li><li>Una gara aperta dall’archivio è in sola lettura: con <b>Modifica</b> puoi correggerla, e alla fine ti chiede se salvare.</li></ol>
+        <ol class="tsteps"><li>Tocca una gara per aprirla.</li><li>Una gara aperta dall’archivio è in sola lettura: con <b>Modifica</b> puoi correggerla, e alla fine ti chiede se salvare.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/12.webp" alt="Archivio gare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/13.webp" alt="Gara in archivio" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>10 · Statistiche</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>La classifica dei pescatori con il nome, gara dopo gara, per trote catturate.</p>
@@ -857,8 +871,11 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Dal menù, nella sezione Gara in corso, <b>Impostazioni gara</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni gara" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>12 · Modalità scura, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <p>In <b>Impostazioni</b> accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e, in fondo, a chi appartiene l’app. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
+      <details class="rg tut"><summary><span>12 · Impostazioni, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>In <b>Impostazioni</b> ci sono le impostazioni dell’app:</p>
+        <ol class="tsteps"><li><b>Modalità scura</b>, comoda di sera.</li><li><b>Cartella dei PDF</b>: su Android scegli dove salvarli (di base Download › Gara a Round). Su iPhone la scegli ogni volta, con Salva su File.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio, calendario e anagrafica. Fallo ogni tanto e tienilo da parte: sopra vedi quando hai fatto l’ultimo.</li><li><b>Importa backup</b>: rimette tutto da un backup, per esempio su un telefono nuovo.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/20.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div>
+        <p>In <b>Info</b> trovi la versione dell’app e lo stato dei dati. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
     </div>
     <div class="card">
@@ -892,7 +909,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="card">
       <h2>App e dati</h2>
       <dl class="kv" id="iDati"></dl>
-      <button type="button" class="btn" id="iBk" hidden>Salva un backup</button>
     </div>
     <footer class="icopy" id="iCopy"></footer>
   </section>
@@ -1101,11 +1117,20 @@ async function flushAll(){
 
 // ---- Schermate e menù ----
 const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagrafica','calendario','impostazioni','impgara','tutorial','info','scheda'];
+const NOGARA='C’è già una gara in corso: chiudila prima di iniziarne una nuova.';
+// con una gara in corso i pulsanti che aprono una Nuova gara sono spenti (anche quelli disegnati dopo: calendario, pagina principale)
+function marcaNuova(){const ing=document.body.classList.contains('ingara');
+  for(const b of document.querySelectorAll('[data-go="nuova"],[data-prep]'))if(ing)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled')}
+new MutationObserver(()=>{if(document.body.classList.contains('ingara'))marcaNuova()}).observe(document.querySelector('main'),{childList:true,subtree:true});
 function go(name){
   if(!SCREENS.includes(name))name='gara';
   if(view&&name!=='gara'){menu(false);esciEdit(name);return}
   if(name==='scheda'&&!arch[schedaId])name='archivio';
   if(name==='nuova'&&readOnly)name='home';
+  if(name==='nuova'&&!view&&S&&!S.chiusa){
+    toast(NOGARA);const vis=SCREENS.find(x=>!$('v-'+x).hidden);
+    if(vis&&vis!=='nuova'){menu(false);try{history.replaceState(null,'','#'+vis)}catch(e){}return}
+    name='gara'}
   if((name==='gara'||name==='riepilogo')&&S.chiusa&&!view)name='home';
   scr=name;
   for(const s of SCREENS)$('v-'+s).hidden=s!==name;
@@ -1113,6 +1138,7 @@ function go(name){
   menu(false);
   if(name==='nuova')renderNuova();
   if(name==='impgara')renderSet();
+  if(name==='impostazioni')renderSetApp();
   if(name==='info')renderInfo();
   if(name==='home')renderHome();
   if(name==='gara')requestAnimationFrame(fitGara);
@@ -1255,6 +1281,7 @@ document.fonts&&document.fonts.ready.then(()=>fitTitolo());
 function renderHead(){
   const live=view?liveS:S,idle=!!(live&&live.chiusa);
   document.body.classList.toggle('idle',idle&&!view);
+  document.body.classList.toggle('ingara',!!(live&&!live.chiusa));marcaNuova();
   $('dGara').textContent=idle?'Nessuna gara in corso':`In corso: ${live.nome||'Gara'}`;
   $('dTit').textContent=idle?'':`Gara in corso · ${live.nome||'Gara'}`;
   if(view){$('titolo').textContent='Modifica: '+(S.nome||'gara');$('sottotitolo').textContent='Gara in archivio · '+quanti(S);return}
@@ -1855,7 +1882,7 @@ $('bkExp').onclick=async()=>{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
     const b={app:'gara-round',versione:1,societa:SOC.nome,creato_con:'Gara a Round '+APP_VER,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS),anagrafica:clone(ANAG)};
     const fn=`TopPesca_backup-gare_${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});try{localStorage.setItem('gara-round-ultimo-backup',String(Date.now()))}catch(x){}
-    const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);
+    const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);renderBkDati();
   }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
 };
 $('bkImp').onchange=async e=>{
@@ -1973,7 +2000,7 @@ function renderHomeCal(live){const el=$('hCal');
     <div class="hgmeta">${esc([quando(p.d)+(giorniA(p.d)>=7?' · '+fdataL(p.d):''),p.l,p.o?'org. '+p.o:''].filter(Boolean).join(' · '))}</div></div></div>
     <div class="acts"><button class="btn pri" data-prep="${esc(p.id)}">Prepara la gara</button><button class="btn" data-go="calendario">Calendario gare</button></div>`}
 // "Prepara la gara": Nuova gara già compilata con nome, data e tipo; i concorrenti restano quelli dell'ultima gara
-function prepara(id){const g=calTutte().find(x=>x.id===id);if(!g)return;const live=view?liveS:S;
+function prepara(id){const g=calTutte().find(x=>x.id===id);if(!g)return;if(!view&&S&&!S.chiusa){toast(NOGARA);return}const live=view?liveS:S;
   if(!nv)nv={nome:'',data:oggi(),turni:live.turni,tipo:'box',conc:live.conc.map(c=>({nome:c.nome,membri:(c.membri||[]).map(m=>m.nome)}))};
   Object.assign(nv,{nome:g.nome,data:g.d,tipo:g.tipo,calId:g.id});nvAdatta();go('nuova')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-prep]');if(b){prepara(b.dataset.prep);return}
@@ -2254,35 +2281,50 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.34',APP_DATA='2026-12-28';
+const APP_VER='2.35',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
   const righe=[
     ['Versione',APP_VER],
     ['Aggiornata il',fdata(APP_DATA)],
-    ['Dove gira',app?'App Android (Android 5 o successivi)':web?'Web app per iPhone e browser'+(window.__installata&&window.__installata()?' · installata':''):'Pagina online su claude.ai'],
+    ['Compatibilità',web?'iPhone e iPad (web app)':'Android 5 e successivi'],
     ['Salvataggio',app?'Dati salvati su questo telefono':$('sync').textContent],
     ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
     ['Gare in archivio',String(n)],
-    ['Calendario gare',calRiassunto()],
-    ['Anagrafica',ANAG.nomi.length?(ANAG.nomi.length===1?'1 nome':ANAG.nomi.length+' nomi'):'Non caricata'],
-    ...(window.AndroidBridge&&AndroidBridge.copiaSalva?[['Copia di sicurezza','Attiva, nella memoria del telefono']]:[]),
-    ['Internet',app?'Non serve: funziona anche senza rete':web?'Serve solo per installarla e aggiornarla':'Serve per sincronizzare i dispositivi'],
-    ['Permessi',app?'Nessuno: salva PDF e backup nella cartella Download':web?'Nessuno: PDF e backup si salvano con Condividi':'Nessuno'],
+    ['Internet','Non serve'],
+    ['Permessi','Nessuno'],
   ];
-  if(app)righe.splice(3,0,['Codice app','it.toppesca.gararound']);
-  // ultimo backup: in rosso se non è mai stato fatto o è vecchio di più di 30 giorni (e ci sono dati da salvare)
-  let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
-  const gb=ub?Math.floor((Date.now()-ub)/864e5):-1,dati=n>0||(live&&!live.chiusa&&hasData(live))||Object.keys(CALS).length>0,vec=dati&&(gb<0||gb>30);
-  righe.splice(righe.length-2,0,['Ultimo backup',gb<0?'Mai fatto':gb===0?'Oggi':gb===1?'Ieri':gb+' giorni fa',vec],
-    ['File salvati',app?'Download, cartella Gara a Round':web?'Dove scegli con Condividi':'Cartella Download']);
-  $('iCopy').innerHTML=`<b>App realizzata per l’${esc(SOC.nome)}</b><span>I PDF hanno il logo della società in testa e in filigrana. PDF, backup e classifica copiata riportano il nome della società.</span><small>© ${new Date().getFullYear()} ${esc(SOC.nome)} · Tutti i diritti riservati</small>`;
-  $('iDati').innerHTML=righe.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
-  $('iBk').hidden=$('bkExp').hidden;$('iBk').classList.toggle('pri',!!vec);
+  $('iCopy').innerHTML=`<b>App realizzata per l’${esc(SOC.nome)}</b><small>© ${new Date().getFullYear()} ${esc(SOC.nome)} · Tutti i diritti riservati</small>`;
+  $('iDati').innerHTML=righe.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
 }
-
-$('iBk').onclick=async()=>{await $('bkExp').onclick();if(scr==='info'){renderInfo();if($('sheet').hidden&&$('bkMsg').textContent)toast($('bkMsg').textContent)}};
+// ---- Impostazioni: backup e cartella dei PDF ----
+function renderBkDati(){
+  let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
+  const live=view?liveS:S,gb=ub?Math.floor((Date.now()-ub)/864e5):-1,
+    dati=Object.keys(arch).length>0||(live&&!live.chiusa&&hasData(live))||Object.keys(CALS).length>0,vec=dati&&(gb<0||gb>30);
+  const r=[['Ultimo backup',gb<0?'Mai fatto':gb===0?'Oggi':gb===1?'Ieri':gb+' giorni fa',vec]];
+  if(window.AndroidBridge&&AndroidBridge.copiaSalva)r.push(['Copia di sicurezza','Attiva, nella memoria del telefono']);
+  $('sBkDati').innerHTML=r.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
+  $('bkExp').classList.toggle('pri',!!vec);
+}
+function renderPdfDir(){
+  const ab=window.AndroidBridge,card=$('sPdfCard');
+  if(ab&&ab.cartellaPdf){
+    let r='0|Download › Gara a Round';try{r=String(ab.cartellaPdf())}catch(e){}
+    const scelta=r[0]==='1',nome=r.slice(2)||'Download › Gara a Round';
+    card.hidden=false;$('sPdfDir').textContent=nome;$('sPdfActs').hidden=false;
+    $('sPdfNota').textContent=scelta?'I PDF vengono salvati in questa cartella. Il backup resta in Download › Gara a Round.':'I PDF vengono salvati qui. Puoi scegliere un’altra cartella del telefono o della scheda SD.';
+    $('sPdfScegli').lastChild.textContent=scelta?'Cambia cartella':'Scegli la cartella';$('sPdfStd').hidden=!scelta;
+  }else if(window.__WEBAPP){
+    card.hidden=false;$('sPdfDir').textContent='La scegli ogni volta';$('sPdfActs').hidden=true;
+    $('sPdfNota').textContent='Quando salvi un PDF tocca «Salva o condividi», poi «Salva su File» e scegli la cartella.';
+  }else card.hidden=true;
+}
+window.__cartellaPdf=nome=>{renderPdfDir();if(nome)toast('I PDF verranno salvati in '+nome+'.');else if(nome===null)toast('Nessuna cartella scelta: resta quella di prima.')};
+$('sPdfScegli').onclick=()=>{try{AndroidBridge.scegliCartella()}catch(e){toast('Non riesco ad aprire la scelta della cartella.')}};
+$('sPdfStd').onclick=()=>{try{AndroidBridge.cartellaStandard()}catch(e){}renderPdfDir();toast('I PDF tornano nella cartella Download › Gara a Round.')};
+function renderSetApp(){renderBkDati();renderPdfDir()}
 // ---- Finestra "file salvato" (app Android): Apri / Condividi con la grafica dell'app ----
 window.__toast=m=>toast(m);
 function fileSalvato(nome,dove,pdf){
