@@ -262,18 +262,7 @@ td.sq{text-align:left;color:var(--mute)}
 body.idle .idlenote{display:block}
 body.idle .run,body.idle #v-impgara .setgara{display:none}
 .setgara,.setapp{max-width:760px}
-.setapp .kv{margin:2px 0 10px}
-/* Impostazioni compatte */
-#v-impostazioni.stack{gap:10px}
-#v-impostazioni .setapp{padding:12px 14px}
-#v-impostazioni .setapp h3{margin:0 0 6px;font-size:17px}
-#v-impostazioni .setapp .tgl{min-height:40px;margin-top:0}
-#v-impostazioni .setapp .kv{margin:0 0 8px;gap:6px 14px;font-size:15px;grid-template-columns:8.4em minmax(0,1fr)}
-#v-impostazioni .setapp .note{margin:0 0 8px;font-size:13.5px;line-height:1.35}
-#v-impostazioni .setapp .note[hidden]{display:none}
-#v-impostazioni .setapp .acts{margin-top:0;gap:8px}
-#v-impostazioni .setapp .acts .btn{min-height:40px;padding:0 14px;font-size:15px}
-#v-impostazioni .setapp .msg{margin:8px 0 0}#sPdfActs[hidden]{display:none}.setapp .kv .no{color:var(--red)}.setapp .msg:empty{display:none}
+.setapp .kv .no{color:var(--red)}.setapp .msg:empty{display:none}#sPdfActs[hidden]{display:none}#v-impostazioni .setapp .note[hidden]{display:none}
 /* Nuova gara spenta quando c'è già una gara in corso */
 body.ingara [data-go="nuova"],body.ingara [data-prep]{opacity:.42}
 body.ingara .ditem[data-go="nuova"]{pointer-events:none;cursor:default}
@@ -281,7 +270,6 @@ body.ingara .ditem[data-go="nuova"]{pointer-events:none;cursor:default}
 #v-info:not([hidden]){display:flex;flex-direction:column}
 #v-info .icopy{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #v-info .icopy{margin-top:auto}
-#v-info .kv{grid-template-columns:8.4em minmax(0,1fr)}
 /* tutorial dentro Info: una casella che si apre (come nel Sorteggio) */
 .tutcard{padding:0!important;overflow:hidden}
 .tutcard>summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;cursor:pointer;list-style:none}
@@ -379,22 +367,7 @@ td.t{font-weight:700}
 .opt.act{justify-content:flex-start;gap:14px}.opt.act svg{width:22px;height:22px;color:var(--mute)}
 .fsname{font-weight:600;margin:0 0 4px;word-break:break-all}
 .mail{font:700 20px Carl,sans-serif;color:var(--floatink);margin:6px 0 12px;word-break:break-all}
-/* Suggerimenti: finestra identica a quella dell'app Sorteggio Spostamenti */
-#sheet.sg{background:rgba(0,0,0,.55)}
-#sheet.sg .shc{max-width:680px;background:var(--bg);border-radius:16px 16px 0 0;padding:6px 16px 20px;padding-bottom:max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain;transform:none;transition:none}
-#sheet.sg .shc::before{display:none}
-@media(min-width:700px){#sheet.sg{align-items:flex-end}#sheet.sg .shc{border-radius:16px 16px 0 0}}
-@media(min-width:760px){#sheet.sg{align-items:center}#sheet.sg .shc{border-radius:16px;max-width:560px}}
-#sheet.sg .shh{gap:10px;min-height:56px}
-#sheet.sg .shh h3{font:700 20px/1.35 Carl,sans-serif}
-#sheet.sg .shh .ib{width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);margin:0 -10px 0 -8px;padding:0}
-#sheet.sg #shB p{font-size:17px;line-height:1.35}
-#sheet.sg #shB .mail{font:700 20px/1.35 Carl,sans-serif;margin:6px 0 12px}
-#sheet.sg #shB .note{font-size:15px;line-height:1.35;color:var(--mute);margin:8px 0 0}
-#sheet.sg .opts{display:flex;flex-direction:column;gap:8px}
-#sheet.sg .opt.act{justify-content:flex-start;gap:14px;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 17px/1.35 Carl,sans-serif}
-#sheet.sg .opt.act:active{opacity:.8}
-#sheet.sg .opt.act svg{width:22px;height:22px;color:var(--mute)}
+.sgb{display:flex;flex-direction:column;gap:8px}.sgb .btn{width:100%;justify-content:flex-start;gap:14px}.sgb .btn svg{color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;max-width:calc(100% - 32px);background:#0b2a33;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
 #toast.on{display:block}
 .ro .step button,.ro .step input{pointer-events:none;opacity:.6}
@@ -600,6 +573,212 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .viewing .editbar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 #toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #sab{position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
+
+/* ==========================================================================
+   STILE COMUNE DELLE APP ASD TOP PESCA                 versione 1.0 · 28/12/2026
+   Gara a Round · Sorteggio Spostamenti · Gestione Gare
+
+   COME SI USA (per la chat dell'app)
+   - Questo blocco va incollato intero e identico in fondo allo <style> della pagina,
+     dopo tutte le regole dell'app. Non va modificato dentro una sola app.
+   - Per cambiare lo stile si cambia questo file, si alza la versione e lo si ripassa
+     alle tre app.
+   - Le regole vecchie dell'app che dicono la stessa cosa vanno tolte, non lasciate sotto.
+   - Quello che è solo di un'app (podio, turni, cartellini, tabellone, schermo grande,
+     calendario a mese, moduli) resta nello stile dell'app e usa le variabili qui sotto.
+   - Ogni regola elenca insieme i nomi usati nelle tre app: quelli che un'app non ha
+     non fanno niente.
+   ========================================================================== */
+
+/* ---------- 1. VALORI: si cambia solo qui ---------- */
+:root{
+  /* misure del testo: solo queste sei */
+  --tp-t1:21px;      /* titolo della barra e delle finestre */
+  --tp-t2:18px;      /* titolo dei riquadri e delle sezioni */
+  --tp-t3:17px;      /* testo normale, pulsanti, campi, menù */
+  --tp-t4:15px;      /* note, etichette, seconde righe, pulsanti piccoli */
+  --tp-t5:14px;      /* seconda riga della barra, etichette in maiuscolo */
+  --tp-t6:13px;      /* fondo del menù, copyright */
+  --tp-riga:1.35;
+  /* altezze */
+  --tp-puls:48px;    /* pulsanti e campi */
+  --tp-pulsp:40px;   /* pulsanti piccoli */
+  --tp-voce:48px;    /* voci del menù */
+  --tp-barra:66px;   /* barra in alto e testata del menù, bordo lime compreso */
+  /* angoli e spazi */
+  --tp-ang:10px;     /* riquadri, pulsanti, campi */
+  --tp-angf:16px;    /* finestre */
+  --tp-lato:14px;    /* interno dei riquadri, a destra e a sinistra */
+  --tp-marg:12px;    /* margine della pagina */
+  --tp-spazio:12px;  /* distanza fra i riquadri */
+  /* colori in chiaro */
+  --tp-pag:#f3f4ee; --tp-riq:#ffffff; --tp-testo:#191a17; --tp-grigio:#62655a; --tp-linea:#d9dccf;
+  --tp-tenue:#f2f5e1; --tp-acc:#66740a; --tp-rosso:#b3261e; --tp-surosso:#ffffff; --tp-verde:#007a3a;
+  --tp-nero:#111111; --tp-lime:#c8e600; --tp-velo:rgba(0,0,0,.55); --tp-fuoco:#7a9c00;
+  --tp-scelto:#111111; --tp-suscelto:#c8e600;   /* scelta attiva: nero con scritta lime */
+  /* i nomi già usati nelle app puntano tutti agli stessi colori */
+  --bg:var(--tp-pag); --card:var(--tp-riq); --drawer:var(--tp-riq); --dr:var(--tp-riq);
+  --ink:var(--tp-testo); --tx:var(--tp-testo); --mute:var(--tp-grigio); --mu:var(--tp-grigio);
+  --line:var(--tp-linea); --ln:var(--tp-linea); --soft:var(--tp-tenue);
+  --num:var(--tp-acc); --floatink:var(--tp-acc); --red:var(--tp-rosso); --lm:var(--tp-lime);
+  --scr:var(--tp-velo); --foc:var(--tp-fuoco); --inp:var(--tp-pag);
+}
+/* colori in scuro */
+:root[data-skin=dark],:root.dark{
+  --tp-pag:#191a18; --tp-riq:#242622; --tp-testo:#eceee6; --tp-grigio:#a5a99b; --tp-linea:#3a3d35;
+  --tp-tenue:#2d3022; --tp-acc:#c8e600; --tp-rosso:#ff8a80; --tp-surosso:#111111; --tp-verde:#5fd08f;
+  --tp-nero:#0b0b0b; --tp-velo:rgba(0,0,0,.6); --tp-scelto:#c8e600; --tp-suscelto:#111111;
+  --bg:var(--tp-pag); --card:var(--tp-riq); --drawer:var(--tp-riq); --dr:var(--tp-riq);
+  --ink:var(--tp-testo); --tx:var(--tp-testo); --mute:var(--tp-grigio); --mu:var(--tp-grigio);
+  --line:var(--tp-linea); --ln:var(--tp-linea); --soft:var(--tp-tenue);
+  --num:var(--tp-acc); --floatink:var(--tp-acc); --red:var(--tp-rosso); --inp:var(--tp-pag);
+}
+
+/* ---------- 2. PAGINA ---------- */
+body{font-size:var(--tp-t3);line-height:var(--tp-riga);background:var(--tp-pag);color:var(--tp-testo)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--tp-fuoco);outline-offset:2px}
+@media(max-width:999px){main{padding-left:var(--tp-marg);padding-right:var(--tp-marg);padding-top:var(--tp-marg)}}
+.stack,.stack.screen{gap:var(--tp-spazio)}
+
+/* ---------- 3. BARRA IN ALTO E TESTATA DEL MENÙ: stessa altezza, stesso ordine ----------
+   menù (o freccia indietro) · tricolore · logo · titolo e seconda riga · tre puntini se servono */
+header.bar,header#hd,#drawer .dhead{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:0;
+  height:calc(var(--tp-barra) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0 4px;
+  background:var(--tp-nero);color:#fff;border-bottom:4px solid var(--tp-lime)}
+#drawer .dhead{flex:none;gap:10px;padding-left:16px;padding-right:12px}
+header.bar .ib,header#hd .ic{width:44px;height:44px;flex:none;margin:0;border-radius:22px;color:#fff}
+header .flag,#drawer .dhead .flag,#drawer .dhead .fl{position:static;display:flex;flex:none;height:36px;margin:0;order:0}
+header .flag i,#drawer .dhead .flag i,#drawer .dhead .fl i{display:block;width:5px;height:auto}
+header#hd .flag{order:1} header#hd img{order:2} header#hd .t{order:3} header#hd .t~.ic{order:4}
+header.bar .flag{order:1} header.bar img{order:2} header.bar .bt{order:3}
+#drawer .dhead .flag{order:1} #drawer .dhead img{order:2} #drawer .dhead>div:not(.flag){order:3;min-width:0}
+header.bar img,header#hd img,#drawer .dhead img{width:42px;height:42px;flex:none;margin:0}
+header.bar h1,header#hd .t b,#drawer .dapp,#drawer .dhead b{display:block;margin:0;color:var(--tp-lime);font-size:var(--tp-t1);font-weight:700;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.bar .sub,header#hd .t small,#drawer .dgara,#drawer .dhead small{display:block;margin:2px 0 0;color:#d6d8d0;font-size:var(--tp-t5);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){header.bar h1,header#hd .t b{font-size:19px;letter-spacing:0}}
+#drawer .dapp,#drawer .dhead b{font-size:var(--tp-t3);letter-spacing:0}   /* più piccolo: «SORTEGGIO SPOSTAMENTI» deve starci intero */
+@media(min-width:1000px){body{grid-template-columns:300px minmax(0,1fr)} header.bar,header#hd{padding-left:20px}}
+
+/* ---------- 4. MENÙ LATERALE ---------- */
+@media(max-width:999px){#drawer{width:min(84vw,300px)}}
+#drawer{background:var(--tp-riq);border-right:1px solid var(--tp-linea)}
+#drawer .dnav{padding:8px;gap:0}
+#drawer .ditem{align-items:center;gap:14px;width:100%;min-height:var(--tp-voce);padding:0 14px;border:0;border-radius:var(--tp-ang);background:transparent;color:var(--tp-testo);font-size:var(--tp-t3);font-weight:400;line-height:1.2;text-align:left}
+#drawer .ditem svg{width:24px;height:24px;flex:none;color:inherit}
+#drawer .ditem[aria-current=page]{background:var(--tp-tenue);color:var(--tp-testo);font-weight:700;box-shadow:inset 4px 0 0 var(--tp-lime)}
+#drawer .ditem.cmd,#drawer .ditem.cmd svg{color:var(--tp-acc);font-weight:700}
+#drawer .ditem .badge,#drawer .ditem .bd{margin-left:auto;font-size:var(--tp-t6);font-weight:700;color:var(--tp-grigio)}
+#drawer .dsep{height:1px;margin:6px 10px;background:var(--tp-linea)}
+#drawer .dtit,#drawer .dlab{padding:6px 14px 2px;font-size:var(--tp-t6);font-weight:700;color:var(--tp-grigio)}
+#drawer .dfoot{margin-top:auto;padding:12px 10px;border-top:1px solid var(--tp-linea);font-size:var(--tp-t6);color:var(--tp-grigio);text-align:center;white-space:nowrap}
+@media(max-height:820px){#drawer .ditem{min-height:42px}#drawer .dsep{margin:4px 10px}}
+@media(max-height:700px){#drawer .ditem{min-height:36px}#drawer .dnav{padding:4px 8px}#drawer .dfoot{padding:8px 10px}}
+
+/* ---------- 5. RIQUADRI E TITOLI ---------- */
+.card,#mn .cd,#mn .pz,#mn .sg,#mn .avv,#mn .dati,#mn .ancd{border-radius:var(--tp-ang);border:1px solid var(--tp-linea);background-color:var(--tp-riq)}
+main .screen:not(#v-gara) .card:not(.tutcard):not(.hbk),#mn .cd:not(.tutcard),#mn .pz,#mn .dati,#mn .ancd{padding:var(--tp-spazio) var(--tp-lato)}
+/* la pagina con i turni di Gara a Round (#v-gara) resta fuori: ha misure sue per stare in uno schermo */
+main .screen:not(#v-gara) h2:not(.hgname),main .screen:not(#v-gara) .card h3,#mn h2,#mn .cd h3,#mn .pz h3,main .sec{font-size:var(--tp-t2);line-height:1.2;font-weight:700}
+.infos .card h2,#v-info .card>h3,.pinfo .cd h2{margin:0 0 8px}
+/* etichetta verde in maiuscolo sopra un riquadro di stato */
+main .hlab{font-size:var(--tp-t5);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-acc)}
+main .hbk{padding:var(--tp-spazio) var(--tp-lato);border-left:5px solid var(--tp-rosso)} main .hbk .hlab{color:var(--tp-rosso)}
+/* note */
+main .note,main .setapp .note,#mn .mu,main .nbk,.sugn{font-size:var(--tp-t4);line-height:var(--tp-riga);color:var(--tp-grigio)}
+main .empty,main .arch li.empty,main .hult li.empty{font-size:var(--tp-t4);color:var(--tp-grigio)}
+
+/* ---------- 6. PULSANTI ----------
+   normale: sfondo tenue · principale: lime · elimina: scritta rossa · conferma di eliminazione: rosso pieno */
+.btn{min-height:var(--tp-puls);padding:8px 16px;border:1px solid var(--tp-linea);border-radius:var(--tp-ang);background:var(--tp-tenue);color:var(--tp-testo);font-size:var(--tp-t3);font-weight:700;line-height:1.2;gap:8px}
+.btn svg,.btn svg.i{width:22px;height:22px;flex:none}
+.btn.pri,.btn.hot,.btn.p,.btn.p:disabled{background:var(--tp-lime);border-color:var(--tp-lime);color:#111}
+.btn.warn,.btn.r{color:var(--tp-rosso)}
+#ovSi.warn,.btn.pri.warn,#sh .btn.r{background:var(--tp-rosso);border-color:var(--tp-rosso);color:var(--tp-surosso)}
+.btn:disabled{opacity:.45}
+.btn.sm,main .arch .btn{min-height:var(--tp-pulsp);padding:4px 12px;font-size:var(--tp-t4)}
+.btn.sm svg,main .arch .btn svg{width:20px;height:20px}
+/* sulla pagina o in una finestra lo sfondo è già chiaro: i pulsanti normali sono bianchi */
+main>.btn:not(.p):not(.pri):not(.r),.sheet .btn:not(.pri):not(.hot),#sh .btn:not(.p):not(.r),.shs .btn:not(.p):not(.r),#ov .btn:not(.pri):not(.warn){background:var(--tp-riq)}
+/* messaggi scritti nella pagina */
+.msg.ok{color:var(--tp-verde)}
+/* più e meno, scelte a numero: come i pulsanti normali */
+.stepper button,.chips button,.chips .opt,.sld .stp{background:var(--tp-tenue);border:1px solid var(--tp-linea);border-radius:var(--tp-ang)}
+.conc .btn,.nuova .conc .btn{width:var(--tp-puls);height:auto;min-height:var(--tp-puls);padding:0}
+/* comando che chiude il lavoro in corso: nero con bordo lime sotto */
+.chiudi .btn,.btn.fine{width:100%;min-height:54px;background:var(--tp-nero);color:#fff;border:0;border-bottom:4px solid var(--tp-lime)}
+.chiudi .btn svg,.btn.fine svg{color:var(--tp-lime)}
+
+/* ---------- 7. CAMPI ---------- */
+.screen .f,.sheet .f,.campo,label input:not([type=checkbox]):not([type=file]),.ancd input,.nuova .f{min-height:var(--tp-puls);height:auto;padding:8px 12px;border:1px solid var(--tp-linea);border-radius:var(--tp-ang);background:var(--tp-pag);color:var(--tp-testo);font-size:var(--tp-t3);font-weight:400}
+.screen .f.mi,.nuova .f.mi{min-height:44px}
+.sheet .shc .f,#sh input,#sh .campo,main>label input,main>.campo{background:var(--tp-riq)}
+.screen .f:focus,.sheet .f:focus,.campo:focus,label input:focus{border-color:var(--tp-fuoco);outline:none}
+.screen .f.err,.crow.clash .ff .soc,.crow.dup .ff input[data-ci]{border-color:var(--tp-rosso);box-shadow:0 0 0 2px rgba(179,38,30,.2)}
+label,.nuova label{font-size:var(--tp-t4);color:var(--tp-grigio)}
+input::placeholder,textarea::placeholder{color:var(--tp-grigio);opacity:.8}
+
+/* ---------- 8. INTERRUTTORE: uno solo, 46x28 ---------- */
+.tgl .sw,.toggle .sw,.row>.sw,.tg{flex:none;width:46px;height:28px;border-radius:14px;margin-left:auto;background:var(--tp-linea);position:relative}
+.tgl .sw::after,.toggle .sw::after,.row>.sw::after,.tg::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transform:none}
+[aria-checked=true] .sw,.tgl[aria-checked=true] .sw,.sr[aria-checked=true] .tg,.sw[aria-checked=true] .tg{background:var(--tp-acc)}
+[aria-checked=true] .sw::after,.tgl[aria-checked=true] .sw::after,.sr[aria-checked=true] .tg::after,.sw[aria-checked=true] .tg::after{background:#fff;transform:translateX(18px)}
+.tgl{min-height:44px;font-size:var(--tp-t3)}
+
+/* ---------- 9. SCELTE (turni, ore, schede, filtri): attiva = nero con lime, in scuro lime con nero ---------- */
+.turni button[aria-pressed=true],.chips button[aria-pressed=true],.chips .opt[aria-pressed=true],.tabs button[aria-pressed=true],.chips .chipin.on,
+.or .s,.gg .s,.ct .s,.ch2 .s,.fi .s,.sgm .s,.mpl .s,.cph.s,.cpm .s,.calg button.on,.cg .s,.cy .s{background:var(--tp-scelto)!important;color:var(--tp-suscelto)!important;border-color:var(--tp-scelto)}
+.cpm .s i{color:inherit}
+.ct .s{border-left-color:var(--k)}
+.opt[aria-pressed=true]{background:var(--tp-tenue);color:var(--tp-testo);font-weight:700}
+
+/* ---------- 10. FINESTRE: tutte dal basso, conferme comprese, come Suggerimenti ----------
+   sfondo della pagina, angoli 16, titolo 21, X a destra, nessuna barretta */
+.sheet,#ov,#scrim,#sc{background:var(--tp-velo)}
+.sheet,#ov{align-items:flex-end;padding:0}
+.shc,#ov .card,#sh,.shs{width:100%;max-width:680px;max-height:88vh;background:var(--tp-pag);border:0;border-radius:var(--tp-angf) var(--tp-angf) 0 0}
+.shc,#ov .card{padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+.shc::before,#ov .card::before{display:none}
+.shh h3,#ovT,#sh .h b,.shs .h b{font-size:var(--tp-t1);font-weight:700;line-height:1.2;margin:0}
+.shh{min-height:56px}
+#ov .card>#ovT{margin:16px 0 0} #ovM{margin:8px 0 0;font-size:var(--tp-t3);line-height:var(--tp-riga);color:var(--tp-testo)}
+#ov .acts{display:flex;flex-wrap:nowrap;gap:10px;margin-top:16px} #ov .acts .btn{flex:1;min-width:0} #ovNo{order:1} #ovSi{order:2}
+/* conferme di Gestione Gare: stessi due pulsanti affiancati, Annulla a sinistra */
+#sh .due2{display:flex;gap:10px;margin-top:16px} #sh .due2 .btn{flex:1;min-width:0;width:auto;margin:0}
+@media(min-width:760px){.sheet,#ov{align-items:center}.shc,#ov .card{max-width:560px;border-radius:var(--tp-angf)}}
+/* elenchi di scelte dentro una finestra */
+.sheet .opt:not(.btn):not(.act){min-height:52px;font-size:var(--tp-t3)}
+
+/* ---------- 11. AVVISI IN BASSO: sopra la barra dei pulsanti, 3 secondi e mezzo ---------- */
+#toast,#to{left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:none;width:auto;max-width:520px;margin:0 auto;padding:12px 16px;background:var(--tp-nero);color:#fff;border-left:5px solid var(--tp-lime);border-radius:8px;font-size:var(--tp-t4);line-height:var(--tp-riga);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast button{color:var(--tp-lime);font-size:var(--tp-t4);font-weight:700}
+
+/* ---------- 12. IMPOSTAZIONI ----------
+   riquadri: Aspetto · riquadri propri dell'app · PDF · Backup (sempre ultimo) */
+main .setapp h3{margin:0 0 6px;font-size:var(--tp-t2)}
+main .setapp .kv,#v-impostazioni .setapp .kv{margin:0 0 8px;font-size:var(--tp-t4)}
+#v-impostazioni .setapp h3{font-size:var(--tp-t2)}
+#v-impostazioni .setapp .note{font-size:var(--tp-t4);line-height:var(--tp-riga)}
+#v-impostazioni .setapp .acts .btn{min-height:var(--tp-puls);font-size:var(--tp-t3);background:var(--tp-tenue)}
+#v-impostazioni .setapp .acts .btn.pri{background:var(--tp-lime)}
+#v-impostazioni .setapp .tgl{min-height:44px}
+/* righe con freccia o interruttore (Gestione Gare, .sg.imp): titolo dentro al riquadro, icona semplice.
+   Il quadrato nero con l'icona lime resta per ciò che apre una pagina: Tutorial, scorciatoie, righe di una gara */
+.sg.imp>h2{margin:0!important;padding:var(--tp-spazio) var(--tp-lato) 4px} .sg.imp>h2+.sr{border-top:0}
+.sg.imp .kv,.sg.imp .acts,.sg.imp .note{margin:0 var(--tp-lato) var(--tp-spazio)} .sg.imp .acts{display:flex;gap:8px;flex-wrap:wrap} .sg.imp .acts .btn{width:auto;margin:0}
+.sr{min-height:56px;gap:14px;padding:8px var(--tp-lato)}
+.sg.imp .sr .q,.dark .sg.imp .sr .q{width:24px;height:24px;border-radius:0;background:none;color:var(--tp-grigio)}
+.sg.imp .sr b{font-weight:400} .sr b{font-size:var(--tp-t3)} .sr small{font-size:var(--tp-t4)}
+
+/* ---------- 13. INFO ---------- */
+.kv,.infos .kv{display:grid;grid-template-columns:128px minmax(0,1fr)!important;gap:8px 12px;margin:0;font-size:var(--tp-t4);line-height:var(--tp-riga)}
+.kv dt{color:var(--tp-grigio)} .kv dd{margin:0;font-weight:700} .kv .no{color:var(--tp-rosso)}
+.tutcard>summary b{font-size:var(--tp-t3)} .tutcard>summary small{font-size:var(--tp-t4)}
+.icopy{font-size:var(--tp-t6)} .icopy b{font-size:var(--tp-t4)} .icopy small{font-size:var(--tp-t6)}
+
+/* ---------- 14. BARRA DEI PULSANTI IN FONDO: bianca, linea sopra, pulsanti da 48 ---------- */
+.nacts,.stickyact,.viewing .editbar,.bar:not(header){background:var(--tp-riq);border-top:1px solid var(--tp-linea)}
+.nacts .btn,.stickyact .btn,.editbar .btn,.bar .in .btn{min-height:var(--tp-puls);font-size:var(--tp-t3)}
+@media(max-width:999px){.stickyact{margin-left:calc(-1*var(--tp-marg));margin-right:calc(-1*var(--tp-marg));padding-left:var(--tp-marg);padding-right:var(--tp-marg)}}
 </style>
 </head>
 <body>
@@ -657,7 +836,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem" id="dSugg"><svg class="i"><use href="#i-mail"/></svg>Suggerimenti</button>
   </nav>
   <div id="sync" hidden>Salvataggio solo su questo dispositivo</div>
-  <div class="dfoot dcopy" id="dCopy">© ASD Top Pesca · Tutti i diritti riservati</div>
+  <div class="dfoot dcopy" id="dCopy">© 2026 ASD Top Pesca · Tutti i diritti riservati</div>
 </aside>
 <div id="scrim"></div>
 
@@ -697,7 +876,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       </div>
     </div>
     <div class="editbar"><span id="eStato">Nessuna modifica</span><div class="acts"><button type="button" class="btn" id="eAnn">Annulla</button><button type="button" class="btn pri" id="eSalva">Salva modifiche</button></div></div>
-    <div class="chiudi gest"><button type="button" class="btn" id="gChiudi"><svg class="i"><use href="#i-stop"/></svg>Salva e chiudi gara</button></div>
+    <div class="chiudi gest"><button type="button" class="btn" id="gChiudi"><svg class="i"><use href="#i-stop"/></svg>Chiudi e archivia gara</button></div>
   </section>
 
   <!-- NUOVA GARA -->
@@ -726,7 +905,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <p class="lead" id="leader"></p>
       <div class="scroll"><table id="riepilogo"></table></div>
       <p class="note">In ogni cella: pesci in alto, piazzamento nel turno sotto.</p>
-      <div class="acts"><button class="btn pri" id="btnPdf" hidden>Scarica PDF riepilogo</button><button class="btn" id="btnCopia">Copia classifica come testo</button></div>
+      <div class="acts"><button class="btn pri" id="btnPdf" hidden>PDF riepilogo</button><button class="btn" id="btnCopia">Copia classifica come testo</button></div>
       <p class="msg" id="pdfMsg" aria-live="polite"></p>
       <textarea id="copia" readonly aria-label="Testo della classifica"></textarea>
     </div>
@@ -742,7 +921,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <section class="screen stack" id="v-archivio" hidden aria-labelledby="hA">
     <div class="card">
       <h2 id="hA" style="margin-bottom:10px">Archivio gare</h2>
-      <input class="f" id="cerca" type="search" placeholder="Cerca per nome o vincitore" aria-label="Cerca nell'archivio" hidden style="margin-bottom:6px">
+      <input class="f" id="cerca" type="search" placeholder="Cerca per nome o vincitore" aria-label="Cerca nell’archivio" hidden style="margin-bottom:6px">
       <ul class="arch" id="archList"></ul>
       <p class="msg" id="archMsg" aria-live="polite"></p>
     </div>
@@ -839,7 +1018,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <div class="card"><h3>Classifica finale</h3><ol class="classifica" id="kClass"></ol></div>
     <div class="card"><h3>Dettaglio turni</h3><div class="scroll"><table id="kTab"></table></div><p class="note">In ogni cella: pesci in alto, piazzamento nel turno sotto.</p></div>
     <div class="card" id="kPescCard" hidden><h3>Catture per pescatore</h3><p class="lead" id="kPescLead"></p><div class="scroll"><table id="kPesc"></table></div></div>
-    <div><button class="btn" data-go="archivio"><svg class="i"><use href="#i-prev"/></svg>Torna all'archivio</button></div>
+    <div><button class="btn" data-go="archivio"><svg class="i"><use href="#i-prev"/></svg>Torna all’archivio</button></div>
   </section>
 
   <!-- TUTORIAL -->
@@ -881,7 +1060,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Se nelle gare già fatte un pescatore è scritto in un altro modo (ad esempio BERTI invece di BERTI MARCO), le Statistiche lo contano come due persone. Per sistemarlo:</p>
         <ol class="tsteps"><li>In fondo alla pagina Anagrafica, in <b>Nomi delle gare da collegare</b>, tocca il nome: sotto vedi in quante gare è e il nome dell’elenco che gli somiglia di più.</li><li>Tocca il <b>nome corretto</b>: viene aggiornato in tutte le gare dell’archivio e in quella in corso. Nelle gare dove ci sono già tutti e due non viene modificato, così nessuno è contato due volte.</li><li>Se non c’è tra i suggerimenti, <b>cercalo</b>. Se invece il nome è corretto, aggiungilo all’anagrafica.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/18.webp" alt="Nomi delle gare da collegare" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/19.webp" alt="Correggere un nome" loading="lazy" width="640" height="1315"></figure></div>
-        <p>Si può fare anche senza anagrafica: nella pagina Statistiche tocca un pescatore e poi <b>Correggi o unisci il nome</b>.</p></details>
+        <p>Si può fare anche senza anagrafica: nella pagina Statistiche tocca un pescatore e poi <b>Modifica o unisci il nome</b>.</p></details>
       <details class="rg tut"><summary><span>5 · Iniziare una gara</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tocca <b>Nuova gara</b>: se hai caricato il calendario si apre l’elenco delle gare della stagione.</p>
         <ol class="tsteps"><li>La <b>prossima gara</b> è evidenziata: toccala per sceglierla.</li><li>Le gare <b>già fatte</b> hanno la spunta e si aprono dall’archivio.</li><li><b>Gara fuori calendario</b>, per una gara non prevista.</li><li>Nella pagina Nuova gara <b>nome, data e tipo</b> sono già compilati.</li><li>Controlla il <b>numero di turni</b>.</li><li>Scrivi i <b>concorrenti</b>.</li><li>Solo per i concorrenti di cui vuoi contare le catture di ognuno, scrivi i <b>nomi dei pescatori</b>: se hai l’anagrafica li scegli dalla tendina.</li></ol>
@@ -898,8 +1077,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Un numero molto diverso dagli altri viene colorato in giallo e prima di archiviare la gara l’app chiede di controllarlo.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/08.webp" alt="Mancano dei pesci" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>8 · Chiudere la gara e il PDF</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Salva e chiudi gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>Scarica PDF riepilogo</b> crea il PDF, anche per le gare in archivio: ha il logo della società in testa e in filigrana su ogni pagina, e in fondo il nome e l’email della società.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio: in fondo c’è la firma della società.</li></ol>
-        <div class="tfigs"><figure class="tfig"><img src="tutorial/09.webp" alt="Salva e chiudi gara" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/10.webp" alt="Riepilogo e PDF" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/11.webp" alt="PDF di riepilogo" loading="lazy" width="640" height="361"></figure></div></details>
+        <ol class="tsteps"><li>A fine gara, in fondo alla pagina dei turni, tocca <b>Chiudi e archivia gara</b> e conferma: la gara va in archivio e l’app torna alla pagina principale.</li><li>Dal menù, <b>Riepilogo e PDF</b> mostra pesci e piazzamenti turno per turno. <b>PDF riepilogo</b> crea il PDF, anche per le gare in archivio: ha il logo della società in testa e in filigrana su ogni pagina, e in fondo il nome e l’email della società.</li><li><b>Copia classifica come testo</b>, da incollare in un messaggio: in fondo c’è la firma della società.</li></ol>
+        <div class="tfigs"><figure class="tfig"><img src="tutorial/09.webp" alt="Chiudi e archivia gara" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/10.webp" alt="Riepilogo e PDF" loading="lazy" width="640" height="1315"></figure><figure class="tfig"><img src="tutorial/11.webp" alt="PDF di riepilogo" loading="lazy" width="640" height="361"></figure></div></details>
       <details class="rg tut"><summary><span>9 · Archivio gare</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Tutte le gare chiuse restano nell’<b>Archivio gare</b>.</p>
         <ol class="tsteps"><li>Tocca una gara per aprirla.</li><li>Una gara aperta dall’archivio è in sola lettura: con <b>Modifica</b> puoi correggerla; alla fine l’app chiede se salvare le modifiche.</li></ol>
@@ -907,13 +1086,13 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <details class="rg tut"><summary><span>10 · Statistiche</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>La classifica dei pescatori con il nome, gara dopo gara, per trote catturate.</p>
         <ol class="tsteps"><li>Scegli l’<b>anno</b>.</li><li>Scegli <b>Box</b> o <b>Coppie</b>: restano sempre separati.</li><li>Tocca un nome per vedere media, turno migliore, piazzamenti e tutte le sue gare.</li></ol>
-        <p>Il pescatore si riconosce dal nome: scrivilo sempre allo stesso modo, o sceglilo dall’anagrafica. Se in qualche gara è scritto in un altro modo, nella sua scheda tocca <b>Correggi o unisci il nome</b>: cambia in tutte le gare.</p>
+        <p>Il pescatore si riconosce dal nome: scrivilo sempre allo stesso modo, o sceglilo dall’anagrafica. Se in qualche gara è scritto in un altro modo, nella sua scheda tocca <b>Modifica o unisci il nome</b>: cambia in tutte le gare.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/14.webp" alt="Statistiche" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>11 · Cambiare la gara in corso</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Dal menù, nella sezione Gara in corso, <b>Impostazioni gara</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app chiede i pesci dei turni già giocati.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni gara" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>12 · Impostazioni, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
+      <details class="rg tut"><summary><span>12 · Impostazioni e Info</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>In <b>Impostazioni</b> ci sono le impostazioni dell’app:</p>
         <ol class="tsteps"><li><b>Modalità scura</b>, utile di sera.</li><li><b>Cartella dei PDF</b>: su Android scegli dove salvarli (di base Download › Gara a Round). Su iPhone la scegli ogni volta, con Salva su File.</li><li><b>Esporta backup</b>: salva un file con gara in corso, archivio, calendario e anagrafica. Conviene esportarlo periodicamente e conservarlo: sopra è indicata la data dell’ultimo.</li><li><b>Importa backup</b>: ripristina i dati da un backup, per esempio su un telefono nuovo.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/20.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div>
@@ -943,8 +1122,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 </main>
 
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="card">
-  <div class="shh" style="margin-bottom:6px"><h3 id="ovT">Conferma</h3><button type="button" class="ib" id="ovX" aria-label="Chiudi"><svg class="i"><use href="#i-x"/></svg></button></div><p id="ovM" style="margin:0"></p>
-  <div class="acts" style="margin-top:16px"><button class="btn" id="ovNo">Annulla</button><button class="btn pri" id="ovSi">Conferma</button></div>
+  <div class="shh"><h3 id="ovT">Conferma</h3><button type="button" class="ib" id="ovX" aria-label="Chiudi"><svg class="i"><use href="#i-x"/></svg></button></div><p id="ovM"></p>
+  <div class="acts"><button class="btn" id="ovNo">Annulla</button><button class="btn pri" id="ovSi">Conferma</button></div>
 </div></div>
 <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="shc">
   <div class="shh"><h3 id="shT"></h3><button type="button" class="ib" id="shX" aria-label="Chiudi"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -1005,7 +1184,11 @@ try{if(window.__SEED&&!localStorage.getItem(KEY)&&!localStorage.getItem(AKEY)){
 if(!__l&&!window.__SEED)S={...def(),chiusa:true,nome:''};
 const oggi=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 const fdata=d=>d?new Date(d+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}):'senza data';
-let tt=null;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+// conteggi sempre giusti: «1 turno», «2 turni»
+function pl(n,uno,piu){n=Number(n)||0;return n+' '+(n===1?uno:piu)}
+let tt=null;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
+// quando si apre una conferma o una finestra, l’avviso ancora visibile si chiude subito
+function viaToast(){clearTimeout(tt);$('toast').classList.remove('on')}
 
 // Stessa logica dell'Excel: RANK decrescente + media dei posti a pari merito; turno vuoto = 0
 function pen(t){
@@ -1054,7 +1237,7 @@ function sospetti(soloT){
 function elenco(list,fmtItem){
   const per={};for(const x of list)(per[x.t]=per[x.t]||[]).push(fmtItem(x));
   const righe=Object.keys(per).map(t=>`Turno ${+t+1}: ${per[t].join(', ')}`);
-  return (righe.length>6?righe.slice(0,6).concat(`…e altri ${righe.length-6} turni`):righe).join('\n');
+  return (righe.length>6?righe.slice(0,6).concat(`…e altri ${pl(righe.length-6,'turno','turni')}`):righe).join('\n');
 }
 function segnaZero(list){
   for(const x of list){
@@ -1076,10 +1259,10 @@ function elencoMancanti(l){
   const righe=Object.keys(per).map(t=>{const sq=[];
     for(const x of per[t]){let g=sq.find(y=>y.c===x.c);if(!g)sq.push(g={c:x.c,m:[]});if(x.m)g.m.push(mnome(x.m,x.c.membri.indexOf(x.m)))}
     return `Turno ${+t+1}: `+sq.map(g=>!g.m.length?g.c.nome:g.m.length===g.c.membri.length?`${g.c.nome} (tutti i pescatori)`:`${g.c.nome} (${g.m.join(', ')})`).join(', ')});
-  return (righe.length>6?righe.slice(0,6).concat(`…e altri ${righe.length-6} turni`):righe).join('\n');
+  return (righe.length>6?righe.slice(0,6).concat(`…e altri ${pl(righe.length-6,'turno','turni')}`):righe).join('\n');
 }
 const msgMancanti=l=>`Pesci non inseriti per:\n${elencoMancanti(l)}\n\nSe non hanno catturato nulla verrà inserito 0, altrimenti correggi.`;
-const msgSospetti=l=>`Questi numeri sembrano molto diversi dagli altri:\n${elenco(l,x=>`${x.lab} ${x.v} pesci`)}\n\nSono corretti?`;
+const msgSospetti=l=>`Questi numeri sembrano molto diversi dagli altri:\n${elenco(l,x=>`${x.lab} ${pl(x.v,'pesce','pesci')}`)}\n\nSono corretti?`;
 // cambio turno: andando avanti controlla che i turni già iniziati siano completi
 // primo turno prima di "n" non ancora completo (-1 se sono tutti completi)
 function primoIncompleto(n){for(let t=0;t<n;t++)if(stato(t)!=='done')return t;return -1}
@@ -1091,7 +1274,7 @@ function vaiTurno(n){
   const fatto=k=>{cur=k;renderTurni();renderRighe()};
   if(n<cur)return fatto(n);
   const procedi=()=>{const f=primoIncompleto(n);if(f===-1)return fatto(n);
-    if(f!==cur)fatto(f);toast(`I turni si compilano in ordine: prima completa il turno ${f+1}.`)};
+    if(f!==cur)fatto(f);toast(`I turni si compilano in ordine: prima completa il turno ${f+1}`)};
   const mm=mancanti(cur);
   if(mm.length){ask(msgMancanti(mm),()=>{segnaZero(mm);procedi()},{titolo:'Mancano dei pesci',ok:'Inserisci 0 e continua',no:'Correggi',onNo:()=>vaiA(mm[0])});return}
   procedi();
@@ -1268,7 +1451,7 @@ function updPen(){
   for(const el of document.querySelectorAll('[data-ttot]')){const v=val(cur,el.dataset.ttot);el.firstChild.textContent=v===null?'–':v}
 }
 const htmlClass=r=>r.map(x=>`<li class="p${x.pos}"><div class="pos num">${x.pos}</div>
-    <div><div class="cn">${esc(x.nome)}</div><div class="cd">${x.f} pesci · ${x.g} turni</div></div>
+    <div><div class="cn">${esc(x.nome)}</div><div class="cd">${pl(x.f,'pesce','pesci')} · ${pl(x.g,'turno','turni')}</div></div>
     <div class="tot"><span class="num">${fmt(x.p)}</span><small>penalità</small></div></li>`).join('');
 function htmlTurni(r,P){
   let h='<thead><tr><th>Concorrente</th>'+Array.from({length:S.turni},(_,t)=>`<th>T${t+1}</th>`).join('')+'<th>Pesci</th><th>Pen.</th></tr></thead><tbody>';
@@ -1283,14 +1466,14 @@ function htmlPesc(pr){
 // miglior pescatore della gara: a pari catture tutti quelli a pari merito
 function migliori(pr){const top=pr.filter(p=>p.pos===1&&p.tot>0);if(!top.length)return null;
   const un=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];
-  if(top.length===1)return {html:`Miglior pescatore: <b>${esc(top[0].nome)}</b> (${esc(top[0].team)}) con ${top[0].tot} pesci.`,txt:`Miglior pescatore: ${top[0].nome} (${top[0].team}) con ${top[0].tot} pesci.`};
-  return {html:`Migliori pescatori a pari merito, con ${top[0].tot} pesci: ${un(top.map(p=>`<b>${esc(p.nome)}</b> (${esc(p.team)})`))}.`,txt:`Migliori pescatori a pari merito, con ${top[0].tot} pesci: ${un(top.map(p=>`${p.nome} (${p.team})`))}.`}}
+  if(top.length===1)return {html:`Miglior pescatore: <b>${esc(top[0].nome)}</b> (${esc(top[0].team)}) con ${pl(top[0].tot,'pesce','pesci')}.`,txt:`Miglior pescatore: ${top[0].nome} (${top[0].team}) con ${pl(top[0].tot,'pesce','pesci')}.`};
+  return {html:`Migliori pescatori a pari merito, con ${pl(top[0].tot,'pesce','pesci')}: ${un(top.map(p=>`<b>${esc(p.nome)}</b> (${esc(p.team)})`))}.`,txt:`Migliori pescatori a pari merito, con ${pl(top[0].tot,'pesce','pesci')}: ${un(top.map(p=>`${p.nome} (${p.team})`))}.`}}
 const leadPesc=pr=>{const m=migliori(pr);return m?m.html:'Nessuna cattura inserita.'};
 function renderClass(){
   const {r,P}=totali(),g=giocati();
   $('classifica').innerHTML=htmlClass(r);
-  $('cMeta').textContent=g?`dopo ${g} di ${S.turni} turni`:'nessun turno inserito';
-  const L=r[0];$('leader').innerHTML=g&&L?`In testa <b>${esc(L.nome)}</b> con ${fmt(L.p)} penalità e ${L.f} pesci.`:'Nessun turno inserito.';
+  $('cMeta').textContent=g?`dopo ${g} di ${pl(S.turni,'turno','turni')}`:'nessun turno inserito';
+  const L=r[0];$('leader').innerHTML=g&&L?`In testa <b>${esc(L.nome)}</b> con ${fmt(L.p)} penalità e ${pl(L.f,'pesce','pesci')}.`:'Nessun turno inserito.';
   $('riepilogo').innerHTML=htmlTurni(r,P);
   // catture per pescatore
   $('cardPesc').hidden=!conMembri();
@@ -1316,12 +1499,14 @@ function renderHead(){
   $('dTit').textContent=idle?'':`Gara in corso · ${live.nome||'Gara'}`;
   if(view){$('titolo').textContent='Modifica: '+(S.nome||'gara');$('sottotitolo').textContent='Gara in archivio · '+quanti(S);return}
   if(scr==='scheda'&&arch[schedaId]){const g=arch[schedaId];$('titolo').textContent=g.nome||'Gara';$('sottotitolo').textContent='Gara in archivio';return}
-  if(scr==='home'||(S.chiusa&&!view)){
+  // pagine della gara aperta: nome e dati della gara; Pagina principale: lo stato; altre pagine: il nome della pagina, come nel menù
+  if(!['gara','riepilogo','impgara'].includes(scr)||S.chiusa){
     $('titolo').textContent='Gara a Round';
-    $('sottotitolo').textContent=idle?'Nessuna gara in corso':`In corso: ${live.nome||'Gara'}`;return}
+    const NOMIP={nuova:'Nuova gara',calendario:'Calendario gare',archivio:'Archivio gare',pescatori:'Statistiche',anagrafica:'Anagrafica',impostazioni:'Impostazioni',info:'Info'};
+    $('sottotitolo').textContent=NOMIP[scr]||(idle?'Nessuna gara in corso':`In corso: ${live.nome||'GARA SENZA NOME'}`);return}
   const g=giocati();
   $('titolo').textContent=S.nome||'Gara a round';
-  $('sottotitolo').textContent=[S.data?fdata(S.data):'',quanti(S),`${g} di ${S.turni} turni`].filter(Boolean).join(' · ');
+  $('sottotitolo').textContent=[S.data?fdata(S.data):'',quanti(S),`${g} di ${pl(S.turni,'turno','turni')}`].filter(Boolean).join(' · ');
 }
 // legge una gara diversa da quella mostrata (es. la gara in corso mentre si consulta l'archivio)
 function conGara(st,fn){const keep=S;S=st;try{return fn()}finally{S=keep}}
@@ -1329,21 +1514,21 @@ function renderHome(){
   const live=view?liveS:S;
   renderHomeCal(live);renderHomeBk();
   if(!live||live.chiusa){
-    $('hGara').innerHTML=`<div class="hlab">Nessuna gara in corso</div><p class="note" style="margin:4px 0 0">Per iniziare tocca Nuova gara.</p>
+    $('hGara').innerHTML=`<div class="hlab">Nessuna gara in corso</div><p class="note" style="margin:4px 0 0">Tocca Nuova gara per iniziare.</p>
       <div class="acts"><button class="btn pri" data-go="nuova"><svg class="i"><use href="#i-plus"/></svg>Nuova gara</button></div>`;
   }else{
     const {r}=conGara(live,totali),g=conGara(live,giocati),L=r[0];
     $('hGara').innerHTML=`<div class="hlab">Gara in corso</div><div class="hgname">${esc(live.nome||'Gara')}</div>
-      <div class="hgmeta">${esc([live.data?fdata(live.data):'',quanti(live),`${g} di ${live.turni} turni`].filter(Boolean).join(' · '))}</div>
+      <div class="hgmeta">${esc([live.data?fdata(live.data):'',quanti(live),`${g} di ${pl(live.turni,'turno','turni')}`].filter(Boolean).join(' · '))}</div>
       <div class="hbar"><i style="width:${(g/live.turni*100).toFixed(0)}%"></i></div>
       <p class="hglead">${g&&L?`In testa <b>${esc(L.nome)}</b> con ${fmt(L.p)} penalità.`:'Nessun turno ancora inserito.'}</p>
-      <div class="acts"><button class="btn pri" id="hCont">Continua la gara</button><button class="btn" id="hChiudi">Salva e chiudi</button></div>`;
+      <div class="acts"><button class="btn pri" id="hCont">Continua la gara</button><button class="btn" id="hChiudi">Chiudi e archivia</button></div>`;
     $('hCont').onclick=()=>go('gara');
     $('hChiudi').onclick=chiudiGara;
   }
   const ids=Object.keys(arch).sort((a,b)=>String(arch[b].data||'').localeCompare(String(arch[a].data||''))||String(arch[b].savedAt||'').localeCompare(String(arch[a].savedAt||'')));
   $('hUltime').innerHTML=ids.length?ids.slice(0,3).map(id=>{const g=arch[id];return `<li data-open="${esc(id)}"><div class="arow">${dbox(g.data)}<div><div class="an">${esc(g.nome||'Gara')}</div><div class="ad">${esc(fdata(g.data))}${g.vincitore?' · 1° '+esc(g.vincitore):''}</div></div></div></li>`}).join('')
-    :'<li><div class="ad">Le gare chiuse compariranno qui.</div></li>';
+    :'<li><div class="ad">Le gare archiviate compariranno qui.</div></li>';
   // statistiche dall'archivio: vittorie per concorrente e trote per pescatore
   const vit={},tro={box:{},coppia:{}};
   for(const id of ids){const g=arch[id];if(g.vincitore){const k=norm(g.vincitore);vit[k]=(vit[k]||0)+1}const T=tro[g.tipo];if(!T)continue;
@@ -1362,14 +1547,14 @@ $('hUltime').addEventListener('click',e=>{const li=e.target.closest('[data-open]
 async function chiudiGara(){
   menu(false);
   if(hasData(S)&&!(await verificaGara()))return;
-  const nm=S.nome||'la gara',dati=hasData(S);
-  ask(dati?`"${nm}" verrà chiusa e archiviata. Si può riaprire in qualsiasi momento dall’archivio.`
-          :`"${nm}" non ha risultati: verrà chiusa senza essere archiviata.`,async()=>{
+  const nm=S.nome||'GARA SENZA NOME',dati=hasData(S);
+  ask(dati?`«${nm}» verrà chiusa e archiviata. Si può modificare in qualsiasi momento dall’archivio.`
+          :`«${nm}» non ha risultati: verrà chiusa senza essere archiviata.`,async()=>{
     if(dati&&!(await archivia(true)))return;
     S={...def(),chiusa:true,nome:'',tipo:S.tipo,turni:S.turni,conc:clone(S.conc)};
     cur=0;exp=undefined;save();all();renderArch();go('home');
-    toast(dati?'Gara salvata nell\u2019archivio e chiusa.':'Gara chiusa.');
-  },{titolo:dati?'Salvare e chiudere la gara?':'Chiudere la gara?',ok:dati?'Salva e chiudi':'Chiudi',warn:true});
+    toast(dati?'Gara archiviata':'Gara chiusa');
+  },{titolo:dati?'Chiudere e archiviare la gara?':'Chiudere la gara?',ok:dati?'Chiudi e archivia':'Chiudi'});
 }
 $('gChiudi').onclick=chiudiGara;
 function turniOpts(sel){const v=[8,10,12,14,16,18,20];if(!v.includes(sel)){v.push(sel);v.sort((a,b)=>a-b)}return v.map(n=>`<option value="${n}" ${n===sel?'selected':''}>${n}</option>`).join('')}
@@ -1379,7 +1564,7 @@ function renderSet(){
   $('sTipo').value=S.tipo;const bloc=hasData(S)||Object.keys(S.catture||{}).some(t=>Object.keys(S.catture[t]||{}).length);
   $('sTipo').disabled=bloc;$('sTipoNota').hidden=!bloc;
   setTimeout(syncSel);
-  $('sConc').innerHTML=S.conc.map((c,i)=>`<div class="cblock"><div class="conc"><input class="f" data-ci="${i}" value="${esc(c.nome)}" aria-label="Nome concorrente ${i+1}"><button type="button" class="btn" data-rm="${i}" aria-label="Togli ${esc(c.nome)}" ${S.conc.length<=2?'disabled':''}>×</button></div>`
+  $('sConc').innerHTML=S.conc.map((c,i)=>`<div class="cblock"><div class="conc"><input class="f" data-ci="${i}" value="${esc(c.nome)}" aria-label="Nome concorrente ${i+1}"><button type="button" class="btn" data-rm="${i}" aria-label="Rimuovi ${esc(c.nome)}" ${S.conc.length<=2?'disabled':''}>×</button></div>`
     +((c.membri||[]).length?'<div class="mgrid">'+c.membri.map((m,k)=>`<input class="f mi" data-mi="${i}:${k}" value="${esc(m.nome)}" placeholder="Pescatore ${k+1}" aria-label="Pescatore ${k+1} di ${esc(c.nome)}">`).join('')+'</div>'
       :(NM[S.tipo]&&!Object.values(S.pesci).some(r=>r&&r[c.id]!=null)?`<button type="button" class="btn sm addm" data-addm="${i}">+ Segna i pescatori</button>`:''))+'</div>').join('');
   if(acIn&&!acIn.isConnected)acChiudi();marcaTutti($('sConc'));
@@ -1447,7 +1632,7 @@ function doppio(nm,i){nm=norm(nm);return !!nm&&S.conc.some((c,j)=>j!==i&&norm(c.
 $('sConc').addEventListener('focusin',e=>{if(e.target.dataset.ci!==undefined)e.target.dataset.old=S.conc[+e.target.dataset.ci].nome});
 $('sConc').addEventListener('change',e=>{const t=e.target;if(t.dataset.ci===undefined)return;const i=+t.dataset.ci;
   if(doppio(S.conc[i].nome,i)){S.conc[i].nome=t.dataset.old||'';t.value=S.conc[i].nome;t.classList.remove('err');save();renderRighe();renderClass();
-    toast('Nome già usato da un altro concorrente: ripristinato il precedente.')}});
+    toast('Nome già usato da un altro concorrente: ripristinato il precedente')}});
 function aggiungiConc(){let n=1;while(S.conc.some(c=>c.id==='c'+n))n++;S.conc.push({id:'c'+n,nome:'CONCORRENTE '+(S.conc.length+1),membri:[]});adatta(S);save();all();document.querySelector(`#sConc input[data-ci="${S.conc.length-1}"]`)?.select()}
 
 // ---- Anagrafica: elenco facoltativo dei nomi dei pescatori, per sceglierli invece di scriverli ----
@@ -1459,7 +1644,7 @@ let ANAG=(()=>{try{const a=JSON.parse(localStorage.getItem(ANKEY)||'null');if(a&
 let aSet=null;
 function inAnag(n){if(!aSet)aSet=new Set(ANAG.nomi.map(chiaveA));return aSet.has(chiaveA(n))}
 function saveAnag(){const c=new Intl.Collator('it');ANAG.nomi.sort((a,b)=>c.compare(chiaveA(a),chiaveA(b))||c.compare(a,b));aSet=null;
-  try{localStorage.setItem(ANKEY,JSON.stringify(ANAG))}catch(e){toast('Spazio del telefono pieno: l’anagrafica non è stata salvata.')}
+  try{localStorage.setItem(ANKEY,JSON.stringify(ANAG))}catch(e){toast('Memoria del telefono piena: libera spazio e riprova')}
   $('dAnag').textContent=ANAG.nomi.length||''}
 // aggiunge i nomi che mancano; restituisce quanti ne ha aggiunti
 function aggiungiA(nomi){let k=0;for(const n0 of nomi){const n=nomeA(n0);if(!n||!/[A-Z]/.test(piattoA(n))||inAnag(n))continue;ANAG.nomi.push(n);aSet.add(chiaveA(n));k++}if(k)saveAnag();return k}
@@ -1510,7 +1695,7 @@ function acApri(inp){
 }
 function acScegli(n,agg){const inp=acIn;if(!inp)return;inp.value=n;inp.classList.remove('fuori');inp.title='';
   acZitto=true;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));acZitto=false;acChiudi();
-  if(agg)toast(`${n} è nell’anagrafica.`);
+  if(agg)toast(`${n} è nell’anagrafica`);
   // passa al pescatore dopo, se è ancora vuoto
   const ins=[...inp.closest('.mgrid').querySelectorAll('input.mi')],nx=ins.slice(ins.indexOf(inp)+1).find(x=>!x.value.trim());
   if(nx)nx.focus();else inp.blur()}
@@ -1699,7 +1884,7 @@ $('aFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target
     <div class="acts">${nuovi?`<button type="button" class="btn pri" data-aimp="agg">Aggiungi ${nuovi===1?'il nuovo':'i '+nuovi+' nuovi'}</button>`:''}<button type="button" class="btn" data-aimp="sost">Sostituisci l’elenco</button></div>
     <p class="note">Sostituendo l’elenco, le gare già fatte restano come sono.</p>`)};
 function impA(modo){if(!aImp)return;const {un,file}=aImp;aImp=null;let k;
-  if(modo==='sost'){ANAG={nomi:un.slice(),file,data:oggi()};saveAnag();k=un.length;toast(`Anagrafica caricata: ${k===1?'1 nome':k+' nomi'}.`)}
+  if(modo==='sost'){ANAG={nomi:un.slice(),file,data:oggi()};saveAnag();k=un.length;toast(`Anagrafica caricata: ${k===1?'1 nome':k+' nomi'}`)}
   else{k=aggiungiA(un);ANAG.file=file;ANAG.data=oggi();saveAnag();toast(k?`${k===1?'Aggiunto 1 nome':'Aggiunti '+k+' nomi'} all’anagrafica.`:'Nessun nome nuovo.')}
   renderAnag()}
 function renderAnag(){const n=ANAG.nomi.length;$('dAnag').textContent=n||'';
@@ -1718,20 +1903,20 @@ $('aList').addEventListener('click',e=>{const b=e.target.closest('[data-anome]')
 $('aAdd').onclick=()=>{openSheet('Aggiungi un nome',`<input class="f up" id="aNew" placeholder="Cognome e nome" autocomplete="off" maxlength="60" aria-label="Cognome e nome" enterkeyhint="done">
   <div class="acts"><button type="button" class="btn pri" data-anew>Aggiungi</button></div><p class="msg" id="aNewMsg" aria-live="polite"></p>`);setTimeout(()=>$('aNew')?.focus(),80)};
 function aggiungiNuovo(){const i=$('aNew');if(!i)return;const n=nomeA(i.value),m=$('aNewMsg');
-  if(!n||!/[A-Z]/.test(piattoA(n))){m.textContent='Scrivi cognome e nome.';return}
+  if(!n||!/[A-Z]/.test(piattoA(n))){m.textContent='Scrivi cognome e nome';return}
   if(inAnag(n)){m.textContent=`${n} è già presente.`;i.select();return}
   aggiungiA([n]);renderAnag();m.textContent=`${n} aggiunto all’anagrafica.`;i.value='';i.focus()}
 $('shB').addEventListener('click',e=>{
   const a=e.target.closest('[data-aimp]');if(a){closeSheet();impA(a.dataset.aimp);return}
   if(e.target.closest('[data-anew]')){aggiungiNuovo();return}
   const d=e.target.closest('[data-aed]');if(!d)return;const i=$('aEd'),old=i.dataset.old;
-  if(d.dataset.aed==='del'){ANAG.nomi=ANAG.nomi.filter(x=>x!==old);saveAnag();closeSheet();renderAnag();toast(`${old} rimosso dall’anagrafica.`);return}
-  const n=nomeA(i.value);if(!n||!/[A-Z]/.test(piattoA(n))){toast('Scrivi cognome e nome.');return}
-  if(chiaveA(n)!==chiaveA(old)&&inAnag(n)){toast(`${n} è già nell’anagrafica.`);return}
+  if(d.dataset.aed==='del'){ANAG.nomi=ANAG.nomi.filter(x=>x!==old);saveAnag();closeSheet();renderAnag();toast(`${old} rimosso dall’anagrafica`);return}
+  const n=nomeA(i.value);if(!n||!/[A-Z]/.test(piattoA(n))){toast('Scrivi cognome e nome');return}
+  if(chiaveA(n)!==chiaveA(old)&&inAnag(n)){toast(`${n} è già nell’anagrafica`);return}
   ANAG.nomi=ANAG.nomi.map(x=>x===old?n:x);saveAnag();closeSheet();renderAnag()});
 $('shB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aNew'){e.preventDefault();aggiungiNuovo()}
   if(e.key==='Enter'&&e.target.id==='aEd'){e.preventDefault();$('shB').querySelector('[data-aed="ok"]').click()}});
-$('aSvuota').onclick=()=>ask(`Eliminare tutti i ${ANAG.nomi.length} nomi dall’anagrafica? Le gare già fatte non cambiano e i nomi si potranno scrivere a mano.`,()=>{ANAG={nomi:[],file:'',data:''};saveAnag();$('aQ').value='';renderAnag();toast('Anagrafica svuotata.')},{titolo:'Svuotare l’anagrafica?',ok:'Svuota',warn:true});
+$('aSvuota').onclick=()=>ask(`Eliminare tutti i ${pl(ANAG.nomi.length,'nome','nomi')} dall’anagrafica? Le gare già fatte non cambiano e i nomi si potranno scrivere a mano.`,()=>{ANAG={nomi:[],file:'',data:''};saveAnag();$('aQ').value='';renderAnag();toast('Anagrafica svuotata')},{titolo:'Svuotare l’anagrafica?',ok:'Svuota',warn:true});
 $('dAnag').textContent=ANAG.nomi.length||'';
 // ---- Nomi delle gare: collegare un nome scritto in un altro modo a quello giusto, in tutte le gare ----
 // tutti i pescatori con il nome nelle gare dell'archivio e in quella in corso
@@ -1776,13 +1961,13 @@ async function rinominaPesc(da,a){const kd=chiaveA(da),ka=chiaveA(a);let n=0,sal
 async function collega(a){const da=colDa;if(!da||!a)return;
   const x=nomiGare().get(chiaveA(da)),q=x?x.gare.size:0;
   closeSheet();
-  if(!(await askP(`Sostituire ${da} con ${a} in ${q===1?'1 gara':q+' gare'}? Trote e turni non cambiano.`,{titolo:'Correggere il nome?',ok:'Cambia',no:'Annulla'}))){apriCollega(da);return}
+  if(!(await askP(`Sostituire ${da} con ${a} in ${q===1?'1 gara':q+' gare'}? Trote e turni non cambiano.`,{titolo:'Modificare il nome?',ok:'Modifica',no:'Annulla'}))){apriCollega(da);return}
   const {n,salt}=await rinominaPesc(da,a);if(ANAG.nomi.length&&!inAnag(a))aggiungiA([a]);
   closeSheet();renderArch();if(scr==='pescatori')renderPesc();if(scr==='anagrafica')renderAnag();
-  toast(`${da} sostituito con ${a}${n?' in '+(n===1?'1 gara':n+' gare'):''}.`+(salt?` In ${salt===1?'1 gara':salt+' gare'} c’erano già tutti e due: in quelle gare il nome non è stato modificato.`:''))}
+  toast(`${da} sostituito con ${a}${n?' in '+(n===1?'1 gara':n+' gare'):''}`+(salt?`. In ${salt===1?'1 gara':salt+' gare'} c’erano già tutti e due: in quelle gare il nome non è stato modificato.`:''))}
 $('aFix').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(b)apriCollega(b.dataset.fix)});
 $('shB').addEventListener('click',e=>{const c=e.target.closest('[data-col]');if(c){collega(c.dataset.col);return}
-  if(e.target.closest('[data-coladd]')){const n=colDa;aggiungiA([n]);closeSheet();renderAnag();toast(`${n} è nell’anagrafica.`);return}
+  if(e.target.closest('[data-coladd]')){const n=colDa;aggiungiA([n]);closeSheet();renderAnag();toast(`${n} è nell’anagrafica`);return}
   if(e.target.closest('[data-pcol]'))apriCollega(e.target.closest('[data-pcol]').dataset.pcol)});
 $('shB').addEventListener('input',e=>{if(e.target.id==='colQ')renderColL()});
 // accesso in sola lettura per le prove automatiche
@@ -1795,10 +1980,10 @@ function renderNuova(){
   if(!nv){nv={nome:'',data:oggi(),turni:live.turni,tipo:live.tipo&&live.tipo!=='squadre'?live.tipo:'box',conc:live.conc.map(c=>({nome:c.nome,membri:(c.membri||[]).map(m=>m.nome)}))};nvAdatta()}
   $('nNome').value=nv.nome;$('nData').value=nv.data;$('nTipo').value=nv.tipo;
   $('nTurni').innerHTML=turniOpts(nv.turni);
-  $('nConc').innerHTML=nv.conc.map((c,i)=>`<div class="cblock"><div class="conc"><input class="f" data-ni="${i}" value="${esc(c.nome)}" placeholder="Concorrente ${i+1}" aria-label="Concorrente ${i+1}"><button type="button" class="btn" data-nrm="${i}" aria-label="Togli concorrente ${i+1}" ${nv.conc.length<=2?'disabled':''}>×</button></div>`
+  $('nConc').innerHTML=nv.conc.map((c,i)=>`<div class="cblock"><div class="conc"><input class="f" data-ni="${i}" value="${esc(c.nome)}" placeholder="Concorrente ${i+1}" aria-label="Concorrente ${i+1}"><button type="button" class="btn" data-nrm="${i}" aria-label="Rimuovi concorrente ${i+1}" ${nv.conc.length<=2?'disabled':''}>×</button></div>`
     +(c.membri.length?'<div class="mgrid">'+c.membri.map((m,k)=>`<input class="f mi" data-nmi="${i}:${k}" value="${esc(m)}" placeholder="Pescatore ${k+1}" aria-label="Pescatore ${k+1} di ${esc(c.nome||'concorrente '+(i+1))}">`).join('')+'</div>':'')+'</div>').join('');
   const dc=nv.calId&&calTutte().find(g=>g.id===nv.calId);
-  $('nNota').textContent=(dc?'Dal calendario: '+[dc.l,dc.o?'org. '+dc.o:''].filter(Boolean).join(' · ')+'. ':'')+(!live.chiusa&&hasData(live)?`"${live.nome||'Gara in corso'}" verrà salvata in archivio.`:'Potrai cambiare tutto anche dopo, dalle impostazioni.');
+  $('nNota').textContent=(dc?'Dal calendario: '+[dc.l,dc.o?'org. '+dc.o:''].filter(Boolean).join(' · ')+'. ':'')+(!live.chiusa&&hasData(live)?`«${live.nome||'GARA SENZA NOME'}» verrà archiviata.`:'Si può modificare anche dopo, in Impostazioni gara.');
   $('nPescNota').hidden=!NM[nv.tipo];$('nAnagNota').textContent=ANAG.nomi.length?' Scrivendo si apre la tendina con i nomi dell’anagrafica; quelli in arancione non sono nell’elenco.':'';
   $('nMsg').textContent='';syncSel();acChiudi();marcaTutti($('nConc'));
 }
@@ -1827,19 +2012,19 @@ $('nVia').onclick=async()=>{
   S={...def(),tipo:nv.tipo,nome:nv.nome.trim()||('GARA DEL '+fdata(nv.data).toUpperCase()),data:nv.data,turni:nv.turni,...(nv.calId?{calId:nv.calId}:{}),
     conc:sq.map((c,i)=>({id:'c'+(i+1),nome:c.nome,membri:(NM[nv.tipo]&&c.membri.some(Boolean)?c.membri:[]).map((m,k)=>({id:`c${i+1}m${k+1}`,nome:m}))}))};
   adatta(S);cur=0;exp=undefined;nv=null;save();all();renderArch();go('gara');
-  toast(`Gara «${S.nome}» iniziata.`);
+  toast(`Gara «${S.nome}» iniziata`);
 };
 
 // ---- Archivio ----
 async function archivia(quiet){
-  if(!hasData(S)){toast('Non ci sono ancora risultati da archiviare.');return false}
+  if(!hasData(S)){toast('Non ci sono ancora risultati da archiviare');return false}
   await flushAll();
   const id=S.archId&&arch[S.archId]?S.archId:(S.archId||newId());
   S.archId=id;const body=withMeta(S);
   try{if(db)await db.collection('archivio').doc(id).set(body)}
-  catch(e){toast(e&&e.code==='quota_exceeded'?'Archivio pieno: elimina alcune gare vecchie e riprova.':'Archiviazione non riuscita: riprova.');return false}
+  catch(e){toast(e&&e.code==='quota_exceeded'?'Archivio pieno: elimina alcune gare vecchie e riprova':'Archiviazione non riuscita: riprova');return false}
   arch[id]=body;saveArchLocal();save();renderArch();
-  if(!quiet)toast(`"${S.nome||'Gara'}" salvata in archivio.`);
+  if(!quiet)toast('Gara archiviata');
   return true;
 }
 function apri(id){if(!arch[id])return;schedaId=id;go('scheda')}
@@ -1848,8 +2033,8 @@ function renderScheda(){
   conGara(st,()=>{
     const {r,P}=totali(),gi=giocati(),L=r[0];
     $('kNome').textContent=st.nome||'Gara';
-    $('kMeta').textContent=[st.data?fdata(st.data):'',quanti(st),`${st.turni} turni`].filter(Boolean).join(' · ');
-    $('kLead').innerHTML=gi&&L?`Vince <b>${esc(L.nome)}</b> con ${fmt(L.p)} penalità e ${L.f} pesci.`:'Nessun turno inserito.';
+    $('kMeta').textContent=[st.data?fdata(st.data):'',quanti(st),`${pl(st.turni,'turno','turni')}`].filter(Boolean).join(' · ');
+    $('kLead').innerHTML=gi&&L?`Vince <b>${esc(L.nome)}</b> con ${fmt(L.p)} penalità e ${pl(L.f,'pesce','pesci')}.`:'Nessun turno inserito.';
     $('kClass').innerHTML=htmlClass(r);$('kTab').innerHTML=htmlTurni(r,P);
     $('kPescCard').hidden=!conMembri();if(conMembri()){const pr=pescatori();$('kPescLead').innerHTML=leadPesc(pr);$('kPesc').innerHTML=htmlPesc(pr)}
   });
@@ -1857,9 +2042,9 @@ function renderScheda(){
 }
 $('kPdf').onclick=()=>scaricaPdf(strip(arch[schedaId]),$('kMsg'));
 $('kDel').onclick=()=>{const id=schedaId,g=arch[id];if(!g)return;
-  ask(`"${g.nome||'Questa gara'}" verrà eliminata definitivamente dall'archivio.`,async()=>{
-    try{if(db)await db.collection('archivio').doc(id).delete()}catch(e){toast('Eliminazione non riuscita: riprova.');return}
-    delete arch[id];saveArchLocal();renderArch();go('archivio');toast('Gara eliminata.')},{titolo:'Eliminare la gara?',ok:'Elimina',warn:true})};
+  ask(`«${g.nome||'GARA SENZA NOME'}» verrà eliminata. L’operazione non può essere annullata.`,async()=>{
+    try{if(db)await db.collection('archivio').doc(id).delete()}catch(e){toast('Eliminazione non riuscita: riprova');return}
+    delete arch[id];saveArchLocal();renderArch();go('archivio');toast('Gara eliminata')},{titolo:'Eliminare la gara?',ok:'Elimina',warn:true})};
 $('kMod').onclick=async()=>{
   const id=schedaId;if(!arch[id]||readOnly)return;
   await flushAll();
@@ -1870,17 +2055,17 @@ const editDirty=()=>!!view&&JSON.stringify(S)!==editOrig;
 function endEdit(){view=null;S=liveS?clone(liveS):S;liveS=null;cur=turnoAttuale();exp=undefined;document.body.classList.remove('viewing');all();renderArch()}
 function esciEdit(next){
   const fine=()=>{endEdit();go(next||'scheda')};
-  if(editDirty())ask('Le modifiche fatte a questa gara non sono state salvate e andranno perse.',fine,{titolo:'Uscire senza salvare?',ok:'Esci senza salvare',warn:true});
+  if(editDirty())ask('Le modifiche non sono state salvate e andranno perse.',fine,{titolo:'Uscire senza salvare?',ok:'Esci senza salvare',warn:true});
   else fine();
 }
 $('eAnn').onclick=()=>esciEdit('scheda');
 $('eSalva').onclick=async()=>{
   if(!editDirty()){esciEdit('scheda');return}
   if(!(await verificaGara()))return;
-  ask(`Le correzioni a "${S.nome||'questa gara'}" vengono salvate nell'archivio al posto dei dati precedenti.`,async()=>{
+  ask(`I dati precedenti di «${S.nome||'GARA SENZA NOME'}» verranno sostituiti.`,async()=>{
     const id=view,body=withMeta(S);
-    try{if(db)await db.collection('archivio').doc(id).set(body)}catch(e){toast('Salvataggio non riuscito: riprova.');return}
-    arch[id]=body;saveArchLocal();endEdit();go('scheda');toast('Modifiche salvate.');
+    try{if(db)await db.collection('archivio').doc(id).set(body)}catch(e){toast('Salvataggio non riuscito: riprova');return}
+    arch[id]=body;saveArchLocal();endEdit();go('scheda');toast('Modifiche salvate');
   },{titolo:'Salvare le modifiche?',ok:'Salva'});
 };
 function dbox(d){if(!d)return '<span class="dbox nd" aria-hidden="true"><b>–</b></span>';const x=new Date(d+'T12:00');
@@ -1891,10 +2076,10 @@ function renderArch(){
   $('dCount').textContent=ids.length||'';if(scr==='home')renderHome();
   const list=ids.map(id=>({id,...arch[id]})).filter(g=>!q||String(g.nome).toLowerCase().includes(q)||String(g.vincitore).toLowerCase().includes(q))
     .sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))||String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
-  $('archList').innerHTML=ids.length===0?'<li><div class="ad">Nessuna gara in archivio. Quando una gara è finita premi "Salva e chiudi gara" in fondo alla schermata della gara.</div></li>'
+  $('archList').innerHTML=ids.length===0?'<li><div class="ad">Nessuna gara in archivio.</div></li>'
     :list.length===0?'<li><div class="ad">Nessuna gara trovata.</div></li>'
     :list.map(g=>`<li><div class="arow">${dbox(g.data)}<div><div class="an">${esc(g.nome||'Gara senza nome')}</div>
-      <div class="ad">${esc(fdata(g.data))} · ${Number(g.giocati)||0} turni · ${quanti(g)}${g.vincitore?' · 1° '+esc(g.vincitore):''}</div></div></div>
+      <div class="ad">${esc(fdata(g.data))} · ${pl(Number(g.giocati)||0,'turno','turni')} · ${quanti(g)}${g.vincitore?' · 1° '+esc(g.vincitore):''}</div></div></div>
       <div class="acts"><button class="btn pri" data-open="${esc(g.id)}">Apri</button>
       <button class="btn" data-pdf="${esc(g.id)}" ${$('btnPdf').hidden?'hidden':''}>PDF</button></div></li>`).join('');
   if(scr==='scheda')renderScheda();
@@ -1914,14 +2099,14 @@ $('bkExp').onclick=async()=>{
     const dl=await claude.use('downloads');if(!dl){m.textContent='Il salvataggio dei file non è disponibile qui.';return}
     const b={app:'gara-round',versione:1,societa:SOC.nome,creato_con:'Gara a Round '+APP_VER,esportato:new Date().toISOString(),corrente:clone(view?liveS:S),archivio:clone(arch),calendario:clone(CALS),anagrafica:clone(ANAG)};
     const fn=`TopPesca_backup-gare_${oggi()}.json`,res=await dl.save({filename:fn,data:JSON.stringify(b)});try{localStorage.setItem('gara-round-ultimo-backup',String(Date.now()))}catch(x){}
-    const na=Object.keys(arch).length,ca=Object.keys(CALS).sort();m.textContent=`Backup ${res&&res.status==='ready'?'pronto':'salvato'}: ${S&&!S.chiusa?'gara in corso, ':''}${na===1?'1 gara':na+' gare'} in archivio${ca.length?' e calendario '+ca.join(', '):''}.`;fileSalvato(fn,res&&res.where,false);renderBkDati();
-  }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato.':'Non è stato possibile salvare il backup.'}
+    m.textContent=res&&res.where?'Backup salvato in '+res.where:res&&res.status==='ready'?'Backup pronto':'Backup salvato';fileSalvato(fn,res&&res.where,false);renderBkDati();
+  }catch(e){m.textContent=e&&e.code==='declined'?'Salvataggio annullato':'Backup non riuscito: riprova'}
 };
 $('bkImp').onchange=async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   const m=$('bkMsg');m.textContent='';let b;
-  try{b=JSON.parse(await f.text())}catch(x){m.textContent='Il file scelto non è un backup valido.';return}
-  if(!b||b.app!=='gara-round'||!b.archivio||typeof b.archivio!=='object'){m.textContent='Il file scelto non è un backup di questa app.';return}
+  try{b=JSON.parse(await f.text())}catch(x){m.textContent='Il file non è un backup di Gara a Round';return}
+  if(!b||b.app!=='gara-round'||!b.archivio||typeof b.archivio!=='object'){m.textContent='Il file non è un backup di Gara a Round';return}
   const add={};
   for(const [id,g] of Object.entries(b.archivio))if(okId(id)&&g&&Array.isArray(g.conc))add[id]=g;
   const c=b.corrente;
@@ -1930,21 +2115,20 @@ $('bkImp').onchange=async e=>{
   const calB=b.calendario&&typeof b.calendario==='object'?b.calendario:{},calN=Object.keys(calB).filter(a=>/^20\d\d$/.test(a)&&!CALS[a]&&calB[a]&&Array.isArray(calB[a].gare)).sort();
   // nomi dell'anagrafica nel backup che qui mancano
   const anV=new Set(),anB=(b.anagrafica&&Array.isArray(b.anagrafica.nomi)?b.anagrafica.nomi:[]).map(nomeA).filter(n=>{const k=chiaveA(n);if(!k||!/[A-Z]/.test(k)||inAnag(n)||anV.has(k))return false;anV.add(k);return true});
-  if(!ids.length&&!calN.length&&!anB.length){m.textContent='Nel backup non ci sono gare.';return}
-  if(!fare.length&&!calN.length&&!anB.length){m.textContent='Tutte le gare del backup sono già in archivio.';return}
-  const nn=nuove.length,na=agg.length,parti=[];if(nn)parti.push(nn===1?'1 gara nuova':nn+' gare nuove');if(na)parti.push(na===1?'1 gara più aggiornata di quella che hai':na+' gare più aggiornate di quelle che hai');
+  if(!ids.length&&!calN.length&&!anB.length){m.textContent='Il backup non contiene dati';return}
+  if(!fare.length&&!calN.length&&!anB.length){m.textContent='Tutti i dati del backup erano già presenti';return}
+  const nn=nuove.length,na=agg.length,parti=[];if(nn)parti.push(nn===1?'1 gara nuova':nn+' gare nuove');if(na)parti.push(na===1?'1 gara più aggiornata di quella presente':na+' gare più aggiornate di quelle presenti');
   if(calN.length)parti.push('il calendario '+calN.join(' e '));
   if(anB.length)parti.push((anB.length===1?'1 nome':anB.length+' nomi')+' per l’anagrafica');
-  ask(`Contenuto del backup: ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. ${fare.length?'Aggiungerle all’archivio?':'Aggiungerlo?'} La gara in corso non viene toccata.`,async()=>{
+  ask(`Contiene ${parti.join(', ').replace(/, ([^,]*)$/,' e $1')}. Verrà aggiunto ai dati presenti, che non vengono eliminati.`,async()=>{
     calN.forEach(a=>{CALS[a]=pulisciCal(calB[a],a)});if(calN.length){saveCal();renderHome()}
     if(anB.length){const vuota=!ANAG.nomi.length;aggiungiA(anB);if(vuota){ANAG.file=String(b.anagrafica.file||'')||'backup';ANAG.data=String(b.anagrafica.data||'')||oggi();saveAnag()}if(scr==='anagrafica')renderAnag()}
-    const fattoAltro=[calN.length?'calendario '+calN.join(' e ')+' aggiunto':'',anB.length?(anB.length===1?'1 nome aggiunto':anB.length+' nomi aggiunti')+' all’anagrafica':''].filter(Boolean).join(', ');
-    if(!fare.length){m.textContent=`Importazione completata: ${fattoAltro}.`;return}
+        if(!fare.length){m.textContent='Backup importato';return}
     let ok=0;
     for(const id of fare){const g=add[id],full=withMeta(Object.assign(strip(g),{archId:id}));if(g.savedAt)full.savedAt=String(g.savedAt);
       try{if(db)await db.collection('archivio').doc(id).set(full);arch[id]=full;ok++}catch(x){}}
     saveArchLocal();renderArch();
-    m.textContent=ok===fare.length?`Importazione completata: ${ok} ${ok===1?'gara importata':'gare importate'} nell'archivio${fattoAltro?', '+fattoAltro:''}.`:`${ok===1?'Importata 1 gara':'Importate '+ok+' gare'} su ${fare.length}: riprova per le altre.`},{titolo:'Importare il backup?',ok:'Importa'});
+    m.textContent=ok===fare.length?'Backup importato':`Importate ${ok} gare su ${fare.length}: riprova per le altre`},{titolo:'Importare il backup?',ok:'Importa'});
 };
 
 // ---- Pescatori: trote, turni e piazzamenti di chi ha il nome nei box e nelle coppie, gara per gara ----
@@ -1973,7 +2157,7 @@ function renderPesc(){const anni=[...new Set(Object.values(arch).map(annoG).filt
     :'Qui compaiono i pescatori con il nome nei box e nelle coppie, quando le loro gare sono in archivio: trote, turni, media e piazzamenti, stagione per stagione.';
   $('pCard').hidden=!L.length;
   $('pList').innerHTML=L.map(q=>`<li class="${q.n<=3?'p'+q.n:''}" data-pesc="${esc(q.nome)}"><span class="pos">${q.n}</span><div><div class="cn">${esc(q.nome)}</div>
-    <div class="cd">${q.gare.length===1?'1 gara':q.gare.length+' gare'} · ${q.turni} turni · ${fmt1(q.media)} a turno</div></div><div class="tot"><span class="num">${q.trote}</span><small>trote</small></div></li>`).join('')}
+    <div class="cd">${q.gare.length===1?'1 gara':q.gare.length+' gare'} · ${pl(q.turni,'turno','turni')} · ${fmt1(q.media)} a turno</div></div><div class="tot"><span class="num">${q.trote}</span><small>trote</small></div></li>`).join('')}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-panno]');if(y){pAnno=y.dataset.panno;renderPesc();return}
   const tp=e.target.closest('[data-ptipo]');if(tp){pTipo=tp.dataset.ptipo;renderPesc();return}
   const r=e.target.closest('#pList [data-pesc]');if(r)schedaPesc(r.dataset.pesc)});
@@ -1981,18 +2165,18 @@ function schedaPesc(k){const q=statPesc(pAnno,pTipo).find(x=>x.nome===k);if(!q)r
   const kv=[['Gare',q.gare.length],['Turni',q.turni],['Trote',q.trote],['Media a turno',fmt1(q.media)],['Turno migliore',q.best.v+' trote · '+q.best.g],
     ['Miglior piazzamento',q.pos<99?q.pos+'°'+(q.vitt?' · '+(q.vitt===1?'1 vittoria':q.vitt+' vittorie'):''):'–']];
   openSheet(q.nome+' · '+(pTipo==='box'?'Box':'Coppie')+(pAnno?' '+pAnno:''),`<dl class="kv pkv">${kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-    <h4 class="sgh">Gara per gara</h4><div class="opts">${q.gare.map(x=>`<button type="button" class="opt rv" data-capri="${esc(x.id)}">${dbox(x.data)}<span class="rvt"><b>${esc(x.gara)}</b><small>${esc(x.team)}${x.pos?' · '+x.pos+'° di '+x.nc:''} · ${x.turni} turni</small></span><span class="pt"><b>${x.trote}</b><small>${fmt1(x.trote/x.turni)} a turno</small></span></button>`).join('')}</div>
+    <h4 class="sgh">Gara per gara</h4><div class="opts">${q.gare.map(x=>`<button type="button" class="opt rv" data-capri="${esc(x.id)}">${dbox(x.data)}<span class="rvt"><b>${esc(x.gara)}</b><small>${esc(x.team)}${x.pos?' · '+x.pos+'° di '+x.nc:''} · ${pl(x.turni,'turno','turni')}</small></span><span class="pt"><b>${x.trote}</b><small>${fmt1(x.trote/x.turni)} a turno</small></span></button>`).join('')}</div>
     <p class="note">La posizione è quella della squadra nella classifica finale della gara. Tocca una gara per aprirla.</p>
-    <div class="acts"><button type="button" class="btn" data-pcol="${esc(q.nome)}">Correggi o unisci il nome</button></div>
+    <div class="acts"><button type="button" class="btn" data-pcol="${esc(q.nome)}">Modifica o unisci il nome</button></div>
     <p class="note">Se lo stesso pescatore è scritto in due modi (ad esempio BERTI e BERTI MARCO), correggi qui il nome: viene aggiornato in tutte le gare.</p>`,null)}
 // ---- Promemoria del backup in Pagina principale: dopo 30 giorni (o se non è mai stato fatto) ----
 function renderHomeBk(){const el=$('hBk');let ub=0,rim=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0;rim=+localStorage.getItem('gara-round-backup-dopo')||0}catch(e){}
   const n=Object.keys(arch).length,gb=ub?Math.floor((Date.now()-ub)/864e5):-1;
   if(!n||$('bkExp').hidden||(gb>=0&&gb<=30)||Date.now()<rim){el.hidden=true;return}
-  el.hidden=false;el.innerHTML=`<div class="hlab">Backup da fare</div><p class="note" style="margin:4px 0 0">${gb<0?'Nessun backup eseguito.':'Ultimo backup di '+gb+' giorni fa.'} Esporta un backup con ${n===1?'la gara':'le '+n+' gare'} dell\u2019archivio${Object.keys(CALS).length?' e il calendario':''} per non perderli in caso di cambio o guasto del telefono.</p>
+  el.hidden=false;el.innerHTML=`<div class="hlab">Backup da fare</div><p class="note" style="margin:4px 0 0">${gb<0?'Nessun backup eseguito.':'Ultimo backup di '+gb+' giorni fa.'} Esporta un backup con ${n===1?'la gara':'le '+n+' gare'} dell\u2019archivio${Object.keys(CALS).length?' e il calendario':''} per non perdere i dati in caso di cambio o guasto del telefono.</p>
     <div class="acts"><button type="button" class="btn pri" id="hBkSi"><svg class="i"><use href="#i-save"/></svg>Esporta backup</button><button type="button" class="btn" id="hBkNo">Più tardi</button></div>`;
   $('hBkSi').onclick=async()=>{await $('bkExp').onclick();renderHomeBk();if($('sheet').hidden&&$('bkMsg').textContent)toast($('bkMsg').textContent)};
-  $('hBkNo').onclick=()=>{try{localStorage.setItem('gara-round-backup-dopo',String(Date.now()+7*864e5))}catch(e){}el.hidden=true;toast('Promemoria rinviato di una settimana.')}}
+  $('hBkNo').onclick=()=>{try{localStorage.setItem('gara-round-backup-dopo',String(Date.now()+7*864e5))}catch(e){}el.hidden=true;toast('Promemoria rinviato di una settimana')}}
 
 // ---- Calendario delle gare a round ----
 // A inizio anno si carica il calendario (PDF o Excel, lo legge cal.js, lo stesso dell'app Iscrizioni):
@@ -2025,7 +2209,7 @@ function renderHomeCal(live){const el=$('hCal');
   if(live&&!live.chiusa){el.hidden=true;return}
   const p=prossima(),anno=String(new Date().getFullYear());
   if(!p){if(Object.keys(CALS).some(a=>a>=anno)){el.hidden=true;return}
-    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario gare</div><p class="note" style="margin:4px 0 0">Carica il calendario dell'anno: le gare a round vengono riconosciute e mostrate qui, una alla volta.</p>
+    el.hidden=false;el.innerHTML=`<div class="hlab">Calendario gare</div><p class="note" style="margin:4px 0 0">Carica il calendario dell’anno: le gare a round vengono riconosciute e mostrate qui, una alla volta.</p>
       <div class="acts"><button class="btn" data-go="calendario"><svg class="i"><use href="#i-cal"/></svg>Carica il calendario</button></div>`;return}
   el.hidden=false;
   el.innerHTML=`<div class="hlab">Prossima gara a round</div><div class="arow">${dbox(p.d)}<div><div class="hgname">${esc(p.nome)}</div>
@@ -2085,14 +2269,14 @@ function apriXlsx(buf){const u8=new Uint8Array(buf);
  return fogli}
 async function leggiCal(f){const b=await f.arrayBuffer(),u=new Uint8Array(b),h=String.fromCharCode(...u.slice(0,5)),d=new Date(),annoDef=d.getFullYear()+(d.getMonth()>=10?1:0);
   if(typeof CAL==='undefined')await script('lib/cal.js');
-  if(h==='%PDF-'){const P=await CAL.pagine(await libPdf(),b);if(!P.some(p=>p.length))throw Error('Il PDF è una foto o una scansione: non contiene testo da leggere.');return CAL.chiudi(CAL.daPagine(P),f.name,annoDef)}
+  if(h==='%PDF-'){const P=await CAL.pagine(await libPdf(),b);if(!P.some(p=>p.length))throw Error('Il PDF è una scansione: non contiene testo da leggere');return CAL.chiudi(CAL.daPagine(P),f.name,annoDef)}
   if(u[0]===80&&u[1]===75){if(!window.fflate)await script('lib/fflate.js');return CAL.chiudi(CAL.daFogli(apriXlsx(b)),f.name,annoDef)}
   throw Error('Serve il calendario in PDF o in Excel (.xlsx).')}
 $('calFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const m=$('calMsg');m.textContent='Lettura del calendario…';
   let r;try{r=await leggiCal(f)}catch(x){m.textContent='Impossibile leggere il calendario. '+(x&&/^(Non |Il PDF|Serve)/.test(x.message||'')?x.message.replace(/([^.])$/,'$1.'):'Il file non è un calendario: usa il PDF o l\u2019Excel del calendario.');return}
   m.textContent='';const a=String(r.anno),visti=new Set();
   const gare=r.gare.filter(aRound).map(e=>{let id=a+':'+chiaveR(e);if(visti.has(id))id+=' '+e.d;visti.add(id);return{id,d:e.d,nome:nomeRound(e),tipo:tipoRound(e),l:e.l||'',o:e.o||'',n:e.n||'',on:true}});
-  if(!gare.length){m.textContent=`Calendario ${a}: ${r.gare.length} gare, nessuna box o a coppie.`;return}
+  if(!gare.length){m.textContent=`Calendario ${a}: ${pl(r.gare.length,'gara','gare')}, nessuna box o a coppie.`;return}
   const prima=CALS[a];if(prima)gare.forEach(g=>{const v=prima.gare.find(x=>x.id===g.id);if(v&&!v.on)g.on=false});
   apriRev({a,gare,file:f.name,tot:r.gare.length,prima,giusto:r.giusto})};
 function apriRev(R){rev=R;const{a,gare,prima}=R;let diff='',warn='';
@@ -2101,7 +2285,7 @@ function apriRev(R){rev=R;const{a,gare,prima}=R;let diff='',warn='';
     const r=[];if(sp.length)r.push('<b>Spostate:</b> '+sp.map(g=>`${esc(g.nome)} dal ${fdata(prima.gare.find(y=>y.id===g.id).d)} al ${fdata(g.d)}`).join('; '));
     if(nu.length)r.push('<b>Nuove:</b> '+nu.map(g=>esc(g.nome)+' ('+fdata(g.d)+')').join('; '));if(to.length)r.push('<b>Tolte:</b> '+to.map(g=>esc(g.nome)).join('; '));
     diff=`<div class="rvdiff">${r.length?'Differenze rispetto al calendario '+a+' salvato: '+r.join('<br>'):'Il calendario '+a+' è identico a quello salvato.'}</div>`}
-  const intro=R.file?`Calendario ${a}: ${R.tot} gare, di cui ${gare.length} a round. Tocca una gara per toglierla o rimetterla.`:`Tocca una gara per toglierla o rimetterla tra quelle proposte.`;
+  const intro=R.file?`Calendario ${a}: ${pl(R.tot,'gara','gare')}, di cui ${gare.length} a round. Tocca una gara per toglierla o rimetterla.`:`Tocca una gara per toglierla o rimetterla tra quelle proposte.`;
   openSheet(R.file?'Gare a round del '+a:'Scegli le gare del '+a,`<p class="note" style="margin:0 0 10px">${intro}</p>${warn}${diff}<div class="opts">${gare.map((g,i)=>`<button type="button" class="opt rv" data-rv="${i}" aria-pressed="${g.on}">${dbox(g.d)}<span class="rvt"><b>${esc(g.nome)}</b><small>${esc([fdata(g.d),g.l].filter(Boolean).join(' · '))}</small></span><svg class="i ck"><use href="#i-check"/></svg></button>`).join('')}</div>
     <div class="shacts"><button type="button" class="btn pri" data-rvok>${R.file?'Salva il calendario':'Salva'}</button></div>`,null)}
 $('calScegli').onclick=()=>{const C=CALS[calAnno];if(C)apriRev({a:calAnno,gare:clone(C.gare)})};
@@ -2109,12 +2293,12 @@ $('shB').addEventListener('click',e=>{if(!rev)return;const b=e.target.closest('[
   if(b){const g=rev.gare[+b.dataset.rv];g.on=!g.on;b.setAttribute('aria-pressed',g.on);return}
   if(e.target.closest('[data-rvok]')){const R=rev,n=R.gare.filter(g=>g.on).length;rev=null;
     CALS[R.a]=pulisciCal({file:R.file||(CALS[R.a]||{}).file,caricato:R.file?oggi():(CALS[R.a]||{}).caricato,gare:R.gare},R.a);saveCal();closeSheet();calAnno=R.a;renderCal();renderHome();
-    toast(R.file?`Calendario ${R.a} salvato: ${n} ${n===1?'gara':'gare'} a round.`:'Fatto.')}});
+    toast(R.file?`Calendario ${R.a} salvato: ${n} ${n===1?'gara':'gare'} a round.`:'Modifiche salvate')}});
 
 // ---- Finestra di conferma ----
 let okFn=null;
 let noFn=null;
-function ask(m,fn,o){o=o||{};$('ovT').textContent=o.titolo||'Conferma';$('ovSi').textContent=o.ok||'Conferma';$('ovSi').classList.toggle('warn',!!o.warn);
+function ask(m,fn,o){o=o||{};viaToast();$('ovT').textContent=o.titolo||'Conferma';$('ovSi').textContent=o.ok||'Conferma';$('ovSi').classList.toggle('warn',!!o.warn);
   $('ovNo').textContent=o.no||'Annulla';$('ovM').textContent=m;okFn=fn;noFn=o.onNo||null;$('ov').classList.add('on');blocca();$('ovNo').focus()}
 function askP(m,o){return new Promise(res=>ask(m,()=>res(true),Object.assign({},o,{onNo:()=>res(false)})))}
 function closeAsk(){$('ov').classList.remove('on');blocca();okFn=null;noFn=null}
@@ -2124,12 +2308,12 @@ $('ovX').onclick=closeAsk;$('ovSi').onclick=()=>{const f=okFn;closeAsk();f&&f()}
 // ---- Copia testo e PDF ----
 $('btnCopia').onclick=async()=>{
   const {r}=totali(),g=giocati();
-  let txt=`${S.nome||'Gara a round'} – classifica dopo ${g} ${g===1?'turno':'turni'}\n`+r.map(x=>`${x.pos}° ${x.nome} – ${fmt(x.p)} penalità, ${x.f} pesci`).join('\n');
+  let txt=`${S.nome||'Gara a round'} – classifica dopo ${g} ${g===1?'turno':'turni'}\n`+r.map(x=>`${x.pos}° ${x.nome} – ${fmt(x.p)} penalità, ${pl(x.f,'pesce','pesci')}`).join('\n');
   if(conMembri()){const m=migliori(pescatori());if(m)txt+=`\n\n${m.txt.replace(/\.$/,'')}`}
   txt+=`\n\n${SOC.nome} · Gara a Round`;
   const ta=$('copia');ta.value=txt;
   try{if(window.AndroidBridge&&AndroidBridge.copy){if(AndroidBridge.copy(txt)!=='ok')throw 0}else await navigator.clipboard.writeText(txt);
-    toast('Classifica copiata: incollala su WhatsApp o Facebook.');ta.style.display='none'}
+    toast('Testo copiato');ta.style.display='none'}
   catch(e){ta.style.display='block';ta.select()}
 };
 // logo della società (cerchio con sfondo trasparente): PDF e intestazioni dell'app
@@ -2149,7 +2333,7 @@ function makePdf(jsPDF){
   doc.setProperties({title:String(S.nome||'Gara a round'),subject:'Classifica gara a round · '+SOC.nome,author:SOC.nome,creator:'Gara a Round '+APP_VER+' · '+SOC.nome,keywords:'ASD Top Pesca, gara a round, pesca, classifica'});
   const clean=s=>String(s??'').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
   const d=S.data?new Date(S.data+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'';
-  const sub=clean([d,quanti(S),`${S.turni} turni`].filter(Boolean).join('  ·  '));
+  const sub=clean([d,quanti(S),`${pl(S.turni,'turno','turni')}`].filter(Boolean).join('  ·  '));
   // intestazione grande sulla prima pagina, fascia sottile sulle altre
   const bandiera=(x,y,h,w)=>{[[0,146,70],[255,255,255],[206,43,55]].forEach((c,i)=>{doc.setFillColor(...c);doc.rect(x+i*w,y,w,h,'F')})};
   doc.setFillColor(...deep);doc.rect(0,0,W,32,'F');doc.setFillColor(...flt);doc.rect(0,32,W,1.6,'F');
@@ -2183,7 +2367,7 @@ function makePdf(jsPDF){
     y=doc.lastAutoTable.finalY+11;
   }
   const stile={font:F,textColor:ink,lineColor:linea,lineWidth:.2};
-  sezione('Classifica',giocati()<S.turni?`Dopo ${giocati()} di ${S.turni} turni.`:'',D=>({theme:'grid',
+  sezione('Classifica',giocati()<S.turni?`Dopo ${giocati()} di ${pl(S.turni,'turno','turni')}.`:'',D=>({theme:'grid',
     head:[['Pos.','Concorrente','Penalità','Pesci','Turni']],
     body:r.map(x=>[x.pos+'°',clean(x.nome),fmt(x.p),String(x.f),String(x.g)]),
     styles:Object.assign({fontSize:11,cellPadding:2.6},stile),
@@ -2238,10 +2422,10 @@ async function scaricaPdf(st,m){
     m.textContent='Creazione del PDF…';await new Promise(r=>setTimeout(r,30));
     const keep=S;S=st;let data,name;
     try{data=makePdf(window.jspdf.jsPDF);name=pdfName()}finally{S=keep}
-    const res=await dl.save({filename:name,data});m.textContent=res&&res.status==='ready'?'PDF pronto.':'PDF salvato.';fileSalvato(name,res&&res.where,true);
+    const res=await dl.save({filename:name,data});m.textContent=res&&res.where?'PDF salvato in '+res.where:res&&res.status==='ready'?'PDF pronto':'PDF salvato';fileSalvato(name,res&&res.where,true);
   }catch(e){
     const c=e&&e.code;
-    m.textContent=c==='declined'?'Download annullato.':c==='rate_limited'?'Richiesta già in corso: riprova tra qualche secondo.':c==='host_unavailable'?'Questa app non può salvare file: apri la pagina da un browser o dal computer.':'Impossibile creare il PDF.';
+    m.textContent=c==='declined'?'Download annullato.':c==='rate_limited'?'Richiesta già in corso: riprova tra qualche secondo.':c==='host_unavailable'?'Questa app non può salvare file: apri la pagina da un browser o dal computer.':'Impossibile creare il PDF: riprova';
   }
 }
 
@@ -2267,7 +2451,7 @@ function syncSel(){
 const titolo=el=>(document.querySelector(`label[for="${el.id}B"]`)?.textContent||el.getAttribute('aria-label')||'Scegli').trim();
 let shEl=null,shBack=null,calY=0,calM=0;
 function openSheet(t,html,el,sg){
-  shEl=el;shBack=document.activeElement;$('shT').textContent=t;$('shB').innerHTML=html;
+  viaToast();shEl=el;shBack=document.activeElement;$('shT').textContent=t;$('shB').innerHTML=html;
   $('sheet').classList.toggle('sg',!!sg);
   $('sheet').hidden=false;blocca();requestAnimationFrame(()=>$('sheet').classList.add('on'));
   if(sg){try{document.activeElement&&document.activeElement.blur()}catch(e){}return}
@@ -2314,16 +2498,16 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.08',APP_DATA='2026-12-28';
+const APP_VER='2.36',APP_DATA='2026-12-29';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
   let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
   const app_=[
-    ['Nome app','Gara a Round'],
-    ['Descrizione','Classifica in tempo reale delle gare di pesca a round'],
+    ['Nome','Gara a Round'],
+    ['Descrizione','Classifica in tempo reale delle gare a round'],
     ['Versione',`v${APP_VER} del ${dt(APP_DATA+'T12:00:00')}`],
-    ['Compatibilità',web?'iPhone e iPad (web app)':'Android 5 e successivi'],
+    ['Compatibilità',web?'iPhone e iPad (web app)':'Android 5 o successivi'],
     ['Salvataggio','Su questo telefono'],
     ['Internet','No'],
     ['Permessi','Nessuno'],
@@ -2359,16 +2543,16 @@ function renderPdfDir(){
     let r='0|Download › Gara a Round';try{r=String(ab.cartellaPdf())}catch(e){}
     const scelta=r[0]==='1',nome=r.slice(2)||'Download › Gara a Round';
     card.hidden=false;$('sPdfDir').textContent=nome;$('sPdfActs').hidden=false;
-    $('sPdfNota').textContent=scelta?'Il backup resta in Download › Gara a Round.':'';$('sPdfNota').hidden=!scelta;
+    $('sPdfNota').textContent='Vale solo per i PDF. Gli altri file restano in Download › Gara a Round.';$('sPdfNota').hidden=false;
     $('sPdfScegli').lastChild.textContent=scelta?'Cambia cartella':'Scegli la cartella';$('sPdfStd').hidden=!scelta;
   }else if(window.__WEBAPP){
     card.hidden=false;$('sPdfDir').textContent='La scegli ogni volta';$('sPdfActs').hidden=true;
     $('sPdfNota').hidden=false;$('sPdfNota').textContent='Al salvataggio tocca «Salva o condividi», poi «Salva su File».';
   }else card.hidden=true;
 }
-window.__cartellaPdf=nome=>{renderPdfDir();if(nome)toast('I PDF verranno salvati in '+nome+'.');else if(nome===null)toast('Nessuna cartella scelta: resta quella precedente.')};
-$('sPdfScegli').onclick=()=>{try{AndroidBridge.scegliCartella()}catch(e){toast('Impossibile aprire la scelta della cartella.')}};
-$('sPdfStd').onclick=()=>{try{AndroidBridge.cartellaStandard()}catch(e){}renderPdfDir();toast('Cartella dei PDF: Download › Gara a Round.')};
+window.__cartellaPdf=nome=>{renderPdfDir();if(nome)toast('I PDF verranno salvati in '+nome);else if(nome===null)toast('Nessuna cartella scelta: resta quella precedente')};
+$('sPdfScegli').onclick=()=>{try{AndroidBridge.scegliCartella()}catch(e){toast('Impossibile aprire la scelta della cartella')}};
+$('sPdfStd').onclick=()=>{try{AndroidBridge.cartellaStandard()}catch(e){}renderPdfDir();toast('I PDF verranno salvati in Download › Gara a Round')};
 function renderSetApp(){renderBkDati();renderPdfDir()}
 // ---- Finestra "file salvato" (app Android): Apri / Condividi con la grafica dell'app ----
 window.__toast=m=>toast(m);
@@ -2390,11 +2574,11 @@ function fileSalvato(nome,dove,pdf){
 const MAIL='asd.top.pesca@gmail.com';
 $('dSugg').onclick=()=>{menu(false);openSheet('Suggerimenti',`<p style="margin:0">Per proposte di miglioramento o segnalazioni di errori scrivi a:</p>
   <p class="mail">${MAIL}</p>
-  <div class="opts"><button type="button" class="opt act" data-mail><svg class="i"><use href="#i-mail"/></svg>Scrivi una mail</button>
-  <button type="button" class="opt act" data-copymail><svg class="i"><use href="#i-copy-sg"/></svg>Copia l\u2019indirizzo</button></div>
-  <p class="note">Descrivi la modifica proposta o l’errore e, se possibile, allega uno screenshot. Versione dell\u2019app: ${APP_VER}.</p>`,null,true)};
+  <div class="sgb"><button type="button" class="btn" data-mail><svg class="i"><use href="#i-mail"/></svg>Scrivi una mail</button>
+  <button type="button" class="btn" data-copymail><svg class="i"><use href="#i-copy-sg"/></svg>Copia l\u2019indirizzo</button></div>
+  <p class="note">Descrivi la proposta o l’errore e, se possibile, allega uno screenshot. Versione dell\u2019app: ${APP_VER}.</p>`,null,true)};
 $('shB').addEventListener('click',async e=>{
-  if(e.target.closest('[data-wcond]')){const r=await window.__condividi();if(r!=='annullato')closeSheet();if(r==='errore')toast('Impossibile aprire la condivisione: riprova.');return}
+  if(e.target.closest('[data-wcond]')){const r=await window.__condividi();if(r!=='annullato')closeSheet();if(r==='errore')toast('Impossibile aprire la condivisione: riprova');return}
   if(e.target.closest('[data-wscar]')){closeSheet();window.__scarica();return}
   if(e.target.closest('[data-fapri]')){closeSheet();AndroidBridge.apri();return}
   if(e.target.closest('[data-fcond]')){closeSheet();AndroidBridge.condividi();return}
@@ -2411,7 +2595,7 @@ $('shB').addEventListener('click',async e=>{
 // ---- Avvio ----
 cur=turnoAttuale();all();renderArch();go(location.hash.slice(1)||'home');
 // app Android: dati ripresi dalla copia di sicurezza all'apertura
-if(window.__recuperati)setTimeout(()=>toast('Dati ripristinati dalla copia di sicurezza.'),700);
+if(window.__recuperati)setTimeout(()=>toast('Dati danneggiati: ripristinata la copia di sicurezza'),700);
 
 (async()=>{try{const dl=await claude.use('downloads');if(dl){$('btnPdf').hidden=false;$('bkExp').hidden=false;renderArch()}}catch(e){}})();
 (async()=>{

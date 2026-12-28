@@ -52,7 +52,7 @@
       var c=!!navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js').catch(function(){});
       navigator.serviceWorker.addEventListener('controllerchange',function(){
-        if(c&&window.__toast)window.__toast('App aggiornata: chiudila e riaprila per usare la nuova versione.')});
+        if(c&&window.__toast)window.__toast('App aggiornata: chiudila e riaprila per usare la nuova versione')});
     });
   }
 })();
