@@ -257,7 +257,8 @@ body.idle .run,body.idle #v-impgara .setgara{display:none}
 body.ingara [data-go="nuova"],body.ingara [data-prep]{opacity:.42}
 body.ingara .ditem[data-go="nuova"]{pointer-events:none;cursor:default}
 /* Info: nota della società in fondo allo schermo */
-#v-info:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - var(--hb,66px) - 34px)}
+#v-info:not([hidden]){display:flex;flex-direction:column}
+#v-info .icopy{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #v-info .icopy{margin-top:auto}
 #v-info .kv{grid-template-columns:8.4em minmax(0,1fr)}
 
@@ -2282,7 +2283,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.01',APP_DATA='2026-12-28';
+const APP_VER='2.35.02',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
@@ -2292,8 +2293,8 @@ function renderInfo(){
     ['Descrizione','Classifica in tempo reale delle gare di pesca a round'],
     ['Versione',`v${APP_VER} del ${dt(APP_DATA+'T12:00:00')}`],
     ['Compatibilità',web?'iPhone e iPad (web app)':'Android 5 e successivi'],
-    ['Salvataggio',app?'Su questo telefono':$('sync').textContent],
-    ['Internet','Non serve'],
+    ['Salvataggio','Su questo telefono'],
+    ['Internet','No'],
     ['Permessi','Nessuno'],
     ['Ultimo backup',ub?dt(ub):'NESSUNO',!ub],
   ];
@@ -2305,7 +2306,12 @@ function renderInfo(){
   const kv=r=>r.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
   $('iApp').innerHTML=kv(app_);$('iDati').innerHTML=kv(dati);
   $('iCopy').innerHTML=`<b>App realizzata per l’${esc(SOC.nome)}</b><small>© ${new Date().getFullYear()} ${esc(SOC.nome)} · Tutti i diritti riservati</small>`;
+  requestAnimationFrame(fitInfo);
 }
+// Info: le scritte della società restano attaccate al fondo dello schermo
+function fitInfo(){const v=$('v-info');if(v.hidden)return;const pb=parseFloat(getComputedStyle(v.parentElement).paddingBottom)||0;
+  v.style.minHeight='';v.style.marginBottom=-pb+'px';v.style.minHeight=Math.max(0,innerHeight-(v.getBoundingClientRect().top+scrollY))+'px'}
+addEventListener('resize',()=>requestAnimationFrame(fitInfo));
 // ---- Impostazioni: backup e cartella dei PDF ----
 function renderBkDati(){
   let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
