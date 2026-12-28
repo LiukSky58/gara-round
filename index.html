@@ -2392,7 +2392,7 @@ $('dSugg').onclick=()=>{menu(false);openSheet('Suggerimenti',`<p style="margin:0
   <p class="mail">${MAIL}</p>
   <div class="opts"><button type="button" class="opt act" data-mail><svg class="i"><use href="#i-mail"/></svg>Scrivi una mail</button>
   <button type="button" class="opt act" data-copymail><svg class="i"><use href="#i-copy-sg"/></svg>Copia l\u2019indirizzo</button></div>
-  <p class="note">Spiega cosa vorresti cambiare e, se puoi, allega uno screenshot. Versione dell\u2019app: ${APP_VER}.</p>`,null,true)};
+  <p class="note">Descrivi la modifica proposta o l’errore e, se possibile, allega uno screenshot. Versione dell\u2019app: ${APP_VER}.</p>`,null,true)};
 $('shB').addEventListener('click',async e=>{
   if(e.target.closest('[data-wcond]')){const r=await window.__condividi();if(r!=='annullato')closeSheet();if(r==='errore')toast('Impossibile aprire la condivisione: riprova.');return}
   if(e.target.closest('[data-wscar]')){closeSheet();window.__scarica();return}
