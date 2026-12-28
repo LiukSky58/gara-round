@@ -2498,7 +2498,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.36',APP_DATA='2026-12-29';
+const APP_VER='3.00',APP_DATA='2026-12-29';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
