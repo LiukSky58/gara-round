@@ -255,10 +255,11 @@ body.idle .run,body.idle #v-impgara .setgara{display:none}
 .setapp .kv{margin:2px 0 10px}#sPdfActs[hidden]{display:none}.setapp .kv .no{color:var(--red)}.setapp .msg:empty{display:none}
 /* Nuova gara spenta quando c'è già una gara in corso */
 body.ingara [data-go="nuova"],body.ingara [data-prep]{opacity:.42}
-body.ingara .ditem[data-go="nuova"]:hover{background:transparent}
+body.ingara .ditem[data-go="nuova"]{pointer-events:none;cursor:default}
 /* Info: nota della società in fondo allo schermo */
 #v-info:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - var(--hb,66px) - 34px)}
 #v-info .icopy{margin-top:auto}
+#v-info .kv{grid-template-columns:8.4em minmax(0,1fr)}
 
 /* pulsante in fondo alla gara */
 .chiudi{margin-top:14px}
@@ -641,7 +642,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <div class="card"><div class="chead"><h3 style="margin:0">Ultime gare</h3><button class="btn sm" data-go="archivio">Archivio</button></div><ul class="arch" id="hUltime"></ul></div>
       <div class="card"><h3>Statistiche</h3><div id="hStat"></div></div>
     </div>
-    <img class="logo filig" alt="" width="240" height="240">
   </section>
 
   <!-- GARA IN CORSO -->
@@ -902,12 +902,12 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 
   <!-- INFO (come nell'app Iscrizioni Gare) -->
   <section class="screen stack infos" id="v-info" hidden aria-labelledby="hI">
-    <div class="card infohead">
-      <img class="logo" alt="" width="76" height="76">
-      <div><h2 id="hI">Gara a Round</h2><b class="ver" id="iVer"></b><p>Classifica in tempo reale delle gare di pesca a round · ASD Top Pesca</p></div>
+    <div class="card">
+      <h2 id="hI">App</h2>
+      <dl class="kv" id="iApp"></dl>
     </div>
     <div class="card">
-      <h2>App e dati</h2>
+      <h2>Dati</h2>
       <dl class="kv" id="iDati"></dl>
     </div>
     <footer class="icopy" id="iCopy"></footer>
@@ -1120,6 +1120,7 @@ const SCREENS=['home','gara','nuova','riepilogo','archivio','pescatori','anagraf
 const NOGARA='C’è già una gara in corso: chiudila prima di iniziarne una nuova.';
 // con una gara in corso i pulsanti che aprono una Nuova gara sono spenti (anche quelli disegnati dopo: calendario, pagina principale)
 function marcaNuova(){const ing=document.body.classList.contains('ingara');
+  const dn=document.querySelector('.ditem[data-go="nuova"]');if(dn)dn.disabled=ing;
   for(const b of document.querySelectorAll('[data-go="nuova"],[data-prep]'))if(ing)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled')}
 new MutationObserver(()=>{if(document.body.classList.contains('ingara'))marcaNuova()}).observe(document.querySelector('main'),{childList:true,subtree:true});
 function go(name){
@@ -2281,22 +2282,29 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35',APP_DATA='2026-12-28';
+const APP_VER='2.35.01',APP_DATA='2026-12-28';
 function renderInfo(){
-  const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
-  $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
-  const righe=[
-    ['Versione',APP_VER],
-    ['Aggiornata il',fdata(APP_DATA)],
+  const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
+  const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
+  let ub=0;try{ub=+localStorage.getItem('gara-round-ultimo-backup')||0}catch(e){}
+  const app_=[
+    ['Nome app','Gara a Round'],
+    ['Descrizione','Classifica in tempo reale delle gare di pesca a round'],
+    ['Versione',`v${APP_VER} del ${dt(APP_DATA+'T12:00:00')}`],
     ['Compatibilità',web?'iPhone e iPad (web app)':'Android 5 e successivi'],
-    ['Salvataggio',app?'Dati salvati su questo telefono':$('sync').textContent],
-    ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
-    ['Gare in archivio',String(n)],
+    ['Salvataggio',app?'Su questo telefono':$('sync').textContent],
     ['Internet','Non serve'],
     ['Permessi','Nessuno'],
+    ['Ultimo backup',ub?dt(ub):'NESSUNO',!ub],
   ];
+  const dati=[
+    ['Gara in corso',live&&!live.chiusa?(live.nome||'Gara')+' · '+quanti(live):'Nessuna'],
+    ['Gare in archivio',String(n)],
+    ['Anagrafica',ANAG.nomi.length?(ANAG.nomi.length===1?'1 nome':ANAG.nomi.length+' nomi'):'Non caricata'],
+  ];
+  const kv=r=>r.map(([k,v,no])=>`<dt>${esc(k)}</dt><dd${no?' class="no"':''}>${esc(v)}</dd>`).join('');
+  $('iApp').innerHTML=kv(app_);$('iDati').innerHTML=kv(dati);
   $('iCopy').innerHTML=`<b>App realizzata per l’${esc(SOC.nome)}</b><small>© ${new Date().getFullYear()} ${esc(SOC.nome)} · Tutti i diritti riservati</small>`;
-  $('iDati').innerHTML=righe.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
 }
 // ---- Impostazioni: backup e cartella dei PDF ----
 function renderBkDati(){
