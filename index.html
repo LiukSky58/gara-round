@@ -91,6 +91,7 @@ body.menu #scrim{display:block}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
 [aria-checked=true] .sw{background:var(--deep)}
 [aria-checked=true] .sw::after{transform:translateX(18px)}
+.tgl{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;margin-top:6px;padding:0;border:0;background:transparent;color:var(--ink);font:400 17px Carl,sans-serif;text-align:left;cursor:pointer}.tgl>svg.i{width:22px;height:22px;flex:none;color:var(--mute)}
 .dfoot{margin-top:auto;padding:14px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}.dcopy{text-align:center}
 
 /* schermate */
@@ -333,6 +334,22 @@ td.t{font-weight:700}
 .opt.act{justify-content:flex-start;gap:14px}.opt.act svg{width:22px;height:22px;color:var(--mute)}
 .fsname{font-weight:600;margin:0 0 4px;word-break:break-all}
 .mail{font:700 20px Carl,sans-serif;color:var(--floatink);margin:6px 0 12px;word-break:break-all}
+/* Suggerimenti: finestra identica a quella dell'app Sorteggio Spostamenti */
+#sheet.sg{background:rgba(0,0,0,.55)}
+#sheet.sg .shc{max-width:680px;background:var(--bg);border-radius:16px 16px 0 0;padding:6px 16px 20px;padding-bottom:max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain;transform:none;transition:none}
+#sheet.sg .shc::before{display:none}
+@media(min-width:700px){#sheet.sg{align-items:flex-end}#sheet.sg .shc{border-radius:16px 16px 0 0}}
+@media(min-width:760px){#sheet.sg{align-items:center}#sheet.sg .shc{border-radius:16px;max-width:560px}}
+#sheet.sg .shh{gap:10px;min-height:56px}
+#sheet.sg .shh h3{font:700 20px/1.35 Carl,sans-serif}
+#sheet.sg .shh .ib{width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);margin:0 -10px 0 -8px;padding:0}
+#sheet.sg #shB p{font-size:17px;line-height:1.35}
+#sheet.sg #shB .mail{font:700 20px/1.35 Carl,sans-serif;margin:6px 0 12px}
+#sheet.sg #shB .note{font-size:15px;line-height:1.35;color:var(--mute);margin:8px 0 0}
+#sheet.sg .opts{display:flex;flex-direction:column;gap:8px}
+#sheet.sg .opt.act{justify-content:flex-start;gap:14px;width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 17px/1.35 Carl,sans-serif}
+#sheet.sg .opt.act:active{opacity:.8}
+#sheet.sg .opt.act svg{width:22px;height:22px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;max-width:calc(100% - 32px);background:#0b2a33;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
 #toast.on{display:block}
 .ro .step button,.ro .step input{pointer-events:none;opacity:.6}
@@ -560,7 +577,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-copy-sg" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -588,8 +605,6 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
     <button class="ditem" data-go="impostazioni"><svg class="i"><use href="#i-set"/></svg>Impostazioni</button>
     <button class="ditem" data-go="tutorial"><svg class="i"><use href="#i-libro"/></svg>Tutorial</button>
     <button class="ditem" data-go="info"><svg class="i"><use href="#i-info"/></svg>Info</button>
-    <div class="dsep"></div>
-    <button class="ditem" id="dTema" role="switch" aria-checked="false"><svg class="i"><use href="#i-moon"/></svg>Modalità scura<span class="sw" aria-hidden="true"></span></button>
     <div class="dsep"></div>
     <button class="ditem" id="dSugg"><svg class="i"><use href="#i-mail"/></svg>Suggerimenti</button>
   </nav>
@@ -755,7 +770,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       <div class="stack">
         <div class="card">
           <h3>Aspetto</h3>
-          <select class="f" id="sTema" aria-label="Aspetto"><option value="auto">Automatico (come il telefono)</option><option value="light">Chiaro</option><option value="dark">Scuro (antracite)</option></select>
+          <button type="button" class="tgl" id="sTema" role="switch" aria-checked="false"><svg class="i"><use href="#i-moon"/></svg><span>Modalità scura</span><span class="sw" aria-hidden="true"></span></button>
         </div>
       </div>
     </div>
@@ -790,7 +805,7 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Tocca le tre righe in alto a sinistra. Da qui raggiungi tutte le pagine.</p>
         <ol class="tsteps"><li><b>Nuova gara</b>: comincia una gara.</li><li>Sotto la <b>Pagina principale</b> ci sono il <b>Calendario gare</b>, con le gare a round dell’anno, e l’<b>Archivio gare</b>, con le gare chiuse.</li><li><b>Statistiche</b> (trote e medie dei pescatori, stagione per stagione) e <b>Anagrafica</b> (l’elenco dei nomi).</li><li>Tra due righe, <b>Impostazioni</b> della gara in corso, <b>Tutorial</b> e <b>Info</b>.</li></ol>
         <p>Quando una gara è aperta, subito sotto Nuova gara compare la sezione <b>Gara in corso</b>, con i turni e il riepilogo.</p>
-        <p>In fondo trovi la <b>modalità scura</b> e i <b>Suggerimenti</b>, per scrivere alla società.</p>
+        <p>In fondo trovi i <b>Suggerimenti</b>, per scrivere alla società.</p>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/02.webp" alt="Menù laterale" loading="lazy" width="640" height="1315"></figure></div></details>
       <details class="rg tut"><summary><span>3 · Caricare il calendario</span><svg class="i"><use href="#i-next"/></svg></summary>
         <p>Si fa una volta a inizio anno, con il PDF o l’Excel del calendario delle gare.</p>
@@ -838,8 +853,8 @@ main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
         <p>Dal menù, <b>Impostazioni</b>: puoi cambiare nome, data, turni e tipo della gara in corso.</p>
         <ol class="tsteps"><li>Correggi il nome di un concorrente o dei suoi pescatori.</li><li><b>Aggiungi concorrente</b>, anche a gara iniziata: l’app ti chiede i pesci dei turni già fatti.</li></ol>
         <div class="tfigs"><figure class="tfig"><img src="tutorial/15.webp" alt="Impostazioni" loading="lazy" width="640" height="1315"></figure></div></details>
-      <details class="rg tut"><summary><span>12 · Tema scuro, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
-        <p>Dal menù accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e, in fondo, a chi appartiene l’app. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
+      <details class="rg tut"><summary><span>12 · Modalità scura, Info e aggiornamenti</span><svg class="i"><use href="#i-next"/></svg></summary>
+        <p>In <b>Impostazioni</b> accendi la <b>modalità scura</b>, comoda di sera. In <b>Info</b> trovi la versione dell’app, lo stato dei dati, la data dell’ultimo backup e, in fondo, a chi appartiene l’app. Le regole dei punti sono qui sotto, in fondo al Tutorial.</p>
         <p>Su iPhone l’app si aggiorna da sola quando la riapri. Su Android si installa la nuova versione sopra la vecchia: le gare restano.</p></details>
     </div>
     <div class="card">
@@ -1341,11 +1356,10 @@ $('prev').onclick=()=>vaiTurno(cur-1);
 $('next').onclick=()=>vaiTurno(cur+1);
 
 // ---- Impostazioni ----
-function syncTema(d,p){$('dTema').setAttribute('aria-checked',!!d);$('sTema').value=p||'auto';syncSel()}
+function syncTema(d){$('sTema').setAttribute('aria-checked',d?'true':'false')}
 window.__onSkin=syncTema;
 syncTema(document.documentElement.dataset.skin==='dark',window.__skinPref?window.__skinPref():'auto');
-$('sTema').onchange=e=>{if(window.__setSkin)window.__setSkin(e.target.value)};
-$('dTema').onclick=()=>{const d=document.documentElement.dataset.skin==='dark';if(window.__setSkin)window.__setSkin(d?'light':'dark')};
+$('sTema').onclick=()=>{const d=document.documentElement.dataset.skin==='dark';if(window.__setSkin)window.__setSkin(d?'light':'dark')};
 $('sNome').oninput=e=>{S.nome=e.target.value.toUpperCase();save();renderClass()};
 $('sData').onchange=e=>{S.data=e.target.value;save();renderClass()};
 $('sTurni').onchange=e=>{S.turni=+e.target.value;if(cur>=S.turni)cur=S.turni-1;save();all()};
@@ -2188,12 +2202,14 @@ function syncSel(){
 }
 const titolo=el=>(document.querySelector(`label[for="${el.id}B"]`)?.textContent||el.getAttribute('aria-label')||'Scegli').trim();
 let shEl=null,shBack=null,calY=0,calM=0;
-function openSheet(t,html,el){
+function openSheet(t,html,el,sg){
   shEl=el;shBack=document.activeElement;$('shT').textContent=t;$('shB').innerHTML=html;
+  $('sheet').classList.toggle('sg',!!sg);
   $('sheet').hidden=false;blocca();requestAnimationFrame(()=>$('sheet').classList.add('on'));
+  if(sg){try{document.activeElement&&document.activeElement.blur()}catch(e){}return}
   setTimeout(()=>($('shB').querySelector('[aria-pressed=true],.on')||$('shX')).focus(),60);
 }
-function closeSheet(){rev=null;$('sheet').classList.remove('on');$('sheet').hidden=true;blocca();shEl=null;try{shBack&&shBack.focus()}catch(e){}}
+function closeSheet(){rev=null;$('sheet').classList.remove('on','sg');$('sheet').hidden=true;blocca();shEl=null;try{shBack&&shBack.focus()}catch(e){}}
 function choose(el,v){el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));syncSel();closeSheet()}
 const CHK='<svg class="i ck"><use href="#i-check"/></svg>';
 function openSel(el){
@@ -2234,7 +2250,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.33.01',APP_DATA='2026-12-28';
+const APP_VER='2.33.02',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length;
   $('iVer').textContent=`Versione ${APP_VER} · ${app?'app Android':web?'web app':'pagina online'}`;
@@ -2284,8 +2300,8 @@ const MAIL='asd.top.pesca@gmail.com';
 $('dSugg').onclick=()=>{menu(false);openSheet('Suggerimenti',`<p style="margin:0">Hai un\u2019idea per migliorare l\u2019app o hai trovato qualcosa che non va? Scrivi alla società:</p>
   <p class="mail">${MAIL}</p>
   <div class="opts"><button type="button" class="opt act" data-mail><svg class="i"><use href="#i-mail"/></svg>Scrivi una mail</button>
-  <button type="button" class="opt act" data-copymail><svg class="i"><use href="#i-copy"/></svg>Copia l\u2019indirizzo</button></div>
-  <p class="note">Spiega cosa vorresti cambiare e, se puoi, allega uno screenshot. Versione dell\u2019app: ${APP_VER}.</p>`,null)};
+  <button type="button" class="opt act" data-copymail><svg class="i"><use href="#i-copy-sg"/></svg>Copia l\u2019indirizzo</button></div>
+  <p class="note">Spiega cosa vorresti cambiare e, se puoi, allega uno screenshot. Versione dell\u2019app: ${APP_VER}.</p>`,null,true)};
 $('shB').addEventListener('click',async e=>{
   if(e.target.closest('[data-wcond]')){const r=await window.__condividi();if(r!=='annullato')closeSheet();if(r==='errore')toast('Non sono riuscito ad aprire la condivisione, riprova.');return}
   if(e.target.closest('[data-wscar]')){closeSheet();window.__scarica();return}
@@ -2297,7 +2313,7 @@ $('shB').addEventListener('click',async e=>{
     else location.href=`mailto:${MAIL}?subject=${encodeURIComponent(ogg)}&body=${encodeURIComponent(testo)}`;
     return}
   if(e.target.closest('[data-copymail]')){
-    try{if(window.AndroidBridge&&AndroidBridge.copy)AndroidBridge.copy(MAIL);else await navigator.clipboard.writeText(MAIL);toast('Indirizzo copiato.')}catch(x){toast(MAIL)}
+    try{if(window.AndroidBridge&&AndroidBridge.copy)AndroidBridge.copy(MAIL);else await navigator.clipboard.writeText(MAIL);toast('Indirizzo copiato')}catch(x){toast(MAIL)}
     closeSheet();return}
 });
 
