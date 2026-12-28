@@ -1348,8 +1348,8 @@ function renderHome(){
   const vit={},tro={box:{},coppia:{}};
   for(const id of ids){const g=arch[id];if(g.vincitore){const k=norm(g.vincitore);vit[k]=(vit[k]||0)+1}const T=tro[g.tipo];if(!T)continue;
     for(const c of g.conc||[])(c.membri||[]).forEach((m,i)=>{const nm=norm(m.nome);if(!nm)return;let t=0;for(const row of Object.values(g.catture||{}))t+=Number(row?.[m.id])||0;T[nm]=(T[nm]||0)+t})}
-  // compatte: le tre classifiche affiancate, i primi 3 di ognuna
-  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  // compatte: le tre classifiche affiancate, i primi 4 di ognuna
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,4);
   $('hStatN').textContent=ids.length===1?'1 gara':ids.length+' gare';
   const blocco=(t,l)=>`<div class="stat"><h4>${t}</h4>`+l.map(([n,v])=>`<div class="srow"><span title="${esc(n)}">${esc(n)}</span><b>${v}</b></div>`).join('')+'</div>';
   const bl=[];const tv=top(vit);if(tv.length)bl.push(blocco('Vittorie',tv));
@@ -2313,7 +2313,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='2.35.05',APP_DATA='2026-12-28';
+const APP_VER='2.35.06',APP_DATA='2026-12-28';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};
