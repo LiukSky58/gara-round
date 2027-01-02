@@ -16,6 +16,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <style>
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* niente ingrandimento con due dita: si scorre soltanto (vedi anche gesturestart in web.js) */
+html{touch-action:pan-x pan-y}
 body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 #inst{position:fixed;z-index:38;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;padding:10px 6px 10px 14px;border-radius:10px;background:#111;color:#fff;border-bottom:4px solid #c8e600;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:480px;margin:0 auto}
 #inst div{flex:1;font-size:15px;line-height:1.35}#inst b{display:block;font:700 18px Carl,sans-serif;color:#c8e600;letter-spacing:.04em;text-transform:uppercase}
@@ -2534,7 +2536,7 @@ let tY=0;
   el.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('lock'))return;if(e.cancelable&&!puoScorrere(e.target,e.deltaY))e.preventDefault()},{passive:false})});
 
 // ---- Info ----
-const APP_VER='3.10.03',APP_DATA='2027-01-02';
+const APP_VER='3.10.04',APP_DATA='2027-01-02';
 function renderInfo(){
   const app=!!window.AndroidBridge,web=!app&&!!window.__WEBAPP,live=view?liveS:S,n=Object.keys(arch).length,d2=x=>String(x).padStart(2,'0');
   const dt=x=>{const d=new Date(x);return d2(d.getDate())+'/'+d2(d.getMonth()+1)+'/'+d.getFullYear()};

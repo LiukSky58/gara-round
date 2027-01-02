@@ -28,6 +28,9 @@
   // chiede al sistema di non cancellare i dati salvati
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
+  // niente ingrandimento con due dita (Safari ignora maximum-scale)
+  document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
+
   // colore della barra del browser come la testata dell'app
   function tinta(){var m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.getAttribute('data-skin')==='dark'?'#0b0b0b':'#111111'}
   try{new MutationObserver(tinta).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})}catch(e){}
